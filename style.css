@@ -11,8 +11,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 syst
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 2; }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 .brand span { font-weight: 400; color: var(--muted); font-size: 0.85em; }
-nav { display: flex; gap: 4px; }
-nav a { padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { white-space: nowrap; padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); }
 nav a.on { background: var(--accent); color: var(--accent-ink); }
 main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
 footer { max-width: 760px; margin: 0 auto; padding: 0 16px 30px; color: var(--muted); font-size: 0.8em; }
@@ -54,3 +54,23 @@ select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid 
 .warn { background: var(--badbg); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
 .lines li { margin: 6px 0; }
 .lines a { font-weight: 700; }
+
+.path { list-style: none; padding: 0; counter-reset: step; }
+.path li { counter-increment: step; }
+.path li b::before { content: counter(step) ". "; color: var(--muted); }
+.checks { list-style: none; padding: 0; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.checks input, .path input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.fridge { display: grid; gap: 12px; }
+.fcard { background: var(--card); border: 2px dashed var(--line); border-radius: 14px; padding: 14px 16px; }
+.fcard h2 { margin-top: 6px; }
+.fcard p { margin: 8px 0 0; }
+@media print {
+  header, footer, .noprint { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  main { max-width: none; padding: 0; }
+  .fridge { display: block; }
+  .fcard { break-inside: avoid; page-break-inside: avoid; border: 2px dashed #999; background: #fff; margin: 0 0 12px; }
+  .fcard.skip { display: none; }
+  .src { color: #555; }
+}

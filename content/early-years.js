@@ -267,6 +267,69 @@
             { t: "Skip the scan. She'll show you the pictures.", why: "Understandable, but these appointments are where you get to know the baby and what's happening." },
             { t: "Ask to move the meeting or join it late, and go to the scan.", why: "Most meetings can move; this can't. Showing up now sets the pattern for later." },
             { t: "Go to the scan but take the meeting on your phone in the waiting room.", why: "You're there in body only. Better to sort work out beforehand." }
+          ], best: 1 },
+        { q: "It's 9pm. Your partner is 36 weeks and asks you to finish packing the hospital bag. You were about to watch the footy.",
+          options: [
+            { t: "\"There's still four weeks. I'll do it on the weekend.\"", why: "Babies often come early, and it's a small job that takes a worry off her mind." },
+            { t: "Pause the game and pack it together, checking the hospital's list.", why: "Doing it now and together shows you're ready, and you'll know where everything is." },
+            { t: "Pack it quickly yourself without checking what she wants in it.", why: "Helpful, but she'll want to know it's right. Doing it together is better." }
+          ], best: 1 }
+      ]
+    },
+    {
+      id: "money-leave", stage: "expecting", kind: "guide", title: "Money, leave and work", emoji: "💰",
+      blurb: "Parental Leave Pay, unpaid leave, telling work, and budgeting.",
+      guidance: [
+        "Parental Leave Pay (government): for babies born from 1 July 2026, a family can get up to 130 days (26 weeks, Monday to Friday). It's paid at the national minimum wage: $200.94 a day before tax in 2026–27. It's taxable.",
+        "Partners: 20 of those days are reserved for the other parent, and you can be off on Parental Leave Pay together for up to 20 days. Decide together how to split the rest. Each parent makes their own claim.",
+        "To be eligible you need to meet a work test and an income test (individual adjusted taxable income of $186,487 or less in 2025–26, or a family income of $386,525 or less), plus residence rules. Self-employed people can get it too.",
+        "Claim through myGov (Centrelink) up to 3 months before the birth. Payment starts after the birth, once you've sent proof of birth. For babies born from 1 July 2025, the ATO also pays a super contribution on it automatically.",
+        "Unpaid parental leave (Fair Work): after 12 months with your employer, you can take up to 12 months unpaid leave and request up to 12 more. Casuals qualify if their work has been regular and systematic for 12 months. Leave can be taken in one block, as flexible days, or both.",
+        "Notice: tell your employer in writing at least 10 weeks before your leave starts, with your dates, and confirm the dates 4 weeks before. A pregnant employee can start leave up to 6 weeks before the due date. If the baby comes early, give notice as soon as you can; you still get the leave.",
+        "While pregnant you're entitled to a safe job, and to protection from discrimination. Employer-paid parental leave is extra: check your award, agreement or workplace policy.",
+        "Budget: work out your household income during leave, and what you'll really need. Childcare can have waitlists in some areas, so if you'll need it, look early (Starting Blocks has a fee and subsidy calculator)."
+      ],
+      partner: ["Look up your own employer's parental leave policy and paid days.", "Sit down together with your numbers and plan who takes which weeks.", "Use your reserved days. Time at home early on matters for bonding and for sharing the load."],
+      help_when: ["You're not sure if you're eligible: use the Services Australia payment estimator or call the Centrelink families line.", "You've been treated unfairly at work because of pregnancy or leave: contact the Fair Work Ombudsman (13 13 94)."],
+      links: [
+        { t: "Services Australia: how much Parental Leave Pay", url: "https://www.servicesaustralia.gov.au/how-much-parental-leave-pay-you-can-get" },
+        { t: "Services Australia: who can get it", url: "https://www.servicesaustralia.gov.au/who-can-get-parental-leave-pay" },
+        { t: "Services Australia: how to claim", url: "https://www.servicesaustralia.gov.au/how-to-claim-parental-leave-pay" },
+        { t: "Fair Work: applying for parental leave", url: "https://www.fairwork.gov.au/leave/parental-leave/before-parental-leave/applying-for-parental-leave" },
+        { t: "Starting Blocks: find childcare and estimate costs", url: "https://www.startingblocks.gov.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put a date in the diary 10 weeks before the due date to give work written notice.",
+      sources: ["Services Australia", "Fair Work Ombudsman", "Starting Blocks (ACECQA)"]
+    },
+    {
+      id: "relationship-before-baby", stage: "expecting", title: "Your relationship before the baby", emoji: "💞",
+      blurb: "Sharing the load, keeping close, and sex and intimacy in pregnancy.",
+      going_on: "Most couples find the first year with a baby puts real pressure on the relationship: less sleep, less time together, and arguments about who does what. Couples who talk about it before the baby arrives cope better, because the surprises are smaller.",
+      say: ["\"How do you picture a normal weekday once the baby's here? Who does what?\"", "\"What do you need from me when you're exhausted?\"", "\"Let's keep one night a week just for us.\""],
+      avoid: ["Assuming the load will 'sort itself out'", "Keeping score instead of talking", "Taking a change in sex drive personally"],
+      steps: ["Talk through roles: night feeds and settling, housework, cooking, bills, and who returns to work when.", "Agree how you'll argue: take a break when it gets heated, and come back to it.", "Spend time together now: date nights, walks, a weekend away while you can.", "Expect sex and intimacy to change in pregnancy and after the birth. If the pregnancy is going smoothly, sex is safe unless your midwife or doctor says otherwise. Find other ways to stay close, and talk about it.", "Line up your support network: who can bring meals, help with the washing, or hold the baby while you sleep.", "If you're struggling, see a counsellor early. Relationships Australia and your GP can help."],
+      why: "Talking about feelings, roles and expectations in pregnancy helps couples understand each other, prevent problems and avoid disappointment. Strong couple relationships protect children too.",
+      tip: "Each write down who you think will do the night feeds, nappies, cooking and washing, then compare lists.",
+      sources: ["Raising Children Network", "Shapiro & Gottman (Bringing Baby Home studies)", "Doss et al. 2009 (relationships after a first baby)"],
+      scenarios: [
+        { q: "You're 30 weeks along. Your partner assumes they'll go straight back to work full-time and you'll do the nights. You'd assumed you'd share them.",
+          options: [
+            { t: "Say nothing now; you'll sort it out once the baby's here.", why: "Unspoken expectations are one of the biggest sources of conflict after a baby. It's much easier to talk now." },
+            { t: "Bring it up calmly: \"I'd pictured us sharing the nights. Can we work out a plan that's fair for both of us?\"", why: "Raising it early and as a shared problem makes a fair plan much more likely." },
+            { t: "Tell them that's sexist and you're not doing it.", why: "Your concern is fair, but attacking makes them defensive. Start with what you'd pictured and what you need." }
+          ], best: 1 },
+        { q: "Your pregnant partner has gone off sex in the first trimester. You feel rejected.",
+          options: [
+            { t: "Keep trying in case they change their mind.", why: "Pressure usually pushes people further away. Nausea and exhaustion are very common early on." },
+            { t: "Tell them you miss being close, ask how they're feeling, and find other ways to be close for now.", why: "Talking openly and keeping other kinds of intimacy (cuddles, massage, time together) protects the relationship." },
+            { t: "Say nothing and withdraw a bit.", why: "Withdrawing builds distance. Changes in desire are normal for both partners; talking helps." }
+          ], best: 1 },
+        { q: "You keep arguing about how much stuff to buy for the baby. Tonight it's turned into a fight about money in general.",
+          options: [
+            { t: "Keep going until one of you wins.", why: "Heated arguments rarely solve money problems, and they wear the relationship down." },
+            { t: "Suggest a break, then sit down later with your numbers and agree a baby budget together.", why: "Taking a break when it gets heated, then problem-solving with real numbers, is a skill you'll use for years." },
+            { t: "Just buy what you think is needed without discussing it.", why: "It avoids the fight now but builds resentment. Shared decisions work better." }
           ], best: 1 }
       ]
     },
@@ -293,6 +356,84 @@
       sources: ["Pregnancy, Birth and Baby", "NCIRS"]
     },
     {
+      id: "bonding-bump", stage: "expecting", title: "Bonding with the bump", emoji: "🫶",
+      blurb: "Getting to know your baby before birth, especially for the partner.",
+      going_on: "For the pregnant parent the baby is very real: they feel every kick. For the partner it can feel abstract until the birth, and some feel left out or guilty that they don't feel more. Bonding often grows slowly, before and after the birth, and that's normal.",
+      say: ["\"Hey bub, it's Dad. I'm making dinner.\"", "\"Can I feel when it kicks?\"", "\"I don't feel it yet, and that's okay.\""],
+      avoid: ["Waiting until the birth to get involved", "Feeling like a bad parent because the bond isn't instant", "Leaving the baby prep entirely to the pregnant partner"],
+      steps: ["Talk, read and sing to the bump. Babies can hear from around the middle of pregnancy, and newborns recognise voices and stories they heard in the womb.", "Feel the kicks: ask to be told when the baby's active.", "Go to the scans, and keep the pictures somewhere you'll see them.", "Do hands-on prep: build the cot, fit the car seat, pick names together.", "Plan your skin-to-skin time after the birth, and your time at home early on."],
+      why: "Newborns prefer voices and stories they heard before birth, so your voice is already familiar. Partners who are involved in pregnancy tend to feel more confident and connected once the baby arrives.",
+      tip: "Read the same short picture book to the bump every night this week.",
+      sources: ["DeCasper & Fifer 1980; DeCasper & Spence 1986", "Raising Children Network", "Downey, So You're Going to Be a Dad"],
+      scenarios: [
+        { q: "Your partner is 26 weeks. You admit you don't feel anything for the baby yet, and you feel guilty about it.",
+          options: [
+            { t: "Fake excitement so no one knows.", why: "Hiding it adds pressure. It's very common for partners to bond more slowly, often after the birth." },
+            { t: "Tell your partner honestly, and start doing small things: talking to the bump, feeling kicks, setting up the nursery.", why: "Honesty and small, regular contact build the bond over time. It doesn't need to be instant." },
+            { t: "Wait until the baby's born and hope it clicks.", why: "It often does grow after the birth, but getting involved now helps and makes you part of the team." }
+          ], best: 1 },
+        { q: "Your partner says the baby always kicks when you talk. You feel a bit silly talking to a bump.",
+          options: [
+            { t: "Skip it; the baby can't understand words anyway.", why: "They can't understand words, but they learn your voice, and newborns recognise familiar voices." },
+            { t: "Make it a habit: say goodnight, read a short book, or chat about your day.", why: "It's an easy way to be involved, and the baby will know your voice at birth." },
+            { t: "Only do it when other people aren't around.", why: "Fine if that's easier! Any regular talking helps." }
+          ], best: 1 },
+        { q: "You missed the last scan because of work, and your partner seems disappointed.",
+          options: [
+            { t: "Say it's just a scan and you've seen the pictures.", why: "It dismisses their disappointment. Scans are part of getting to know the baby together." },
+            { t: "Apologise, ask them to tell you everything, and book time off for the next appointment now.", why: "Owning it and making the next one a priority shows you're in it together." },
+            { t: "Promise you'll come to all the rest, then not check the dates.", why: "Promises without a plan are easy to break. Put them in the calendar." }
+          ], best: 1 }
+      ]
+    },
+    {
+      id: "birth-choices", stage: "expecting", kind: "guide", title: "Birth choices to think about early", emoji: "📝",
+      blurb: "Birth plans, classes, pain relief, induction, caesarean, and the decisions right after birth.",
+      guidance: [
+        "Antenatal classes: book for around 28 weeks, as classes fill up. Hospitals, councils and private groups run them, and partners can go. Medicare doesn't cover them, though some hospitals run free ones.",
+        "A birth plan is optional. Write down what matters to you (support people, staying active, pain relief, skin-to-skin, feeding), check it with your midwife, and keep it flexible. Changing your mind is normal.",
+        "Pain relief options: moving, massage, heat, a warm shower or bath, TENS, gas (works fast and wears off in about a minute), opioid injections (strong, but can cause drowsiness and nausea), and an epidural (very effective, but you won't be able to move around). About 4 in 5 women use some pain relief medicine.",
+        "Induction may be offered when staying pregnant is riskier than giving birth: for example at 41–42 weeks, with high blood pressure or diabetes, if the waters break and labour doesn't start, or if the baby isn't growing well. Methods include a gel or balloon to soften the cervix, breaking the waters, and a drip. You can ask how quickly a decision is needed.",
+        "Caesarean: about 2 in 5 babies are born this way, planned or unplanned. Usually one support person can be in theatre (not under general anaesthetic). The partner can do skin-to-skin if the mother can't. Hospital stay is usually 3–5 days; driving may take 2–6 weeks; avoid lifting anything heavier than the baby.",
+        "Assisted birth: about 1 in 10 babies are helped out with a vacuum cup or forceps.",
+        "Decisions soon after birth, which are good to think through calmly beforehand: skin-to-skin contact; a vitamin K injection (recommended and free; protects against rare but serious bleeding); the first hepatitis B vaccine (free, offered at birth); the newborn bloodspot (heel prick) test within the first 72 hours (free and recommended); and a hearing screen, usually before you go home."
+      ],
+      partner: ["Go to the classes. Knowing the options makes you a much better advocate on the day.", "Know the birth plan well enough to speak up for it, and well enough to let it go if things change.", "In theatre: sit by her head, talk her through it, and be ready for skin-to-skin."],
+      help_when: ["You're anxious or had a difficult birth before: tell your midwife early. Many hospitals offer extra support.", "You're offered an intervention and don't understand why: ask about the benefits, risks and alternatives, and whether there's time to think."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: making a birth plan", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/preparing-for-birth/making-a-birth-plan" },
+        { t: "Pregnancy, Birth and Baby: pain relief during labour", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/pain-relief/pain-relief-during-labour" },
+        { t: "Pregnancy, Birth and Baby: induced labour", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/labour-complications/induced-labour" },
+        { t: "Pregnancy, Birth and Baby: planned caesarean", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/caesarean/planned-or-elective-caesarean" },
+        { t: "Pregnancy, Birth and Baby: vitamin K at birth", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/after-birth/vitamin-k-at-birth" },
+        { t: "Pregnancy, Birth and Baby: newborn bloodspot test", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/after-birth/neonatal-screening-test" },
+        { t: "Pregnancy, Birth and Baby: antenatal classes", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/antenatal-classes" }
+      ],
+      checked: "Nov 2026",
+      tip: "Book your antenatal class this week if you're past 20 weeks.",
+      sources: ["Pregnancy, Birth and Baby"]
+    },
+    {
+      id: "feeding-plan", stage: "expecting", kind: "guide", title: "Thinking about feeding before the birth", emoji: "🍼",
+      blurb: "Classes, support, and the partner's role.",
+      guidance: [
+        "If you plan to breastfeed, a class before the birth helps. The Australian Breastfeeding Association runs online and in-person preparation classes.",
+        "Know where to get help before you need it: your midwife, a lactation consultant, your child health nurse, and the ABA Breastfeeding Helpline (1800 686 268).",
+        "Expressing colostrum before the birth is only for when your midwife or doctor advises it.",
+        "Skin-to-skin straight after birth helps breastfeeding get started.",
+        "However you feed, feeding your baby is what matters. If breastfeeding isn't possible or isn't your choice, your midwife or child health nurse can show you how to prepare formula safely."
+      ],
+      partner: ["Go to the class too, so you know what a good latch looks like and when to get help.", "During feeds: bring water and snacks, burp and change the baby, and protect sleep.", "Be the one who calls the helpline when things are hard. Asking for help early makes a big difference."],
+      help_when: ["Feeding is painful, the baby isn't having enough wet nappies, or you're worried about weight: call your midwife, child health nurse or the ABA helpline straight away."],
+      links: [
+        { t: "Australian Breastfeeding Association: pregnancy", url: "https://www.breastfeeding.asn.au/resources/pregnancy" },
+        { t: "Australian Breastfeeding Association", url: "https://www.breastfeeding.asn.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Save the ABA helpline (1800 686 268) in both phones.",
+      sources: ["Australian Breastfeeding Association", "Pregnancy, Birth and Baby"]
+    },
+    {
       id: "movements-side-sleep", stage: "expecting", kind: "guide", title: "Baby's movements and sleeping on your side", emoji: "🌙",
       blurb: "The Safer Baby steps: know your baby's movements, and sleep on your side from 28 weeks.",
       guidance: [
@@ -314,6 +455,63 @@
       checked: "Nov 2026",
       tip: "Each evening, take a moment together to notice the baby's movements.",
       sources: ["Safer Baby Bundle (Stillbirth CRE)", "Pregnancy, Birth and Baby"]
+    },
+    {
+      id: "gear-home", stage: "expecting", kind: "guide", title: "Getting the home and gear ready", emoji: "🧸",
+      blurb: "What's safe to sleep in, what to skip, and second-hand checks.",
+      guidance: [
+        "Safest places for a baby to sleep: a household cot, a folding (portable) cot, or a bassinet or cradle. Always on their back, on a flat, firm, level surface, with head and face uncovered, and nothing else in the cot.",
+        "Not safe for sleep: anything inclined or propped (car seats, bouncers, rockers, swings, prams, slings, hammocks, baby bean bags). If the baby falls asleep in one, move them to their cot. In Australia, 151 babies died in inclined or propped products between 2001 and 2021.",
+        "Skip these products for sleep: anti-roll pillows, sleep positioners, nests and loungers, sleep comforters, soft toys, and weighted blankets, sleep bags or swaddles.",
+        "Cots and portable cots sold in Australia must meet mandatory safety standards. For portable cots, use only the mattress that came with it, add no extra padding, and use them for occasional sleeps, not every night.",
+        "Second-hand: check cots and car seats carefully (missing parts, damage, the standards label, the age of a car seat), and check for recalls before buying or accepting anything.",
+        "Car seat: rear-facing, fitted before the birth (see Getting ready for the birth). If you are unsure, have it checked by an authorised restraint fitter.",
+        "Start baby-proofing early: anchor furniture and TVs to the wall, keep button batteries and laundry capsules locked away, and never leave the baby alone with a pet."
+      ],
+      partner: ["Own the gear: research it, build the cot, fit the car seat and check the recalls list.", "Resist the 'must-have' lists. Babies need a safe sleep space, a car seat, clothes, nappies and feeding supplies. Most of the rest is optional."],
+      help_when: ["You're not sure whether a product is safe for sleep: check Red Nose or the ACCC guide, or call the Red Nose Safe Sleep Advice Line (1300 998 698).", "A child may have swallowed a button battery: go to hospital immediately, or call the Poisons Information Centre on 13 11 26."],
+      links: [
+        { t: "ACCC Product Safety: products that are safe for baby to sleep in", url: "https://www.productsafety.gov.au/consumers/keep-baby-safe/settle-baby-to-sleep-safely/products-that-are-safe-for-baby-to-sleep-in-guide" },
+        { t: "ACCC Product Safety: keep baby safe", url: "https://www.productsafety.gov.au/consumers/keep-baby-safe" },
+        { t: "ACCC Product Safety: recalls", url: "https://www.productsafety.gov.au/recalls" },
+        { t: "Red Nose: portable and folding cots", url: "https://rednose.org.au/safe-sleep-and-safer-pregnancy/newborn-to-1-year/portable-and-folding-cots/" },
+        { t: "Red Nose: bouncers and swings", url: "https://rednose.org.au/safe-sleep-and-safer-pregnancy/newborn-to-1-year/bouncers-and-swings/" },
+        { t: "Kidsafe: home safety", url: "https://kidsafe.com.au/home-safety/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Before buying anything second-hand, search the product name on the ACCC recalls site.",
+      sources: ["ACCC Product Safety", "Red Nose", "Kidsafe"]
+    },
+    {
+      id: "siblings-ready", stage: "expecting", title: "Getting your other kids ready", emoji: "👧",
+      blurb: "Helping older children get ready for a new brother or sister.",
+      going_on: "Older children are often excited and anxious at the same time. They'll have to share your love and attention, and a toddler especially can feel pushed out of the spotlight. Some regress (wanting a bottle, toileting accidents) once the baby comes. That's normal and passes.",
+      say: ["\"The baby will come after Nana's birthday.\"", "\"You'll always be my special big kid.\"", "\"Babies mostly sleep, cry and feed. They can't play yet.\""],
+      avoid: ["Big changes (toilet training, moving to a bed) right before the birth", "Promising a playmate straight away", "Telling them off for mixed feelings"],
+      steps: ["Start talking about the baby 3–4 months before the birth. Link the timing to an event they understand.", "Read books about babies, and look at photos of them as a baby.", "Let them feel kicks, and maybe come to an appointment to hear the heartbeat.", "Involve them: getting the room ready, choosing a toy for the baby.", "Make changes like toilet training or a big bed well before the birth, or leave them until well after.", "Plan who will look after them during the birth, and practise sleepovers with that person.", "After the birth, keep one-on-one time with them every day."],
+      why: "Preparation, communication and plenty of understanding help children feel the change is about the whole family, not just the baby.",
+      tip: "Get out your older child's baby photos and look through them together.",
+      sources: ["Raising Children Network"],
+      scenarios: [
+        { q: "Your 3-year-old says, \"I don't want a baby. Send it back.\"",
+          options: [
+            { t: "\"That's not a nice thing to say about your brother.\"", why: "It shames a normal feeling, so they learn to hide it rather than work through it." },
+            { t: "\"It's a big change, isn't it? It's okay to feel cross. You'll always be my special big kid.\"", why: "Naming and accepting the feeling, and reassuring them, helps them adjust." },
+            { t: "\"The baby's coming whether you like it or not.\"", why: "True, but it doesn't help with the worry underneath." }
+          ], best: 1 },
+        { q: "Your toddler is nearly ready to move from the cot to a bed. The baby's due in 3 weeks and you need the cot.",
+          options: [
+            { t: "Move them to the bed the week before the birth.", why: "Big changes right before the birth can feel like being pushed out for the baby." },
+            { t: "Borrow or buy a second cot or bassinet for the baby, and make the move well after the birth.", why: "Making changes well before or well after the birth avoids linking them to the new baby." },
+            { t: "Move them the day the baby comes home, as a 'big kid' treat.", why: "They'll likely connect losing the cot with the baby arriving." }
+          ], best: 1 },
+        { q: "Your 5-year-old asks how the baby got in your tummy and how it will get out.",
+          options: [
+            { t: "\"You're too young to know that.\"", why: "It makes the topic feel secret or shameful. Simple, honest answers are better." },
+            { t: "Give a simple, honest, age-appropriate answer, and let their questions lead.", why: "Short, accurate answers build trust and make later conversations easier. See the Hard conversations card." },
+            { t: "Make up a story about storks.", why: "They'll find out the truth later, and it can affect their trust in what you tell them." }
+          ], best: 1 }
+      ]
     },
     {
       id: "birth-ready", stage: "expecting", kind: "guide", title: "Getting ready for the birth", emoji: "🏥",
@@ -384,10 +582,38 @@
             { t: "Keep the worries to yourself so you don't spoil it for your partner.", why: "Hiding it builds distance. Mixed feelings are normal and easier to carry together." },
             { t: "Tell your partner it's exciting and scary at the same time, and talk with a mate who's a dad.", why: "Naming both feelings is normal and healthy, and other dads are a great reality check." },
             { t: "Throw yourself into work to get the money sorted first.", why: "Practical, but it can leave your partner on her own and doesn't touch the worry underneath." }
+          ], best: 1 },
+        { q: "Your partner keeps saying they're worried they'll parent like their own dad, who was harsh and distant.",
+          options: [
+            { t: "\"You're nothing like him. Stop worrying.\"", why: "Reassuring, but it shuts the conversation down. The worry is a sign they care." },
+            { t: "\"What would you want to do differently? Let's talk about the kind of parents we want to be.\"", why: "Making sense of your own childhood is one of the best predictors of parenting differently. Talking it through helps." },
+            { t: "Change the subject to something more cheerful.", why: "Avoiding it leaves the fear unspoken. These conversations are worth having before the baby comes." }
           ], best: 1 }
       ]
     },
 
+    {
+      id: "different-paths", stage: "expecting", kind: "guide", title: "Different ways of becoming a family", emoji: "🌈",
+      blurb: "Adoption, surrogacy, donor conception, rainbow families and solo parents.",
+      guidance: [
+        "Families are made in many ways, and everything in this app applies whichever way you got here. The partner cards work for any couple, and most advice works just as well for solo parents.",
+        "Adoption: you can adopt within Australia or from overseas (intercountry). It's often long and can be costly, and each state and territory has its own rules and agencies.",
+        "Surrogacy: in Australia it's illegal to pay a surrogate, though intended parents can cover pregnancy-related costs. Each state has its own laws, so get legal advice before starting, and counselling is important for everyone involved.",
+        "Donor conception and fertility treatment: see the Trying for a baby stage, especially Fertility treatment: the basics.",
+        "Parental Leave Pay can also be paid to adoptive parents and to the intended parents in a surrogacy arrangement (see Money, leave and work)."
+      ],
+      partner: ["Wherever you started, find others on the same path: parent groups, online communities, your clinic or agency."],
+      help_when: ["You're going through adoption or surrogacy: get advice from your state's adoption authority or a family lawyer before you commit."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: how does adoption work?", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/adoption-and-surrogacy/how-does-adoption-work" },
+        { t: "Pregnancy, Birth and Baby: surrogacy", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/adoption-and-surrogacy/surrogacy" },
+        { t: "Pregnancy, Birth and Baby: same-sex parents", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/relationships-and-support/same-sex-parents" },
+        { t: "Pregnancy, Birth and Baby: single parenting", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/relationships-and-support/single-parenting" }
+      ],
+      checked: "Nov 2026",
+      tip: "Find one local or online group of parents who became a family the same way you are.",
+      sources: ["Pregnancy, Birth and Baby", "Services Australia"]
+    },
     // ---------- NEWBORN ----------
     {
       id: "safe-sleep", stage: "newborn", kind: "guide", title: "Safe sleep", emoji: "🛏️",

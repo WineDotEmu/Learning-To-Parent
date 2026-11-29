@@ -6,6 +6,7 @@ require("./content/early-years.js");
 require("./content/teens.js");
 require("./content/young-adults.js");
 require("./content/try-at-home.js");
+require("./content/extras.js");
 const { situations, stages, help } = window.CONTENT;
 const errs = [];
 const ids = new Set();
@@ -44,6 +45,11 @@ for (const s of situations) {
 for (const s of situations) if (s.stage === "kids" && !s.kind && s.scenarios.length < 3) errs.push(`${s.id}: only ${s.scenarios.length} scenarios (kids cards need 3+)`);
 for (const g of stages) if (!situations.some(s => s.stage === g.id)) errs.push(`stage ${g.id} has no cards`);
 if (!help || !help.lines.length || !help.crying.length) errs.push("help page content missing");
+// Paths and the same-page check-in must point at real cards and stages.
+for (const p of window.CONTENT.paths || []) { if (!p.id || !p.title || !p.steps.length) errs.push(`path ${p.id}: incomplete`); p.steps.forEach(id => { if (id !== "help" && !ids.has(id)) errs.push(`path ${p.id}: unknown card ${id}`); }); }
+const T = window.CONTENT.together;
+if (!T || !T.general.length) errs.push("same-page check-in missing");
+else Object.keys(T.byStage).forEach(k => { if (!stageIds.has(k)) errs.push(`same-page: unknown stage ${k}`); });
 const n = situations.reduce((a, s) => a + (s.scenarios || []).length, 0);
 if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
 console.log(`OK: ${situations.length} cards (${situations.filter(s => s.kind === "guide").length} health guides, ${situations.filter(s => s.kind === "try").length} try-at-home), ${n} scenarios, ${stages.length} stages`);

@@ -1,11 +1,11 @@
 // Service worker: makes the app work offline.
 // Network first, so friends always get the latest content when online; falls back to the cache offline.
 // Bump VERSION when you add or rename files in FILES.
-const VERSION = "v4";
+const VERSION = "v6";
 const CACHE = "parenting-toolkit-" + VERSION;
 const FILES = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
-  "content/situations.js", "content/kids-extra.js", "content/early-years.js", "content/teens.js", "content/young-adults.js", "content/try-at-home.js",
+  "content/situations.js", "content/kids-extra.js", "content/early-years.js", "content/teens.js", "content/young-adults.js", "content/try-at-home.js", "content/extras.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"
 ];
 

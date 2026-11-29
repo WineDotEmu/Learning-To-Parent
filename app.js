@@ -1,7 +1,7 @@
 (function () {
   const C = window.CONTENT;
   const app = document.getElementById("app");
-  document.getElementById("age").textContent = "· ages " + C.ageRange;
+  document.getElementById("age").textContent = "· " + (C.tagline || "ages " + C.ageRange);
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const byId = id => C.situations.find(s => s.id === id);
@@ -12,6 +12,12 @@
   const KEY = "parenting-toolkit-progress";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || { answered: 0, correct: 0 }; } catch (e) { return { answered: 0, correct: 0 }; } };
   const save = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* ignore */ } };
+
+  // Ticks for paths and the same-page check-in: per browser, optional.
+  const TKEY = "parenting-toolkit-ticks";
+  const ticks = () => { try { return JSON.parse(localStorage.getItem(TKEY)) || {}; } catch (e) { return {}; } };
+  const setTick = (k, v) => { const t = ticks(); if (v) t[k] = 1; else delete t[k]; try { localStorage.setItem(TKEY, JSON.stringify(t)); } catch (e) {} };
+  const advice = s => !s.kind;
 
   const allScenarios = () => C.situations.flatMap(s => (s.scenarios || []).map((sc, i) => ({ s, sc, i })));
   const practisable = () => C.situations.filter(s => s.scenarios && s.scenarios.length);
@@ -31,6 +37,7 @@
     const list = all.filter(s => s.kind !== "try"), tries = all.filter(s => s.kind === "try");
     app.innerHTML = `<nav class="stages" aria-label="Life stage">${C.stages.map(x => `<a href="#/stage/${x.id}"${x.id === g.id ? ' class="on" aria-current="true"' : ""}>${x.emoji} ${esc(x.title)} <small>${esc(x.ages)}</small></a>`).join("")}</nav>
       <h1>${g.emoji} ${esc(g.title)} <small class="sub">${esc(g.ages)}</small></h1><p class="sub">${esc(g.intro)}</p>
+      ${list.some(advice) ? `<p><a href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
       <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">Health guide</span>' : ""}</a>`).join("")}</div>
       ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
       <div class="grid">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}`;
@@ -80,6 +87,7 @@
       <div class="card"><h2>What to do</h2><ol>${li(s.steps)}</ol><h2>Why it works</h2><p>${esc(s.why)}</p></div>
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <p class="src">Sources: ${esc(s.sources.join(" · "))}</p>
+      <p><a href="#/fridge/${s.stage}/${s.id}">🖨️ Print as a fridge card</a></p>
       <a class="btn primary" href="#/practice/${s.id}">Practise this (${s.scenarios.length} scenario${s.scenarios.length > 1 ? "s" : ""})</a>`;
   }
 
@@ -114,13 +122,59 @@
     };
   }
 
+  function paths(id) {
+    const p = C.paths.find(x => x.id === id);
+    if (!p) {
+      app.innerHTML = `<h1>Learning paths</h1><p class="sub">A few cards in order, for a moment in family life. Tick them off as you go.</p>
+        <div class="grid">${C.paths.map(x => { const done = x.steps.filter(id => ticks()["path:" + x.id + ":" + id]).length;
+          return `<a class="tile" href="#/paths/${x.id}"><div class="e">${x.emoji}</div><b>${esc(x.title)}</b><span>${esc(x.intro)}</span><span class="pill">${done} of ${x.steps.length} done</span></a>`; }).join("")}</div>`;
+      return;
+    }
+    const t = ticks();
+    app.innerHTML = `<p><a href="#/paths">← All paths</a></p><h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.intro)}</p>
+      <ol class="path">${p.steps.map(sid => { const s = sid === "help" ? { id: "help", emoji: "🆘", title: "Get help: phone lines and the crying plan", blurb: "Save the numbers before you need them." } : byId(sid); const k = "path:" + p.id + ":" + sid;
+        return `<li class="card"><label class="row"><input type="checkbox" data-k="${k}"${t[k] ? " checked" : ""}> <span>Done</span></label>
+          <a href="${sid === "help" ? "#/help" : "#/s/" + s.id}"><b>${s.emoji} ${esc(s.title)}</b></a><br><span class="src">${esc(s.blurb)}</span></li>`; }).join("")}</ol>`;
+    app.querySelectorAll("input[data-k]").forEach(b => b.onchange = () => setTick(b.dataset.k, b.checked));
+  }
+
+  function together() {
+    const g = stageById(getStage()), T = C.together, t = ticks();
+    const items = [...T.general, ...(T.byStage[g.id] || [])];
+    app.innerHTML = `<h1>On the same page</h1><p class="sub">${esc(T.intro)}</p>
+      <div class="card"><h2>This week's check-in <small class="sub">(${esc(g.title)})</small></h2>
+      <ul class="checks">${items.map((q, i) => `<li><label><input type="checkbox" data-k="together:${i}"${t["together:" + i] ? " checked" : ""}> ${esc(q)}</label></li>`).join("")}</ul>
+      <button id="reset">Start a new week</button></div>
+      <p class="src">Pick a different stage on the Topics page to get questions for that age.</p>`;
+    app.querySelectorAll("input[data-k]").forEach(b => b.onchange = () => setTick(b.dataset.k, b.checked));
+    document.getElementById("reset").onclick = () => { items.forEach((q, i) => setTick("together:" + i, false)); together(); };
+  }
+
+  function fridge(stageId, id) {
+    const g = stageById(stageId) || stageById(getStage());
+    const list = id && byId(id) ? [byId(id)] : C.situations.filter(s => s.stage === g.id && advice(s));
+    app.innerHTML = `<div class="noprint"><p><a href="#/stage/${g.id}">← ${esc(g.title)}</a></p><h1>🖨️ Fridge cards</h1>
+      <p class="sub">The key points from each card, sized to print. Untick any you don't want, then print (or save as PDF).</p>
+      <button class="primary" id="print">Print</button></div>
+      <div class="fridge">${list.map(s => `<section class="fcard"><label class="noprint"><input type="checkbox" checked> Include</label>
+        <h2>${s.emoji} ${esc(s.title)}</h2>
+        <p><b>Say:</b></p><ul>${li(s.say.slice(0, 2))}</ul>
+        <p><b>Avoid:</b></p><ul>${li(s.avoid.slice(0, 2))}</ul>
+        <p><b>Do:</b></p><ol>${li(s.steps.slice(0, 3))}</ol>
+        <p class="src">Parenting Toolkit · ${esc(g.title)}</p></section>`).join("")}</div>`;
+    app.querySelectorAll(".fcard input").forEach(b => b.onchange = () => b.closest(".fcard").classList.toggle("skip", !b.checked));
+    document.getElementById("print").onclick = () => window.print();
+  }
+
   function today() {
     const day = Math.floor(Date.now() / 864e5);
-    const list = C.situations.filter(x => x.stage === getStage());
-    const s = list[day % list.length];
+    const inStage = C.situations.filter(x => x.stage === getStage());
+    const list = inStage.filter(x => x.kind !== "try"), tries = inStage.filter(x => x.kind === "try");
+    const s = list[day % list.length], e = tries.length ? tries[day % tries.length] : null;
     app.innerHTML = `<h1>Try this today</h1><p class="sub">${esc(stageById(getStage()).title)} · One small thing. No need to do it perfectly.</p>
-      <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip || s.blurb)}</b></p>
-      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}${s.kind === "try" ? `<p>${esc(s.try[0])}</p>` : ""}<a href="#/s/${s.id}">See the full card</a></div>
+      <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip)}</b></p>
+      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}<a href="#/s/${s.id}">See the full card</a></div>
+      ${e ? `<div class="card"><span class="pill">🔬 Experiment of the day · ${esc(e.age)}</span><p><b>${e.emoji} ${esc(e.title)}</b>: ${esc(e.blurb)}</p><a href="#/s/${e.id}">How to try it</a></div>` : ""}
       <div class="tip"><b>Tonight, ask yourself:</b> What went well? What would I try differently? (You're good inside, even on a hard day.)</div>`;
   }
 
@@ -133,6 +187,9 @@
     else if (page === "practice") practice(arg);
     else if (page === "today") today();
     else if (page === "help") help();
+    else if (page === "paths") paths(arg);
+    else if (page === "together") together();
+    else if (page === "fridge") fridge(arg, location.hash.split("/")[3]);
     else home(page === "stage" ? arg : null);
   }
   window.addEventListener("hashchange", route);
