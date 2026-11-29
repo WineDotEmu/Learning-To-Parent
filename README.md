@@ -1,7 +1,7 @@
 # Learning-To-Parent
 An interface to learn how to parent at different stages. It's not vetted by professionals though.
 
-Live app: https://malixx00.github.io/Learning-To-Parent/
+Live app: https://winedotemu.github.io/Learning-To-Parent/
 
 Professional review pack: [review/](review/), containing a plan for a midwife, nurse, GP, OT etc. to fact-check the app ([Professional Review Plan.md](review/Professional%20Review%20Plan.md)) and a workbook to log issues in ([Review Workbook.xlsx](review/Review%20Workbook.xlsx)). After changing content, rebuild the workbook with `python3 review/make_review_workbook.py`.
 

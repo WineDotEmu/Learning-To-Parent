@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **App link** | https://malixx00.github.io/Learning-To-Parent/ |
+| **App link** | https://winedotemu.github.io/Learning-To-Parent/ |
 | **Your workbook** | `Review Workbook.xlsx` (sent with this plan) |
 | **Your part of the app** | ______________________________ *(see section 3)* |
 | **Time needed** | About 1–3 hours, depending on your section. You can do it in several sittings. |

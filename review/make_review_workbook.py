@@ -49,7 +49,7 @@ rows = [
   ("Parenting Toolkit: professional accuracy review", None),
   (None, None),
   ("Reviewer name", ""), ("Profession / qualifications", ""), ("Date started", ""),
-  ("App link", "https://malixx00.github.io/Learning-To-Parent/"),
+  ("App link", "https://winedotemu.github.io/Learning-To-Parent/"),
   (None, None),
   ("How to use this workbook", None),
   ("1. Checklist", "One row per card. Filter 'Suggested reviewer' to your profession. Open each card, review it, then set 'Review status'."),
