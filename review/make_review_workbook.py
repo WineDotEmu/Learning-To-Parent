@@ -63,7 +63,7 @@ rows = [
   ("Minor", "Unclear, incomplete, or could be misread. Should be fixed."),
   ("Suggestion", "Wording, tone or something worth adding. Nice to have."),
   (None, None),
-  ("Example issue", "Ref C-011 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
+  ("Example issue", "Ref C-012 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
 ]
 for a, b in rows: st.append([a, b])
 st["A1"].font = Font(bold=True, size=14, color="2F7D6D")

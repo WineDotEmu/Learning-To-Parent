@@ -35,10 +35,10 @@
       going_on: "Pulling away is a normal part of building their own identity. They still need you, just differently. Most of what you'll ever know about their life comes from them choosing to tell you, so the relationship is your main safety system.",
       say: ["\"Want to come for a drive? I need a hand with something.\"", "\"Sorry, I've gone into fix-it mode. Tell me again.\"", "\"Thanks for telling me. I'm glad you did.\""],
       avoid: ["Interrogating the moment they walk in", "Overreacting when they tell you something bad (they'll stop telling you)", "Lecturing when they just want to vent"],
-      steps: ["Use side doors: car trips, walks, cooking, late-night snacks. Side by side beats face to face.", "Be a witness, not a fixer. Ask \"Do you want help or do you want me to listen?\"", "Stay calm when they share bad news. Your first reaction decides whether they tell you next time.", "Keep a small regular thing that's just yours (a breakfast, a game, a show)."],
+      steps: ["Use side doors: car trips, walks, cooking, late-night snacks. Side by side beats face to face.", "Be a witness, not a fixer. Ask \"Do you want help or do you want me to listen?\"", "Stay calm when they share bad news. Your first reaction decides whether they tell you next time.", "Keep a small regular thing that's just yours (a breakfast, a game, a show).", "Show up to their things: games, performances, school events. Your role shifts from protector to someone they can confide in, and being there is how that happens."],
       why: "Research shows parents mostly know what teens are up to because teens tell them. Warm, calm parents get told more, and that keeps teens safer.",
       tip: "Offer one side-door outing this week (a drive, a walk, a coffee) with no agenda.",
-      sources: ["Stattin & Kerr 2000", "Podcast: Christian O'Connell, Russel Howcroft, Scott Cam", "Gordon, P.E.T."],
+      sources: ["Stattin & Kerr 2000", "Podcast: Christian O'Connell, Russel Howcroft, Scott Cam", "Gordon, P.E.T.", "Downey, So You're Going to Be a Dad"],
       scenarios: [
         { q: "In the car, your 14-year-old mentions a friend at a party \"got really drunk and vomited everywhere.\"",
           options: [

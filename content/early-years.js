@@ -68,16 +68,22 @@
       going_on: "Pregnancy can leave the non-pregnant partner feeling like a spectator. But the habits you build now (showing up, sharing the load, talking honestly) are the ones you'll rely on when the baby arrives.",
       say: ["\"What would help you most this week?\"", "\"I'm coming to the appointment.\"", "\"I'm excited, and I'm a bit scared too.\""],
       avoid: ["Treating it as 'her pregnancy'", "Waiting to be asked to help", "Bottling up your own worries"],
-      steps: ["Go to appointments and antenatal classes together. The more you know, the better you can support.", "Take on more of the home load so your partner can rest.", "Talk about what each of you hopes for, and fears, about becoming parents.", "Plan practicalities together: route to hospital, car seat, safe sleep space, who helps in the first weeks."],
+      steps: ["Go to appointments and antenatal classes together. The more you know, the better you can support.", "Take on more of the home load so your partner can rest.", "Talk about what each of you hopes for, and fears, about becoming parents.", "Plan practicalities together: route to hospital, car seat, safe sleep space, who helps in the first weeks.", "Know what each trimester tends to bring. First (to about 12 weeks): nausea and exhaustion, so take over cooking and chores. Second (13–26 weeks): often more energy and the first movements, so go to the scans and feel the kicks. Third (27 weeks on): back pain, swelling and poor sleep, so take over errands and protect her rest."],
       why: "Partners who are involved early feel more confident and connected, and couples who share the load cope better after birth.",
       tip: "Book in to the next antenatal appointment or class together.",
-      sources: ["Raising Children Network", "Pregnancy, Birth and Baby (partners)", "NHS", "Podcast: Maggie Dent"],
+      sources: ["Raising Children Network", "Pregnancy, Birth and Baby (partners)", "NHS", "Podcast: Maggie Dent", "Downey, So You're Going to Be a Dad"],
       scenarios: [
         { q: "Your pregnant partner says she's exhausted and the house is a mess. You've had a big week at work too.",
           options: [
             { t: "\"I'm tired too, we'll sort it on the weekend.\"", why: "Understandable, but it misses what she's telling you she needs." },
             { t: "\"You've been carrying a lot. What would help most right now? I'll take dinner and the dishes tonight.\"", why: "Notices her need and takes concrete action. That's the team habit you want." },
             { t: "Quietly clean up without saying anything.", why: "Helpful, but talking about it builds the shared understanding you'll need later." }
+          ], best: 1 },
+        { q: "The 20-week scan clashes with an important meeting at work.",
+          options: [
+            { t: "Skip the scan. She'll show you the pictures.", why: "Understandable, but these appointments are where you get to know the baby and what's happening." },
+            { t: "Ask to move the meeting or join it late, and go to the scan.", why: "Most meetings can move; this can't. Showing up now sets the pattern for later." },
+            { t: "Go to the scan but take the meeting on your phone in the waiting room.", why: "You're there in body only. Better to sort work out beforehand." }
           ], best: 1 }
       ]
     },
@@ -103,21 +109,53 @@
       sources: ["Raising Children Network", "Pregnancy, Birth and Baby", "NHS", "Kidsafe"]
     },
     {
+      id: "labour-stages", stage: "expecting", kind: "guide", title: "Labour: the stages and when to go in", emoji: "⏱️",
+      blurb: "Early labour at home, timing contractions, and the warning signs.",
+      guidance: [
+        "Labour usually starts between 37 and 42 weeks. Early signs: period-like cramps, low backache, a 'show' (pink or bloodstained mucus), or the waters breaking.",
+        "First stage, early (latent) phase: contractions start mild and irregular. It can last many hours or even days, especially for a first baby. Usually best spent at home: moving, resting, warm showers.",
+        "Time contractions from the start of one to the start of the next.",
+        "Call your birth suite when contractions are strong and regular (around every 3–4 minutes), when she can't manage at home any more, or any time you're unsure. Follow what your hospital or midwife told you; it can differ. Home births: call your midwife once contractions start.",
+        "Active phase and transition: contractions every few minutes, lasting about a minute. Transition is often the hardest part; she may shake or say she can't do it. Stay close and calm.",
+        "Second stage (pushing) can last up to about 3 hours, often shorter if she's given birth before. Third stage is the placenta, usually within 30–60 minutes."
+      ],
+      partner: ["In early labour: time the contractions, keep the lights low, offer water and snacks, and help her rest.", "In active labour: help with positions, breathing and massage, and stay calm. Your calm is catching.", "Have the hospital's phone number saved and the bags in the car well before the due date."],
+      help_when: [
+        "Call the hospital or midwife straight away if: the waters are green, brown, bloodstained or smell bad; there's vaginal bleeding; she has a temperature of 37.5°C or more or feels unwell; or the baby's movements change.",
+        "Labour signs or waters breaking before 37 weeks: call the midwife or doctor and go to hospital.",
+        "Call 000 for heavy bleeding, a severe headache or blurred vision, or if you won't make it to the hospital in time."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: signs and stages of labour", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/labour/labour-the-signs-and-stages" },
+        { t: "Pregnancy, Birth and Baby: first stage of labour", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/labour/giving-birth-first-stage-of-labour" },
+        { t: "Pregnancy, Birth and Baby: waters breaking", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/labour/giving-birth-waters-breaking" }
+      ],
+      checked: "Nov 2026",
+      tip: "Save the birth suite's number in both your phones today, and put a contraction timer app on yours.",
+      sources: ["Pregnancy, Birth and Baby", "Downey, So You're Going to Be a Dad"]
+    },
+    {
       id: "parent-feelings", stage: "expecting", title: "Your feelings about becoming a parent", emoji: "💭",
       blurb: "Excitement, fear, \"am I ready?\", and old memories surfacing.",
       going_on: "Almost everyone feels unready. Becoming a parent can also stir up memories of how you were parented. Neither means you'll be a bad parent; noticing them is the first step to doing it your way.",
       say: ["\"I don't feel ready, and I'm still in.\"", "\"What from your childhood do you want to keep, and what do you want to change?\"", "\"I've been feeling flat lately. Can we talk?\""],
       avoid: ["Waiting until you 'feel ready' (nobody does)", "Hiding low mood or anxiety", "Assuming dads and partners don't get perinatal depression (about 1 in 10 do)"],
-      steps: ["Name the fear out loud to your partner or a mate. Fear of fatherhood is often fear of vulnerability.", "Talk about your own childhood: the parts to repeat and the parts to change.", "Watch for signs that last more than 2 weeks: low mood, anxiety, irritability, withdrawing. These happen to partners too.", "Get help early: GP or the PANDA helpline (1300 726 306)."],
+      steps: ["Name the fear out loud to your partner or a mate. Fear of fatherhood is often fear of vulnerability.", "Talk about your own childhood: the parts to repeat and the parts to change.", "Watch for signs that last more than 2 weeks: low mood, anxiety, irritability, withdrawing. These happen to partners too.", "Build your support network now: mates who are already dads, family, a dads' group or antenatal class.", "Get help early: GP or the PANDA helpline (1300 726 306)."],
       why: "Parents who make sense of their own story raise more securely attached kids, and early support for anxiety or depression helps the whole family.",
       tip: "Ask each other: \"What's one thing from your childhood you want our kid to have?\"",
-      sources: ["Siegel & Hartzell, Parenting from the Inside Out", "PANDA", "Podcast: Wayne Hope, Maggie Dent"],
+      sources: ["Siegel & Hartzell, Parenting from the Inside Out", "PANDA", "Podcast: Wayne Hope, Maggie Dent", "Downey, So You're Going to Be a Dad"],
       scenarios: [
         { q: "Late in the pregnancy, you notice you've been snappy, not sleeping and dreading the birth for weeks.",
           options: [
             { t: "Push through. It's her that needs the support right now.", why: "Partners' mental health matters for the whole family, and it's common to struggle." },
             { t: "Tell your partner how you've been feeling and book in with your GP or call PANDA.", why: "Early help works, and it's what you'd want your partner to do." },
             { t: "Wait and see if it passes once the baby's here.", why: "Rates of depression in dads often rise in the months after birth; earlier is better." }
+          ], best: 1 },
+        { q: "You've just found out you're going to be a dad. You're thrilled one minute and panicking about money and freedom the next.",
+          options: [
+            { t: "Keep the worries to yourself so you don't spoil it for your partner.", why: "Hiding it builds distance. Mixed feelings are normal and easier to carry together." },
+            { t: "Tell your partner it's exciting and scary at the same time, and talk with a mate who's a dad.", why: "Naming both feelings is normal and healthy, and other dads are a great reality check." },
+            { t: "Throw yourself into work to get the money sorted first.", why: "Practical, but it can leave your partner on her own and doesn't touch the worry underneath." }
           ], best: 1 }
       ]
     },
@@ -201,16 +239,22 @@
       going_on: "Everything changes at once: sleep, roles, your relationship. Many partners quietly feel left out or useless in the early weeks, and many mothers feel overwhelmed and alone. Both are common and both pass faster when you talk.",
       say: ["\"What do you need from me today?\"", "\"I'll do the first wake-up so you can get four hours.\"", "\"I miss us a bit. I love what we've got, and I miss what we had.\""],
       avoid: ["Keeping score of who's more tired", "Criticising how the other parent does things (there's more than one right way)", "Trying to fix a crying baby or an upset partner instead of just being there"],
-      steps: ["Split the nights so each of you gets one longer block of sleep.", "Take over whole jobs (baths, nappies, a night feed, the shopping) rather than 'helping'.", "In a calm moment, ask: \"When you're really upset, what do you want me to do?\"", "Check in on each other's mood. Signs lasting 2+ weeks: call your GP or PANDA (1300 726 306)."],
+      steps: ["Split the nights so each of you gets one longer block of sleep.", "Take over whole jobs (baths, nappies, a night feed, the shopping) rather than 'helping'.", "Be part of feeding even if she's breastfeeding: bring the baby to her, burp and settle afterwards, keep water and snacks within reach.", "When you get home from work, put the phone away and take over for a while. Look after yourself too: sleep, food, a bit of exercise or a mate.", "In a calm moment, ask: \"When you're really upset, what do you want me to do?\"", "Check in on each other's mood. Signs lasting 2+ weeks: call your GP or PANDA (1300 726 306)."],
       why: "Babies do better when parents support each other. Owning tasks builds confidence, and talking about the hard parts keeps you close.",
       tip: "Agree a night-shift plan tonight, before you're both exhausted.",
-      sources: ["Podcast: Maggie Dent", "Podcast: Nathan Fa'avae", "PANDA"],
+      sources: ["Podcast: Maggie Dent", "Podcast: Nathan Fa'avae", "PANDA", "Downey, So You're Going to Be a Dad"],
       scenarios: [
         { q: "Your partner, exhausted, snaps at you for putting the nappy on 'wrong'.",
           options: [
             { t: "\"Fine, you do it then.\"", why: "Understandable, but it pushes you out of the job and builds resentment." },
             { t: "Let the moment pass. Later, calmly: \"I want to do this my way and learn. Can you give me room to get it a bit wrong?\"", why: "Takes the heat out, then asks for space to parent your way." },
             { t: "Argue it out on the spot about who's right.", why: "Two sleep-deprived people arguing in the moment rarely ends well." }
+          ], best: 1 },
+        { q: "Your partner is breastfeeding and you feel like there's not much for you to do with the baby.",
+          options: [
+            { t: "Leave the baby stuff to her until feeding's done, and focus on work.", why: "It shuts you out of the baby's first months, and leaves her doing it all." },
+            { t: "Take over everything around the feeds: bring the baby to her, burp, change, settle and bath, and do skin-to-skin.", why: "There's plenty for you besides feeding, and it builds your own bond and confidence." },
+            { t: "Ask her to switch to formula so you can share the feeds.", why: "Feeding is her decision to make with her midwife. There are other ways to be involved." }
           ], best: 1 }
       ]
     },
