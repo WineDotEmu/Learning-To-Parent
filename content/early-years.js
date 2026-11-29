@@ -8,7 +8,8 @@
   const C = window.CONTENT;
   C.ageRange = "pregnancy–12";
   C.stages = [
-    { id: "expecting", title: "Expecting", emoji: "🤰", ages: "Pregnancy", intro: "From finding out through to the birth, for both partners." },
+    { id: "trying", title: "Trying for a baby", emoji: "🌱", ages: "Before pregnancy", intro: "Getting healthy first, how long it takes, when to get help, and looking after each other." },
+    { id: "expecting", title: "Expecting", emoji: "🤰", ages: "Pregnancy", intro: "From finding out through to the birth, for both partners. Cards are in timeline order." },
     { id: "newborn", title: "Newborn", emoji: "👶", ages: "0–3 months", intro: "Survival mode. Safe sleep, crying, feeding and looking after each other." },
     { id: "baby", title: "Baby", emoji: "🧸", ages: "3–12 months", intro: "Talking, sleep changes, starting solids and separation." },
     { id: "toddler", title: "Toddler", emoji: "🚼", ages: "1–3 years", intro: "Big feelings, limits, milestones and toilet training." },
@@ -30,16 +31,152 @@
       "Never shake a baby. Shaking for even a few seconds can cause brain damage or death.",
       "Go back when you're calmer. Crying peaks around 6–8 weeks and usually eases by 3–5 months."
     ],
+    pregnancy: [
+      "Bleeding, severe pain, fluid leaking, a bad headache or blurred vision, or a fall or blow to the tummy: call your midwife or hospital birth suite straight away.",
+      "Baby moving less, differently or not at all: go to hospital the same day. Don't wait until tomorrow.",
+      "Heavy bleeding, collapse, a seizure or trouble breathing: call 000.",
+      "Not sure? Call your midwife, Pregnancy, Birth and Baby (1800 882 436) or healthdirect (1800 022 222). See the Warning signs in pregnancy card for the full list."
+    ],
     checked: "Nov 2026",
     links: [
       { t: "PANDA", url: "https://www.panda.org.au/" },
       { t: "Pregnancy, Birth and Baby helplines", url: "https://www.pregnancybirthbaby.org.au/pregnancy-helpline-numbers" },
+      { t: "SMS4dads: free text messages for new and expecting dads", url: "https://www.sms4dads.com/" },
       { t: "healthdirect: need help now", url: "https://about.healthdirect.gov.au/need-help-now" }
     ]
   };
 
   const cards = [
+    // ---------- TRYING FOR A BABY ----------
+    {
+      id: "trying-health", stage: "trying", kind: "guide", title: "Getting healthy before you try", emoji: "🥗",
+      blurb: "The pre-pregnancy check, supplements, vaccines and habits, for both of you.",
+      guidance: [
+        "See your GP about 3–6 months before you start trying. Both partners can go. The check covers your medical and family history, medicines, vaccines, mental health, weight, a cervical screening test if due, and STI checks.",
+        "Folic acid: 400 micrograms a day, ideally from 12 weeks (at least 1 month) before you start trying, until 12 weeks into the pregnancy. Some people need a higher dose; ask your GP.",
+        "Iodine: 150 micrograms a day while trying, pregnant and breastfeeding. Check with your doctor first if you have a thyroid condition.",
+        "Vaccines: ask for a blood test to check you're immune to rubella and chickenpox. Wait at least 28 days after an MMR vaccine before getting pregnant. Chickenpox vaccine is 2 doses, 4 weeks apart, finished at least a month before stopping contraception.",
+        "Genetic carrier screening (cystic fibrosis, SMA, fragile X) is recommended for anyone planning a pregnancy, and is best done before you conceive. Medicare covers the 3-condition test.",
+        "Stop smoking, vaping, alcohol and recreational drugs, both of you. Sperm take about 3 months to develop, so changes made now affect the sperm that make the baby.",
+        "Men: anabolic steroids and testosterone therapy can stop sperm production. Heat (saunas, hot work environments), heavy drinking and being very overweight also lower sperm quality.",
+        "Book a dental check, and check your private health cover: most policies have a 12-month waiting period for pregnancy and birth."
+      ],
+      partner: ["Make the habit changes together. Giving up alcohol is easier as a team.", "Book your own GP check. Male fertility matters just as much.", "Take on the planning: appointments, health cover, the shopping list."],
+      help_when: ["You have a long-term condition (such as diabetes, epilepsy, a thyroid condition or a mental health condition) or take regular medicines: see your GP before you stop contraception. Don't stop medicines on your own.", "There's a family history of a genetic condition: ask about genetic counselling."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: planning for your pregnancy", url: "https://www.pregnancybirthbaby.org.au/fertility-and-conception/pregnancy-planning/planning-for-your-pregnancy" },
+        { t: "Healthy Male: preconception checklist for men", url: "https://healthymale.org.au/health-article/preconception-health-checklist-men/" },
+        { t: "Pregnancy, Birth and Baby: genetic carrier screening", url: "https://www.pregnancybirthbaby.org.au/fertility-and-conception/pregnancy-planning/genetic-carrier-screening" },
+        { t: "Your Fertility: smoking and fertility", url: "https://www.yourfertility.org.au/everyone/drugs-chemicals/smoking" }
+      ],
+      checked: "Nov 2026",
+      tip: "Book a GP check for each of you, and start the folic acid and iodine now.",
+      sources: ["Pregnancy, Birth and Baby", "Healthy Male", "Your Fertility"]
+    },
+    {
+      id: "trying-timing", stage: "trying", kind: "guide", title: "How long it takes, and when to get help", emoji: "⏳",
+      blurb: "The fertile window, what's normal, and when to see a GP.",
+      guidance: [
+        "The fertile window is the day you ovulate and the 5 days before it. The 3 days up to and including ovulation are the most fertile. Sperm can live for about 5 days; the egg lasts about a day.",
+        "Having sex every 2–3 days covers the fertile window, even if your cycle is irregular. Ovulation kits and apps can help, but you don't need them.",
+        "Most healthy couples get pregnant within 12 months, many within 6. Each month, a woman under 30 has about a 20% chance; by 40 it's about 5%.",
+        "Both ages matter. Women's fertility falls from the early 30s and faster after 35. Men's fertility also falls with age, especially over 40.",
+        "After the pill, there's no need to wait. After an IUD or implant is removed, fertility usually returns straight away.",
+        "Fertility problems are as likely to involve the man as the woman, so both partners get tested. For men it starts with a semen test and blood tests."
+      ],
+      partner: ["Go to the GP together. Testing is for both of you.", "Keep sex about connection, not just the calendar. Pressure can make it harder for both of you."],
+      help_when: [
+        "See your GP if you haven't got pregnant after 12 months of trying and you're under 35, or after 6 months if you're 35 or older.",
+        "See your GP sooner if periods are irregular or absent, if you have endometriosis or PCOS, have had cancer treatment or pelvic infections, or if either partner knows of a fertility problem."
+      ],
+      links: [
+        { t: "Your Fertility: timing", url: "https://www.yourfertility.org.au/everyone/timing" },
+        { t: "Your Fertility: age and fertility", url: "https://www.yourfertility.org.au/everyone/age" },
+        { t: "Your Fertility: I've been trying for a while", url: "https://www.yourfertility.org.au/ive-been-trying-have-baby-while" },
+        { t: "Healthy Male: male infertility", url: "https://www.healthymale.org.au/mens-health/infertility" }
+      ],
+      checked: "Nov 2026",
+      tip: "Note down the date you started trying, so you'll know when it's time to see the GP.",
+      sources: ["Your Fertility", "Pregnancy, Birth and Baby", "Healthy Male"]
+    },
+    {
+      id: "fertility-treatment", stage: "trying", kind: "guide", title: "Fertility treatment: the basics", emoji: "🧪",
+      blurb: "Tests, the treatment options, what IVF involves, and costs.",
+      guidance: [
+        "It starts with your GP: tests for both partners (a semen test, hormone blood tests, an ultrasound, an STI check), then a referral to a fertility specialist if needed.",
+        "Treatment options include medicines to bring on ovulation, IUI (sperm placed in the uterus around ovulation, simpler and cheaper), surgery for problems like blocked tubes or endometriosis, IVF, and ICSI (one sperm injected into each egg, often used when sperm is the issue). Donor sperm, eggs or embryos are also options.",
+        "An IVF cycle takes about 6–8 weeks: hormone injections to grow eggs, egg collection under anaesthetic, fertilisation in the lab, then usually one embryo transferred 3–5 days later and a pregnancy test about 2 weeks after that.",
+        "Success depends most on the age of the person whose eggs are used. Many couples don't succeed on the first cycle. The government's YourIVFSuccess website shows clinics' results.",
+        "Costs: each IVF cycle can cost several thousand dollars out of pocket. Medicare covers part of it, and the Medicare Safety Net can help once you've spent a certain amount in a year. Ask clinics for a full written quote.",
+        "Clinics offer counselling, and it's worth using: treatment is physically and emotionally demanding, and the hormones can affect mood."
+      ],
+      partner: ["Go to the appointments, and learn the injection schedule. Offer to give the injections if she wants.", "Use the counselling together, not just when things go wrong."],
+      help_when: ["Severe tummy pain, bloating or shortness of breath during treatment: call your clinic straight away.", "You're struggling with low mood or the relationship is under strain: ask your clinic's counsellor, or call PANDA (1300 726 306) or Lifeline (13 11 14)."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: IVF", url: "https://www.pregnancybirthbaby.org.au/ivf" },
+        { t: "Pregnancy, Birth and Baby: fertility tests and treatments", url: "https://www.pregnancybirthbaby.org.au/fertility-and-conception/fertility/fertility-tests-and-treatments" },
+        { t: "YourIVFSuccess (Australian Government)", url: "https://www.yourivfsuccess.com.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Before choosing a clinic, write down your questions on costs, success rates for your age, and counselling.",
+      sources: ["Pregnancy, Birth and Baby", "VARTA", "Your Fertility"]
+    },
+    {
+      id: "trying-stress", stage: "trying", title: "When it's taking a while", emoji: "🫶",
+      blurb: "Looking after each other when trying for a baby gets hard.",
+      going_on: "Month after month of hoping and then a period can wear you both down. The person whose body it is often carries more of it, while the partner can feel helpless or shut out. Each of you may cope differently: one wants to talk, the other goes quiet. That isn't a sign you're not in it together.",
+      say: ["\"This month was hard. How are you going?\"", "\"I'm in this with you, whatever the tests show.\"", "\"Can we have a night off from talking about it?\""],
+      avoid: ["Blaming either body or either person", "\"Just relax and it'll happen\"", "Letting the calendar take over your whole relationship", "Keeping your own sadness to yourself so you look strong"],
+      steps: ["Agree how much you'll talk about it, and when. Some couples set a time and keep the rest of the week for other things.", "Plan something to look forward to around the time a period is due.", "Get tested together, early. Fertility problems are as likely to involve the man as the woman.", "Decide together what you'll tell family and friends, and how to answer \"so when are you two having kids?\"", "Keep intimacy that isn't about conceiving.", "Use the support available: your GP, the counsellor at a fertility clinic, or PANDA if low mood lasts more than 2 weeks."],
+      why: "Treating it as a problem you share, not one person's problem, helps couples stay close and get help sooner. Stress doesn't cause infertility, but it takes a toll on you both, so looking after each other matters.",
+      tip: "Plan one thing this month that has nothing to do with trying.",
+      sources: ["Pregnancy, Birth and Baby (IVF)", "Your Fertility", "VARTA", "COPE"],
+      scenarios: [
+        { q: "Her period has arrived again after 8 months of trying. She's crying in the bathroom.",
+          options: [
+            { t: "\"It'll happen. Next month's our month.\"", why: "Well meant, but it skips over how she feels right now." },
+            { t: "Sit with her. \"I'm gutted too. I'm here.\" Then ask what she needs tonight.", why: "Sharing the disappointment tells her she isn't on her own, and asking lets her lead." },
+            { t: "Give her some space and make dinner.", why: "Kind, but she may read it as you not caring. Check in first." }
+          ], best: 1 },
+        { q: "At a family barbecue, an aunt asks loudly, \"So when are you two giving us a grandbaby?\"",
+          options: [
+            { t: "Tell her you've been trying for a year and it's not working.", why: "That's private, and your partner may not want it shared. Agree together beforehand." },
+            { t: "Smile and use the line you agreed together: \"When it happens, you'll be the first to know.\" Then change the subject.", why: "A pre-agreed answer protects you both and keeps the decision about sharing in your hands." },
+            { t: "Snap at her that it's none of her business.", why: "Understandable, but it creates drama and more questions." }
+          ], best: 1 },
+        { q: "You've been trying for 13 months. You're both under 35. Your partner suggests seeing the GP, but you'd rather give it a few more months.",
+          options: [
+            { t: "Say it'll happen on its own, and she's overthinking it.", why: "After 12 months the advice is to get checked, and male factors are just as likely." },
+            { t: "Book GP appointments for both of you, and get your semen test done.", why: "Testing early is what's recommended, and taking your share of it shows you're a team." },
+            { t: "Agree she should go and get checked.", why: "Testing is for both partners. Fertility problems are as likely to involve the man as the woman." }
+          ], best: 1 }
+      ]
+    },
+
     // ---------- EXPECTING ----------
+    {
+      id: "just-found-out", stage: "expecting", kind: "guide", title: "Just found out: first steps", emoji: "📅",
+      blurb: "Seeing the GP, choosing your care, private health and telling people.",
+      guidance: [
+        "Book your first pregnancy appointment before 10 weeks, ideally at 6–8 weeks. Start with your GP, who can refer you, or go straight to a midwife service.",
+        "The first visit usually includes blood tests (blood group, iron, rubella and infection checks), blood pressure, weight, a urine test, and questions about how you're feeling.",
+        "Choose your model of care. Main options: public hospital care (free with Medicare), shared care (your GP or a midwife plus the hospital), midwifery group practice (the same midwife throughout, publicly funded), or a private obstetrician. There are also private midwives, birth centres and home birth.",
+        "Birth centres and midwifery group practices fill up fast, so ask about them early if you want one.",
+        "Private health: most policies have a 12-month waiting period for pregnancy and birth, and it has to be finished before you're admitted. Check your cover now. Medicare doesn't cover private accommodation, gap fees or the NIPT blood test.",
+        "Telling people: there's no right week. It's your choice. Work: there's no legal deadline, but you need to give at least 10 weeks' notice before parental leave, and you're protected from discrimination."
+      ],
+      partner: ["Go to the first appointment if you can. It's where the plan starts.", "Do the homework on care options and your health cover together.", "Agree together who to tell, and when."],
+      help_when: ["You have bleeding, severe pain or severe vomiting at any point: see the Warning signs in pregnancy card and call straight away.", "You have a health condition or take regular medicines: see your GP early, before the first booking-in visit."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: your first antenatal visit", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/your-first-antenatal-visit" },
+        { t: "Pregnancy, Birth and Baby: maternity models of care", url: "https://www.pregnancybirthbaby.org.au/healthcare-and-services/healthcare-professionals-and-services/maternity-models-of-care" },
+        { t: "Pregnancy, Birth and Baby: private health insurance and pregnancy", url: "https://www.pregnancybirthbaby.org.au/healthcare-and-services/medicare-insurance-and-digital-services/private-health-insurance-and-pregnancy" },
+        { t: "Pregnancy, Birth and Baby: when to tell people", url: "https://www.pregnancybirthbaby.org.au/pregnancy/nutrition-and-lifestyle/when-to-tell-people-you-are-pregnant" }
+      ],
+      checked: "Nov 2026",
+      tip: "Book the GP appointment this week, and look up what your hospital offers.",
+      sources: ["Pregnancy, Birth and Baby"]
+    },
     {
       id: "pregnancy-health", stage: "expecting", kind: "guide", title: "Health basics in pregnancy", emoji: "🍎",
       blurb: "Supplements, alcohol, smoking, food safety and caffeine.",
@@ -61,6 +198,52 @@
       checked: "Nov 2026",
       tip: "Put folic acid and iodine on the shopping list this week.",
       sources: ["Pregnancy, Birth and Baby", "NHMRC", "NHS", "ACOG"]
+    },
+    {
+      id: "pregnancy-warning-signs", stage: "expecting", kind: "guide", title: "Warning signs in pregnancy", emoji: "🚩",
+      blurb: "When to call your midwife or hospital straight away.",
+      guidance: [
+        "Most pregnancy niggles are normal. These signs aren't. If you're unsure, call: midwives would much rather hear from you.",
+        "Any time: vaginal bleeding, severe tummy pain, severe nausea or vomiting, clear fluid leaking from the vagina, fever or chills, short of breath or a racing heart, pain or swelling in one leg, or any blow to the tummy (a fall or a car accident).",
+        "Before 20 weeks: severe low tummy pain or cramping, or pain in the tip of the shoulder (especially with bleeding), or dizziness or fainting.",
+        "After 20 weeks: changes to your vision (flashing lights or blurring), sudden swelling of the face, hands or feet, a headache that doesn't go away with simple pain relief, pain under the ribs, or intense itching, especially of the hands and feet.",
+        "Baby moving less, differently, or not at all: go to hospital the same day. Don't wait until tomorrow.",
+        "See your doctor or midwife soon (not an emergency) for unusual discharge, stinging when you wee, or low mood or anxiety lasting more than 2 weeks."
+      ],
+      partner: ["Save the hospital's or midwife's number in both your phones.", "If she's unsure whether to call, make the call with her. Never talk her out of it.", "Be the driver: know the way to the hospital from the start of the pregnancy."],
+      help_when: ["Call your midwife, doctor or hospital birth suite straight away for any of the signs above.", "Call 000 for heavy bleeding, collapse, a seizure, or trouble breathing.", "Not sure? Call Pregnancy, Birth and Baby (1800 882 436) or healthdirect (1800 022 222)."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: warning signs during pregnancy", url: "https://www.pregnancybirthbaby.org.au/pregnancy/health-conditions-and-complications/warning-signs-during-pregnancy" },
+        { t: "Pregnancy, Birth and Baby: baby movements", url: "https://www.pregnancybirthbaby.org.au/pregnancy/health-conditions-and-complications/baby-movements-during-pregnancy" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put the birth suite number in both phones today, under a name you'll find fast.",
+      sources: ["Pregnancy, Birth and Baby"]
+    },
+    {
+      id: "appointments-tests", stage: "expecting", kind: "guide", title: "Appointments, scans and tests", emoji: "🩺",
+      blurb: "What happens when, which tests are optional, and which ones to go to together.",
+      guidance: [
+        "Expect about 10 visits for a first baby and fewer for later ones, with more if needed. All screening tests are optional; you can ask what each one is for before you decide.",
+        "8–14 weeks: dating scan, to confirm how far along you are.",
+        "From 10 weeks: NIPT, a blood test that screens for chromosome conditions. It costs about $450–800 and isn't covered by Medicare. Combined first trimester screening (a blood test at 9–13 weeks plus a scan at 11–13 weeks) is the Medicare-covered alternative. A high-risk result on either needs a diagnostic test (CVS or amniocentesis) to confirm.",
+        "Genetic carrier screening (for example cystic fibrosis, SMA and fragile X) is best done before or early in pregnancy. Medicare has covered the 3-condition test since November 2023.",
+        "Around 18–20 weeks: morphology scan, which checks the baby's growth and body. Medicare covers it, though there may be a gap fee.",
+        "24–28 weeks: glucose test for gestational diabetes (earlier if you're at higher risk). Iron levels are checked again around now.",
+        "28 and 34 weeks: anti-D injections, only if the mother's blood group is Rh negative.",
+        "35–37 weeks: group B strep swab. If it's positive, you'll be offered antibiotics during labour."
+      ],
+      partner: ["Go to the dating scan, the morphology scan, and any appointment where results or decisions are discussed.", "Talk through what you'd want to know from screening before the tests, not after.", "Keep a shared calendar of appointments."],
+      help_when: ["You're given a high-risk screening result: ask for genetic counselling, and take time to decide on next steps.", "You can't afford a test you want: ask your midwife or GP about Medicare-covered options."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: routine antenatal tests", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/routine-antenatal-tests" },
+        { t: "Pregnancy, Birth and Baby: NIPT", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/non-invasive-prenatal-testing-nipt" },
+        { t: "Pregnancy, Birth and Baby: morphology scan", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/morphology-scan" },
+        { t: "Pregnancy, Birth and Baby: genetic carrier screening", url: "https://www.pregnancybirthbaby.org.au/fertility-and-conception/pregnancy-planning/genetic-carrier-screening" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put the next scan in both your calendars now, and book the time off work.",
+      sources: ["Pregnancy, Birth and Baby"]
     },
     {
       id: "becoming-a-team", stage: "expecting", title: "Becoming a team", emoji: "🤝",
@@ -86,6 +269,51 @@
             { t: "Go to the scan but take the meeting on your phone in the waiting room.", why: "You're there in body only. Better to sort work out beforehand." }
           ], best: 1 }
       ]
+    },
+    {
+      id: "pregnancy-vaccines", stage: "expecting", kind: "guide", title: "Vaccines in pregnancy", emoji: "💉",
+      blurb: "Whooping cough, flu and RSV: when to have them, and for the people around the baby.",
+      guidance: [
+        "Whooping cough: one dose between 20 and 32 weeks, in every pregnancy. It passes protection to the baby before they're old enough for their own vaccines. Free under the National Immunisation Program.",
+        "Flu: at any stage of pregnancy, and it's safe while breastfeeding. Free.",
+        "RSV: one dose from 28 weeks, ideally before 36 weeks, to protect the baby in their first months. Free under the national RSV program since February 2025. If it isn't given, or is given less than 2 weeks before the birth, the baby can have an RSV immunisation instead.",
+        "COVID-19: if you've never been vaccinated, you can have it at any stage. If you have, you don't need a booster in pregnancy.",
+        "Live vaccines (such as MMR and chickenpox) aren't given during pregnancy.",
+        "People around the baby: anyone who'll spend time with the baby before 6 months and hasn't had a whooping cough vaccine in the last 10 years should have one at least 2 weeks before meeting the baby. See the Grandparent health and safety card."
+      ],
+      partner: ["Get your own whooping cough and flu vaccines at least 2 weeks before the baby arrives.", "Pass the message on to grandparents and regular carers early, so they have time."],
+      help_when: ["You're not sure which vaccines you've had, or you have a medical condition: ask your GP, midwife or pharmacist.", "Partners and family: ask your GP or pharmacist whether the vaccine is free for you. It varies, and there may be a fee to give it."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: vaccinations and pregnancy", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/vaccinations-and-pregnancy" },
+        { t: "Pregnancy, Birth and Baby: whooping cough and pregnancy", url: "https://www.pregnancybirthbaby.org.au/pregnancy/health-conditions-and-complications/whooping-cough-and-pregnancy" },
+        { t: "NCIRS: RSV frequently asked questions", url: "https://ncirs.org.au/ncirs-fact-sheets-faqs-and-other-resources/respiratory-syncytial-virus-rsv-frequently-asked" }
+      ],
+      checked: "Nov 2026",
+      tip: "Ask about whooping cough and flu vaccines at your next appointment, and text the grandparents about theirs.",
+      sources: ["Pregnancy, Birth and Baby", "NCIRS"]
+    },
+    {
+      id: "movements-side-sleep", stage: "expecting", kind: "guide", title: "Baby's movements and sleeping on your side", emoji: "🌙",
+      blurb: "The Safer Baby steps: know your baby's movements, and sleep on your side from 28 weeks.",
+      guidance: [
+        "Most people first feel the baby move somewhere between 16 and 24 weeks, often earlier in a second pregnancy.",
+        "There's no set number of kicks, and counting kicks is no longer recommended. Get to know your baby's own pattern. Babies have active and quiet times.",
+        "If movements slow down, change or stop, contact your midwife or hospital the same day. Don't wait until tomorrow, and don't try to get the baby moving first.",
+        "Don't use a home doppler or phone app to check on the baby. They can give false reassurance.",
+        "From 28 weeks, go to sleep on your side, at night and for naps. Either side is fine. If you wake up on your back, just roll over.",
+        "Growth: from about 24 weeks your midwife or doctor should measure the bump at each visit. Talk with them about the timing of birth if you have any risk factors.",
+        "Not smoking, and staying away from smoke, is one of the most important things you can do for the baby."
+      ],
+      partner: ["Ask her each day how the baby's moving. It keeps you both tuned in.", "If movements change, drive her in. Don't talk her out of it.", "Help her get comfortable on her side with pillows."],
+      help_when: ["Baby's movements have slowed down, changed or stopped: call your midwife or hospital straight away, any time of day or night.", "You've already been checked once and it happens again: call again. Every time counts."],
+      links: [
+        { t: "Safer Baby: your baby's movements matter", url: "https://www.saferbaby.org.au/preventative-steps/your-babys-movements-matter/" },
+        { t: "Safer Baby: sleep on your side", url: "https://www.saferbaby.org.au/preventative-steps/sleep-on-your-side/" },
+        { t: "Pregnancy, Birth and Baby: baby movements", url: "https://www.pregnancybirthbaby.org.au/pregnancy/health-conditions-and-complications/baby-movements-during-pregnancy" }
+      ],
+      checked: "Nov 2026",
+      tip: "Each evening, take a moment together to notice the baby's movements.",
+      sources: ["Safer Baby Bundle (Stillbirth CRE)", "Pregnancy, Birth and Baby"]
     },
     {
       id: "birth-ready", stage: "expecting", kind: "guide", title: "Getting ready for the birth", emoji: "🏥",

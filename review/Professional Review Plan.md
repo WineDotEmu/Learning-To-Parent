@@ -31,8 +31,8 @@ Every card is a paraphrased summary, not the original source.
 
 ## 2. How the app is laid out (5-minute tour)
 
-1. Open the app link. Along the top are **7 stages**: Expecting, Newborn (0–3 months), Baby (3–12 months), Toddler (1–3), Kids (3–12), Tweens and teens (12–19), Young adults (20+).
-2. Each stage has **cards**. There are two kinds:
+1. Open the app link. Along the top are **8 stages**: Trying for a baby, Expecting, Newborn (0–3 months), Baby (3–12 months), Toddler (1–3), Kids (3–12), Tweens and teens (12–19), Young adults (20+).
+2. Each stage has **cards**. There are three kinds:
    - **Health guides** (marked "Health guide", shaded pink in the workbook). These summarise official health, safety or legal guidance. Each has:
      - The official guidance
      - For the partner
@@ -46,6 +46,7 @@ Every card is a paraphrased summary, not the original source.
      - Why it works
      - Try this week
      - Sources
+   - **Try this at home** cards (Newborn to Kids, ages 0–5; marked "Try at home"): classic child-development studies turned into simple games for parents. Each has the typical age, Try this, What you might see, What it shows, and the study it's based on. Please check that the ages and findings match the research, that each one is safe to do at home, and that nothing reads as a test a child can fail.
 3. **Practice** (top menu): multiple-choice scenarios. Each has three options, and the app marks one as the **best answer** and explains why each option is or isn't best.
 4. **Get help** (top menu): Australian phone lines and crisis steps (a baby who won't stop crying; worried about your teen).
 5. **Today**: a daily tip (no need to review separately; the tips come from the cards).
@@ -58,11 +59,11 @@ You don't need to review the whole app. In the workbook's **Checklist** sheet, f
 
 | Reviewer | Main focus | Stages / cards |
 |---|---|---|
-| **Midwife** | Pregnancy health, birth, newborn safety | Expecting (all), Newborn (all), *Grandparent health and safety* |
+| **Midwife** | Pregnancy health, birth, newborn safety | Trying for a baby (health guides), Expecting (all), Newborn (all), *Grandparent health and safety* |
 | **Child & family health nurse** | Newborn to toddler health, sleep, feeding, development | Newborn, Baby, Toddler, *Bedwetting*, *Bedtime and sleep*, *Grandparent health and safety* |
-| **GP / paediatrician** | Medical accuracy, when-to-seek-help thresholds, vaccines, mental health | All **Health guides**, *Bedwetting*, *Milestones*, teen and young-adult mental health guides, *Hard conversations* |
+| **GP / paediatrician** | Medical accuracy, when-to-seek-help thresholds, vaccines, mental health | All **Health guides** (including Trying for a baby), *Bedwetting*, *Milestones*, teen and young-adult mental health guides, *Hard conversations* |
 | **Occupational therapist** | Development, self-care skills, sensory and emotional regulation, play, eating | Toddler (milestones, toilet training, play/screens), Kids: *Big meltdown*, *Giving up and perfectionism*, *Fussy eating*, *Sharing*, *Chores*, *Homework*, Baby: *Talking, reading and play* |
-| **Psychologist / counsellor** | Behaviour, emotions, relationships, mental health | Kids (all advice cards), Teens (all), Young adults (all), Expecting: *Your feelings*, Newborn: *First weeks as a team* |
+| **Psychologist / counsellor** | Behaviour, emotions, relationships, mental health | Kids (all advice cards), all **Try this at home** cards, Teens (all), Young adults (all), Trying for a baby: *When it's taking a while*, Expecting: *Your feelings*, Newborn: *First weeks as a team* |
 | **Teacher / school counsellor** | School, friendships, bullying, online safety | *Bullying*, *Friendship troubles*, *Homework*, *School pressure*, *Online safety* |
 | **Dietitian / allergy specialist** | Infant feeding, allergies, eating | *Starting solids and allergies*, *Fussy eating*, *Eating disorders* |
 
@@ -154,7 +155,7 @@ Use the **Issues** sheet, **one row per problem**, even if a card has several.
 
 | Column | What to put |
 |---|---|
-| **Ref** | The card's Ref from the Checklist (e.g. `C-012`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
+| **Ref** | The card's Ref from the Checklist (e.g. `C-027`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
 | **Card** | The card title. |
 | **Section** | Pick from the list: What's going on, Say, Avoid, Steps, Why it works, Tip, Guidance, For the partner, Get help when, Links, Scenario, Help page, Other. |
 | **Severity** | See below. |
@@ -179,7 +180,7 @@ Leave **Status** and **Liam's notes** blank; Liam uses those to track fixes.
 
 | Ref | Card | Section | Severity | Current text | What's wrong | Suggested change | Evidence |
 |---|---|---|---|---|---|---|---|
-| C-012 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
+| C-027 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
 
 *(This is only an example of the format.)*
 

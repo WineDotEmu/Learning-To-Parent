@@ -9,7 +9,7 @@ from openpyxl.utils import get_column_letter
 HERE = os.path.dirname(os.path.abspath(__file__))
 # In the GitHub repo the app is one level up; on Liam's computer it is ../Parenting App
 APP = os.path.join(HERE, "..") if os.path.exists(os.path.join(HERE, "..", "content")) else os.path.join(HERE, "..", "Parenting App")
-js = 'global.window={};["situations","kids-extra","early-years","teens","young-adults"].forEach(f=>require("./content/"+f+".js"));const C=window.CONTENT;process.stdout.write(JSON.stringify({stages:C.stages,cards:C.situations,help:C.help}))'
+js = 'global.window={};["situations","kids-extra","early-years","teens","young-adults","try-at-home"].forEach(f=>require("./content/"+f+".js"));const C=window.CONTENT;process.stdout.write(JSON.stringify({stages:C.stages,cards:C.situations,help:C.help}))'
 data = json.loads(subprocess.run(["node", "-e", js], cwd=APP, capture_output=True, text=True, check=True).stdout)
 out = os.path.join(HERE, "Review Workbook.xlsx")
 stages = {g["id"]: g for g in data["stages"]}
@@ -17,9 +17,9 @@ order = [g["id"] for g in data["stages"]]
 cards = sorted(data["cards"], key=lambda c: order.index(c["stage"]))
 
 MW, CHN, GP, OT, PSY, SCH, DIET = "Midwife", "Child & family health nurse", "GP / paediatrician", "Occupational therapist", "Psychologist / counsellor", "Teacher / school counsellor", "Dietitian / allergy"
-default = {"expecting": [MW], "newborn": [MW, CHN], "baby": [CHN, GP], "toddler": [CHN, OT], "kids": [PSY], "teens": [PSY], "adults": [PSY]}
+default = {"trying": [GP, MW], "expecting": [MW], "newborn": [MW, CHN], "baby": [CHN, GP], "toddler": [CHN, OT], "kids": [PSY], "teens": [PSY], "adults": [PSY]}
 extra = {
-  "pregnancy-health": [GP], "solids-allergy": [DIET], "milestones": [GP, OT], "toilet-training": [OT], "toddler-active": [OT],
+  "pregnancy-health": [GP], "pregnancy-warning-signs": [GP], "pregnancy-vaccines": [GP], "trying-stress": [PSY], "solids-allergy": [DIET], "milestones": [GP, OT], "toilet-training": [OT], "toddler-active": [OT],
   "toddler-tantrums": [PSY], "toddler-limits": [PSY], "serve-return": [OT], "separation": [PSY], "first-weeks-team": [PSY], "parent-feelings": [PSY],
   "tantrum": [OT], "frustration": [OT], "homework": [SCH, OT], "eating": [OT, DIET], "sharing": [OT], "chores": [OT], "sleep": [CHN],
   "bedwetting": [GP, CHN], "bullying": [SCH], "friends": [SCH], "hard-talks": [GP],
@@ -27,7 +27,7 @@ extra = {
   "teen-puberty": [GP], "teen-school": [SCH], "teen-driving": ["Anyone"],
   "adult-struggling": [GP], "grandparent-safety": [MW, CHN],
 }
-def who(c): return ", ".join(dict.fromkeys(default[c["stage"]] + extra.get(c["id"], [])))
+def who(c): return ", ".join(dict.fromkeys(default[c["stage"]] + extra.get(c["id"], []) + ([PSY] if c.get("kind") == "try" else [])))
 
 H = Font(bold=True, color="FFFFFF"); HF = PatternFill("solid", fgColor="2F7D6D")
 GUIDE = PatternFill("solid", fgColor="FBECE8"); WRAP = Alignment(wrap_text=True, vertical="top")
@@ -63,7 +63,7 @@ rows = [
   ("Minor", "Unclear, incomplete, or could be misread. Should be fixed."),
   ("Suggestion", "Wording, tone or something worth adding. Nice to have."),
   (None, None),
-  ("Example issue", "Ref C-012 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
+  ("Example issue", "Ref C-027 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
 ]
 for a, b in rows: st.append([a, b])
 st["A1"].font = Font(bold=True, size=14, color="2F7D6D")
@@ -80,7 +80,7 @@ header(ck, cols, [8, 16, 12, 38, 14, 12, 34, 14, 26, 10, 40, 22])
 n = 0
 for c in cards:
     n += 1; g = stages[c["stage"]]
-    ck.append([f"C-{n:03d}", g["title"], g["ages"], c["title"], "Health guide" if c.get("kind") == "guide" else "Advice card", None, who(c), c.get("checked", ""), "Not started", "", "", c["id"]])
+    ck.append([f"C-{n:03d}", g["title"], g["ages"], c["title"], {"guide": "Health guide", "try": "Try at home"}.get(c.get("kind"), "Advice card"), None, who(c), c.get("checked", ""), "Not started", "", "", c["id"]])
     r = ck.max_row
     ck.cell(row=r, column=6).value = f'=HYPERLINK({LINK}&"#/s/{c["id"]}","Open card")'
     if c.get("kind") == "guide":

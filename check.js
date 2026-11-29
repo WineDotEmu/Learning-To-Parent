@@ -5,6 +5,7 @@ require("./content/kids-extra.js");
 require("./content/early-years.js");
 require("./content/teens.js");
 require("./content/young-adults.js");
+require("./content/try-at-home.js");
 const { situations, stages, help } = window.CONTENT;
 const errs = [];
 const ids = new Set();
@@ -15,13 +16,18 @@ for (const s of situations) {
   if (ids.has(s.id)) errs.push("duplicate id " + s.id);
   ids.add(s.id);
   if (!stageIds.has(s.stage)) errs.push(`${s.id}: unknown stage ${s.stage}`);
-  req(s, ["title", "emoji", "blurb", "tip"]);
+  req(s, ["title", "emoji", "blurb"]);
+  if (s.kind !== "try") req(s, ["tip"]);
   arr(s, ["sources"]);
   if (s.kind === "guide") {
     // Health guides: official guidance + links + a "last checked" date, no quiz.
     req(s, ["checked"]); arr(s, ["guidance", "help_when", "links"]);
     (s.links || []).forEach(l => { if (!l.t || !/^https:\/\//.test(l.url)) errs.push(`${s.id}: bad link ${l.t}`); });
     if (s.scenarios) errs.push(`${s.id}: guides don't have scenarios`);
+  } else if (s.kind === "try") {
+    // Try this at home: steps, what you'll see, what it shows. No quiz.
+    req(s, ["age", "see", "shows"]); arr(s, ["try"]);
+    if (s.scenarios) errs.push(`${s.id}: try cards don't have scenarios`);
   } else {
     req(s, ["going_on", "why"]); arr(s, ["say", "avoid", "steps", "scenarios"]);
   }
@@ -35,9 +41,9 @@ for (const s of situations) {
   });
 }
 // Kids cards should each have 3+ scenarios so practice doesn't repeat.
-for (const s of situations) if (s.stage === "kids" && s.kind !== "guide" && s.scenarios.length < 3) errs.push(`${s.id}: only ${s.scenarios.length} scenarios (kids cards need 3+)`);
+for (const s of situations) if (s.stage === "kids" && !s.kind && s.scenarios.length < 3) errs.push(`${s.id}: only ${s.scenarios.length} scenarios (kids cards need 3+)`);
 for (const g of stages) if (!situations.some(s => s.stage === g.id)) errs.push(`stage ${g.id} has no cards`);
 if (!help || !help.lines.length || !help.crying.length) errs.push("help page content missing");
 const n = situations.reduce((a, s) => a + (s.scenarios || []).length, 0);
 if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-console.log(`OK: ${situations.length} cards (${situations.filter(s => s.kind === "guide").length} health guides), ${n} scenarios, ${stages.length} stages`);
+console.log(`OK: ${situations.length} cards (${situations.filter(s => s.kind === "guide").length} health guides, ${situations.filter(s => s.kind === "try").length} try-at-home), ${n} scenarios, ${stages.length} stages`);

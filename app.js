@@ -27,10 +27,13 @@
   function home(stageId) {
     if (stageById(stageId)) setStage(stageId);
     const g = stageById(getStage());
-    const list = C.situations.filter(s => s.stage === g.id);
+    const all = C.situations.filter(s => s.stage === g.id);
+    const list = all.filter(s => s.kind !== "try"), tries = all.filter(s => s.kind === "try");
     app.innerHTML = `<nav class="stages" aria-label="Life stage">${C.stages.map(x => `<a href="#/stage/${x.id}"${x.id === g.id ? ' class="on" aria-current="true"' : ""}>${x.emoji} ${esc(x.title)} <small>${esc(x.ages)}</small></a>`).join("")}</nav>
       <h1>${g.emoji} ${esc(g.title)} <small class="sub">${esc(g.ages)}</small></h1><p class="sub">${esc(g.intro)}</p>
-      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">Health guide</span>' : ""}</a>`).join("")}</div>`;
+      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">Health guide</span>' : ""}</a>`).join("")}</div>
+      ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
+      <div class="grid">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}`;
   }
 
   function guide(s) {
@@ -44,10 +47,21 @@
         <p class="src">Last checked ${esc(s.checked)}. Guidance changes, so check the links, and talk to your GP, midwife or child health nurse about your own situation.</p></div>`;
   }
 
+  function tryCard(s) {
+    app.innerHTML = `<p><a href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
+      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} <span class="pill">${esc(s.age)}</span></p>
+      <div class="card"><h2>Try this</h2><ol>${li(s.try)}</ol></div>
+      <div class="card"><h2>What you might see</h2><p>${esc(s.see)}</p><h2>What it shows</h2><p>${esc(s.shows)}</p></div>
+      ${s.note ? `<div class="warn"><b>Note:</b> ${esc(s.note)}</div>` : ""}
+      <div class="tip">A game, not a test. Ages are averages, and children vary by months either way. If they're not interested, try again in a month or two.</div>
+      <p class="src">Based on: ${esc(s.sources.join(" · "))}</p>`;
+  }
+
   function help() {
     const h = C.help;
     app.innerHTML = `<h1>Get help</h1><p class="sub">${esc(h.intro)}</p>
       <div class="card"><h2>Phone lines (Australia)</h2><ul class="lines">${h.lines.map(l => `<li>${tel(l.num)} <b>${esc(l.name)}</b>: ${esc(l.note)}</li>`).join("")}</ul></div>
+      ${h.pregnancy ? `<div class="warn"><h2>Worried in pregnancy</h2><ul>${li(h.pregnancy)}</ul></div>` : ""}
       <div class="warn"><h2>When the crying won't stop</h2><ol>${li(h.crying)}</ol></div>
       ${h.teen ? `<div class="warn"><h2>Worried about your teen</h2><ol>${li(h.teen)}</ol></div>` : ""}
       <div class="card"><h2>More</h2>${links(h.links)}<p class="src">Last checked ${esc(h.checked)}.</p></div>`;
@@ -57,6 +71,7 @@
     const s = byId(id);
     if (!s) return home();
     if (s.kind === "guide") return guide(s);
+    if (s.kind === "try") return tryCard(s);
     app.innerHTML = `<p><a href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
       <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
       <div class="card"><h2>What's likely going on</h2><p>${esc(s.going_on)}</p></div>
@@ -104,8 +119,8 @@
     const list = C.situations.filter(x => x.stage === getStage());
     const s = list[day % list.length];
     app.innerHTML = `<h1>Try this today</h1><p class="sub">${esc(stageById(getStage()).title)} · One small thing. No need to do it perfectly.</p>
-      <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip)}</b></p>
-      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}<a href="#/s/${s.id}">See the full card</a></div>
+      <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip || s.blurb)}</b></p>
+      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}${s.kind === "try" ? `<p>${esc(s.try[0])}</p>` : ""}<a href="#/s/${s.id}">See the full card</a></div>
       <div class="tip"><b>Tonight, ask yourself:</b> What went well? What would I try differently? (You're good inside, even on a hard day.)</div>`;
   }
 
