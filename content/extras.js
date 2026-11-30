@@ -4,27 +4,27 @@
   const C = window.CONTENT;
   C.tagline = "from trying for a baby to grown-up kids";
 
-  // Learning paths: a short, ordered set of cards for a moment in family life.
+  // Learning paths: a short, ordered set of cards for a moment in family life, in life order (the Paths page draws them as a roadmap).
   C.paths = [
-    { id: "trying", emoji: "🌱", title: "Trying for a baby", intro: "Getting healthy first, knowing when to get help, and looking after each other.",
+    { id: "trying", stage: "trying", when: "Before pregnancy", emoji: "🌱", title: "Trying for a baby", intro: "Getting healthy first, knowing when to get help, and looking after each other.",
       steps: ["trying-health", "trying-timing", "trying-stress", "fertility-treatment"] },
-    { id: "just-found-out", emoji: "📅", title: "We've just found out", intro: "The first few weeks: appointments, health basics, warning signs, and starting as a team.",
+    { id: "just-found-out", stage: "expecting", when: "Weeks 4–12", emoji: "📅", title: "We've just found out", intro: "The first few weeks: appointments, health basics, warning signs, and starting as a team.",
       steps: ["just-found-out", "pregnancy-health", "pregnancy-warning-signs", "appointments-tests", "becoming-a-team", "parent-feelings"] },
-    { id: "before-birth", emoji: "🏥", title: "Getting ready for the birth", intro: "For the second half of pregnancy: leave, birth choices, feeding, gear and the big day.",
+    { id: "before-birth", stage: "expecting", when: "Weeks 20–40", emoji: "🏥", title: "Getting ready for the birth", intro: "For the second half of pregnancy: leave, birth choices, feeding, gear and the big day.",
       steps: ["money-leave", "relationship-before-baby", "birth-choices", "feeding-plan", "gear-home", "siblings-ready", "birth-ready", "labour-stages"] },
-    { id: "first-week", emoji: "🍼", title: "First week home", intro: "Just the essentials for the first days: safe sleep, feeds and nappies, crying, nights, when to worry, and looking after each other.",
+    { id: "first-week", stage: "newborn", when: "Days 1–7", emoji: "🍼", title: "First week home", intro: "Just the essentials for the first days: safe sleep, feeds and nappies, crying, nights, when to worry, and looking after each other.",
       steps: ["safe-sleep", "first-days", "breastfeeding-early", "formula-feeding", "crying-settling", "nights", "unwell-newborn", "birth-recovery", "postnatal-mental-health", "first-weeks-team", "help"] },
-    { id: "first-months", emoji: "🌙", title: "The first three months", intro: "Once you're home: everyday care, getting through the nights, visitors, paperwork, and both parents finding their feet.",
+    { id: "first-months", stage: "newborn", when: "Weeks 1–12", emoji: "🌙", title: "The first three months", intro: "Once you're home: everyday care, getting through the nights, visitors, paperwork, and both parents finding their feet.",
       steps: ["newborn-care", "feeding-care", "nights", "visitors", "partner-bonding", "paperwork", "postnatal-mental-health", "try-turn-taking"] },
-    { id: "first-year", emoji: "🧸", title: "The first year", intro: "Talking and play, sleep changes, starting solids and separation.",
+    { id: "first-year", stage: "baby", when: "3–12 months", emoji: "🧸", title: "The first year", intro: "Talking and play, sleep changes, starting solids and separation.",
       steps: ["serve-return", "baby-sleep", "baby-vaccines", "baby-illness", "teething", "solids-allergy", "baby-choking", "baby-safety", "separation", "new-parent-lonely", "try-hide-toy"] },
-    { id: "back-to-work", emoji: "💼", title: "Going back to work", intro: "Planning the return, choosing care, settling in, and sharing the load.",
+    { id: "back-to-work", stage: "baby", when: "Often 6–12 months", emoji: "💼", title: "Going back to work", intro: "Planning the return, choosing care, settling in, and sharing the load.",
       steps: ["work-childcare", "separation", "baby-illness", "first-weeks-team"] },
-    { id: "big-feelings", emoji: "🌋", title: "Big feelings", intro: "Tantrums, limits and frustration, from toddlers to primary school, and how to repair after a blow-up.",
+    { id: "big-feelings", stage: "toddler", when: "1–8 years", emoji: "🌋", title: "Big feelings", intro: "Tantrums, limits and frustration, from toddlers to primary school, and how to repair after a blow-up.",
       steps: ["toddler-tantrums", "toddler-limits", "tantrum", "frustration", "anxiety", "repair"] },
-    { id: "school-years", emoji: "🎒", title: "The school years", intro: "Friends, homework, screens and bullying, and the praise that helps.",
+    { id: "school-years", stage: "kids", when: "5–12 years", emoji: "🎒", title: "The school years", intro: "Friends, homework, screens and bullying, and the praise that helps.",
       steps: ["friends", "homework", "screens", "bullying", "chores", "praise"] },
-    { id: "teen-years", emoji: "🎧", title: "Staying close in the teen years", intro: "Connection first, then rules, trust, phones, mental health and handing over independence.",
+    { id: "teen-years", stage: "teens", when: "12–19 years", emoji: "🎧", title: "Staying close in the teen years", intro: "Connection first, then rules, trust, phones, mental health and handing over independence.",
       steps: ["teen-connected", "teen-rules", "teen-trust", "teen-phones", "teen-mental-health", "teen-independence"] }
   ];
 

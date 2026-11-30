@@ -6,23 +6,23 @@
 <title>Parenting Toolkit</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f7d6d">
+<meta name="theme-color" content="#3d7356">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Parenting">
 <meta name="robots" content="noindex">
+<script>try { const t = localStorage.getItem("parenting-toolkit-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 <header>
   <a class="brand" href="#/">Parenting Toolkit <span id="age"></span></a>
   <nav>
     <a href="#/" data-nav="home">Topics</a>
-    <a href="#/paths" data-nav="paths">Paths</a>
+    <a href="#/paths" data-nav="paths">Roadmap</a>
     <a href="#/practice" data-nav="practice">Practice</a>
-    <a href="#/today" data-nav="today">Today</a>
-    <a href="#/together" data-nav="together">Same page</a>
     <a href="#/help" data-nav="help">Get help</a>
   </nav>
+  <button id="theme" class="theme" type="button"></button>
 </header>
 <main id="app"></main>
 <footer>For personal use. Based on parenting books, research and podcast conversations; not medical or professional advice.</footer>
