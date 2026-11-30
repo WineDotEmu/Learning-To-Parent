@@ -39,8 +39,8 @@
   const stageById = id => C.stages.find(g => g.id === id);
   const getStage = () => { try { const v = localStorage.getItem(SKEY); if (stageById(v)) return v; } catch (e) {} return "kids"; };
   const setStage = v => { try { localStorage.setItem(SKEY, v); } catch (e) {} };
-  const links = ls => `<ul>${ls.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join("")}</ul>`;
-  const tel = n => `<a href="tel:${n.replace(/\s/g, "")}">${esc(n)}</a>`;
+  const links = ls => `<div class="linkbtns">${ls.map(l => `<a class="pbtn soft" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} <span aria-hidden="true">↗</span></a>`).join("")}</div>`;
+  const tel = n => `<a class="pbtn call" href="tel:${n.replace(/\s/g, "")}">📞 ${esc(n)}</a>`;
 
   function home(stageId) {
     if (stageById(stageId)) setStage(stageId);
@@ -58,7 +58,7 @@
         <button class="tile" data-sheet="together"><span class="kicker">🤝 Same-page check-in</span><b>Five minutes for both parents, once a week</b><span id="together-count"></span></button>
       </div>
       <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><b id="sheet-title"></b><button class="x" aria-label="Close">✕</button></div><div id="sheet-body"></div></dialog>
-      ${list.some(advice) ? `<p><a href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
+      ${list.some(advice) ? `<p><a class="pbtn soft" href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
       <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">Health guide</span>' : ""}</a>`).join("")}</div>
       ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
       <div class="grid tries">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}
@@ -74,7 +74,7 @@
   }
 
   function guide(s) {
-    app.innerHTML = `<p><a href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
       <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
       <div class="card"><h2>The official guidance</h2><ul>${li(s.guidance)}</ul></div>
       ${s.partner ? `<div class="card"><h2>For the partner</h2><ul>${li(s.partner)}</ul></div>` : ""}
@@ -85,7 +85,7 @@
   }
 
   function tryCard(s) {
-    app.innerHTML = `<p><a href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
       <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} <span class="pill">${esc(s.age)}</span></p>
       <div class="card"><h2>Try this</h2><ol>${li(s.try)}</ol></div>
       <div class="card"><h2>What you might see</h2><p>${esc(s.see)}</p><h2>What it shows</h2><p>${esc(s.shows)}</p></div>
@@ -110,7 +110,7 @@
     if (!s) return home();
     if (s.kind === "guide") return guide(s);
     if (s.kind === "try") return tryCard(s);
-    app.innerHTML = `<p><a href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
       <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
       <div class="card"><h2>What's likely going on</h2><p>${esc(s.going_on)}</p></div>
       <div class="card"><h2><span class="pill">Say</span></h2><ul class="say">${li(s.say)}</ul>
@@ -118,7 +118,7 @@
       <div class="card"><h2>What to do</h2><ol>${li(s.steps)}</ol><h2>Why it works</h2><p>${esc(s.why)}</p></div>
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <p class="src">Sources: ${esc(s.sources.join(" · "))}</p>
-      <p><a href="#/fridge/${s.stage}/${s.id}">🖨️ Print as a fridge card</a></p>
+      <p><a class="pbtn soft" href="#/fridge/${s.stage}/${s.id}">🖨️ Print as a fridge card</a></p>
       <a class="btn primary" href="#/practice/${s.id}">Practise this (${s.scenarios.length} scenario${s.scenarios.length > 1 ? "s" : ""})</a>`;
   }
 
@@ -148,7 +148,7 @@
         btn.insertAdjacentHTML("beforeend", `<span class="fb">${o.i === sc.best ? "✓ " : ""}${esc(o.why)}</span>`);
       });
       document.getElementById("after").innerHTML = `<p><b>${right ? "Nice, that's the best option." : "Not quite. The best option is highlighted."}</b></p>
-        <div class="row"><button class="primary" id="next">Next scenario</button><a href="#/s/${s.id}">Read the full card</a></div>`;
+        <div class="row"><button class="primary" id="next">Next scenario</button><a class="pbtn" href="#/s/${s.id}">Read the full card</a></div>`;
       document.getElementById("next").onclick = () => practice(id);
     };
   }
@@ -167,11 +167,11 @@
       return;
     }
     const n = p.steps.length;
-    app.innerHTML = `<p><a href="#/paths">← The whole roadmap</a></p><p class="kicker">${esc(p.when)}</p><h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.intro)}</p>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/paths">← The whole roadmap</a></p><p class="kicker">${esc(p.when)}</p><h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.intro)}</p>
       <p class="src" id="count"></p><span class="meter"><span id="bar"></span></span>
       <ol class="road">${p.steps.map((sid, i) => { const s = sid === "help" ? { id: "help", emoji: "🆘", title: "Get help: phone lines and the crying plan", blurb: "Save the numbers before you need them." } : byId(sid); const k = "path:" + p.id + ":" + sid;
         return `<li><span class="node" aria-hidden="true" data-n="${i + 1}"></span><div class="card stop">
-          <a href="${sid === "help" ? "#/help" : "#/s/" + s.id}"><b>${s.emoji} ${esc(s.title)}</b></a><span class="src">${esc(s.blurb)}</span>
+          <a class="stop-title" href="${sid === "help" ? "#/help" : "#/s/" + s.id}"><b>${s.emoji} ${esc(s.title)}</b></a><span class="src">${esc(s.blurb)}</span>
           <label class="row"><input type="checkbox" data-k="${k}"${t[k] ? " checked" : ""}> <span>Done</span></label></div></li>`; }).join("")}
         <li class="end"><span class="node" aria-hidden="true">🏁</span><div class="stop"><b>End of the path</b><span class="src">Come back to any stop when you need it.</span></div></li></ol>`;
     const boxes = [...app.querySelectorAll("input[data-k]")];
@@ -204,7 +204,7 @@
   function fridge(stageId, id) {
     const g = stageById(stageId) || stageById(getStage());
     const list = id && byId(id) ? [byId(id)] : C.situations.filter(s => s.stage === g.id && advice(s));
-    app.innerHTML = `<div class="noprint"><p><a href="#/stage/${g.id}">← ${esc(g.title)}</a></p><h1>🖨️ Fridge cards</h1>
+    app.innerHTML = `<div class="noprint"><p><a class="pbtn soft back" href="#/stage/${g.id}">← ${esc(g.title)}</a></p><h1>🖨️ Fridge cards</h1>
       <p class="sub">The key points from each card, sized to print. Untick any you don't want, then print (or save as PDF).</p>
       <button class="primary" id="print">Print</button></div>
       <div class="fridge">${list.map(s => `<section class="fcard"><label class="noprint"><input type="checkbox" checked> Include</label>
@@ -227,8 +227,8 @@
     const { s, e } = todayPick(g);
     body.innerHTML = `<p class="sub">One small thing. No need to do it perfectly.</p>
       <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip)}</b></p>
-      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}<a href="#/s/${s.id}">See the full card</a></div>
-      ${e ? `<div class="card"><span class="pill">🔬 Experiment of the day · ${esc(e.age)}</span><p><b>${e.emoji} ${esc(e.title)}</b>: ${esc(e.blurb)}</p><a href="#/s/${e.id}">How to try it</a></div>` : ""}
+      ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}<a class="pbtn" href="#/s/${s.id}">See the full card →</a></div>
+      ${e ? `<div class="card"><span class="pill">🔬 Experiment of the day · ${esc(e.age)}</span><p><b>${e.emoji} ${esc(e.title)}</b>: ${esc(e.blurb)}</p><a class="pbtn" href="#/s/${e.id}">How to try it →</a></div>` : ""}
       <div class="tip"><b>Tonight, ask yourself:</b> What went well? What would I try differently? (You're good inside, even on a hard day.)</div>`;
   }
 

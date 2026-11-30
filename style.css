@@ -3,19 +3,34 @@
   --bg: #faf4e6; --card: #fffcf4; --ink: #1f3a2b; --muted: #546a5c; --line: #e8dcc2;
   --accent: #3d7356; --accent-ink: #ffffff; --good: #2f6b4a; --goodbg: #e2efdd; --bad: #9a4a32; --badbg: #f9e3d8;
   --mint: #e2efdd; --butter: #fbf0cc; --sky: #dcebf3; --lilac: #ebe2f3; --peach: #f9e3d8; --shadow: rgba(61, 82, 55, .08);
+  --btn: #3d7356; --btn-ink: #ffffff; --soft: #e2efdd; --soft-ink: #2f6b4a;
 }
 /* Dark mode follows the phone's setting unless the moon/sun button picked one (stored as data-theme). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #172019; --card: #1f2b23; --ink: #e9efe2; --muted: #a8b8aa; --line: #33443a;
     --accent: #9fd0ae; --accent-ink: #11261a; --good: #a6dcb5; --goodbg: #23382a; --bad: #f0ad95; --badbg: #3d2a22;
-    --mint: #23382a; --butter: #3a3524; --sky: #22323a; --lilac: #2f2a38; --peach: #3d2a22; --shadow: rgba(0, 0, 0, .25); }
+    --mint: #23382a; --butter: #3a3524; --sky: #22323a; --lilac: #2f2a38; --peach: #3d2a22; --shadow: rgba(0, 0, 0, .25); --btn: #f3e9d2; --btn-ink: #1f3a2b; --soft: #2a3a30; --soft-ink: #f3e9d2; }
 }
 :root[data-theme="dark"] { --bg: #172019; --card: #1f2b23; --ink: #e9efe2; --muted: #a8b8aa; --line: #33443a;
     --accent: #9fd0ae; --accent-ink: #11261a; --good: #a6dcb5; --goodbg: #23382a; --bad: #f0ad95; --badbg: #3d2a22;
-    --mint: #23382a; --butter: #3a3524; --sky: #22323a; --lilac: #2f2a38; --peach: #3d2a22; --shadow: rgba(0, 0, 0, .25); }
+    --mint: #23382a; --butter: #3a3524; --sky: #22323a; --lilac: #2f2a38; --peach: #3d2a22; --shadow: rgba(0, 0, 0, .25); --btn: #f3e9d2; --btn-ink: #1f3a2b; --soft: #2a3a30; --soft-ink: #f3e9d2; }
 * { box-sizing: border-box; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
+/* Inline links: a soft highlighter underline instead of the browser default. */
+a { text-decoration: underline; text-decoration-color: var(--soft); text-decoration-thickness: 3px; }
+/* Standalone links look like buttons: green in light mode, cream in dark mode. */
+.pbtn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.95em;
+  text-decoration: none; background: var(--btn); color: var(--btn-ink); border: 1px solid var(--btn); line-height: 1.3; transition: filter .15s, transform .15s; }
+.pbtn:hover { color: var(--btn-ink); filter: brightness(1.08); transform: translateY(-1px); }
+.pbtn.soft { background: var(--soft); color: var(--soft-ink); border-color: var(--soft); }
+.pbtn.soft:hover { color: var(--soft-ink); border-color: var(--soft-ink); }
+.pbtn.back { padding: 6px 14px; font-size: 0.88em; }
+.pbtn.call { padding: 6px 14px; margin: 2px 6px 2px 0; }
+.linkbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.card > .pbtn { margin-top: 4px; }
+.stop-title { text-decoration: none; color: var(--ink); }
+.stop-title:hover { color: var(--accent); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 2; }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
@@ -56,7 +71,7 @@ li { margin: 4px 0; }
 .src { color: var(--muted); font-size: 0.85em; }
 .tip { background: var(--butter); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
 button, .btn { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 10px 14px; text-align: left; text-decoration: none; display: inline-block; }
-button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); text-align: center; }
+button.primary, .btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); border-radius: 999px; font-weight: 600; text-align: center; }
 .opts { display: grid; gap: 10px; margin: 14px 0; }
 .opts button { width: 100%; }
 .opts button.good { background: var(--goodbg); border-color: var(--good); }
@@ -112,7 +127,8 @@ dialog#sheet::backdrop { background: rgba(31, 58, 43, .4); }
 .nextstop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 28px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 
 .warn { background: var(--badbg); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
-.lines li { margin: 6px 0; }
+.lines { list-style: none; padding-left: 0; }
+.lines li { margin: 8px 0; }
 .lines a { font-weight: 700; }
 
 /* Paths: a road of stops. A dashed road ahead, solid once a stop is done. */
@@ -153,6 +169,7 @@ dialog#sheet::backdrop { background: rgba(31, 58, 43, .4); }
 .fcard h2 { margin-top: 6px; }
 .fcard p { margin: 8px 0 0; }
 @media print {
+  .pbtn { background: none !important; color: #000 !important; border: 0; padding: 0; }
   header, footer, .noprint { display: none !important; }
   body { background: #fff; color: #000; font-size: 12pt; }
   main { max-width: none; padding: 0; }
