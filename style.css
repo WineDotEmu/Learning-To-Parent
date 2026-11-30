@@ -57,9 +57,11 @@ h2 { font-size: 1.1rem; margin: 22px 0 6px; }
 .grid .tile:nth-child(5n+3) .e { background: var(--sky); }
 .grid .tile:nth-child(5n+4) .e { background: var(--peach); }
 .grid .tile:nth-child(5n+5) .e { background: var(--lilac); }
+.pill.advice { background: var(--peach); color: var(--ink); }
 .grid.tries .pill { background: var(--lilac); color: var(--ink); }
 .tile b { display: block; margin-top: 4px; }
 .tile span { color: var(--muted); font-size: 0.9em; }
+.tile .pill { margin-top: 8px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 6px var(--shadow); padding: 16px; margin: 12px 0; }
 .card h2:first-child { margin-top: 0; }
 ul, ol { margin: 6px 0; padding-left: 22px; }
@@ -148,18 +150,35 @@ dialog#sheet::backdrop { background: rgba(31, 58, 43, .4); }
 .road .end .stop { padding: 18px 0 0; }
 .road label.row { gap: 8px; margin-top: 4px; color: var(--muted); }
 .road .done .stop b { color: var(--muted); }
+/* Roadmap stage signposts: each stage's paths share its pastel. */
+.road > li.sign { padding-bottom: 22px; }
+.road > li.sign .node { width: 52px; height: 52px; font-size: 1.5rem; background: var(--tone); border-color: var(--accent); top: 2px; }
+.road > li.sign.cur .node { box-shadow: 0 0 0 5px var(--goodbg); }
+.signlabel { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 12px; padding: 6px 16px; border-radius: 999px;
+  background: var(--tone); border: 2px solid var(--accent); color: var(--ink); text-decoration: none; position: relative; z-index: 1; }
+.road.zig .signlabel { margin-top: 0; }
+.signlabel b { font-size: 1.05rem; }
+.signlabel span { color: var(--muted); font-size: 0.85em; }
+.signlabel:hover { color: var(--ink); filter: brightness(0.97); }
+.road > li[style] .card.stop { background: var(--tone); border-color: transparent; }
+.road > li[style] .card.stop:hover { border-color: var(--accent); }
+.road > li[style] .meter { background: var(--card); }
 .meter { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 4px 0; }
 .meter > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
 @media (min-width: 700px) {
   /* The roadmap winds: stops alternate either side of a centre road. */
   .road.zig > li { width: 50%; padding: 0 40px 14px 0; }
-  .road.zig > li:nth-child(even) { margin-left: 50%; padding: 0 0 14px 40px; }
+  .road.zig > li.r { margin-left: 50%; padding: 0 0 14px 40px; }
   .road.zig > li::after { left: auto; right: -2px; }
-  .road.zig > li:nth-child(even)::after { right: auto; left: -2px; }
+  .road.zig > li.r::after { right: auto; left: -2px; }
   .road.zig .node { left: auto; right: -22px; }
-  .road.zig > li:nth-child(even) .node { right: auto; left: -22px; }
-  .road.zig > li:nth-child(odd) .stop { text-align: right; align-items: flex-end; }
-  .road.zig > li:nth-child(odd) .meter { align-self: stretch; }
+  .road.zig > li.r .node { right: auto; left: -22px; }
+  .road.zig > li:not(.r):not(.sign) .stop { text-align: right; align-items: flex-end; }
+  .road.zig > li .meter { align-self: stretch; }
+  /* Stage signposts sit across the centre of the road. */
+  .road.zig > li.sign { width: 100%; margin-left: 0; padding: 0 0 22px; text-align: center; }
+  .road.zig > li.sign::after { left: calc(50% - 2px); right: auto; }
+  .road.zig > li.sign .node { position: relative; left: auto; right: auto; top: 0; margin: 0 auto 8px; }
 }
 .checks { list-style: none; padding: 0; }
 .checks label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }

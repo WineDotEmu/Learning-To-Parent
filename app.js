@@ -30,6 +30,7 @@
   const ticks = () => { try { return JSON.parse(localStorage.getItem(TKEY)) || {}; } catch (e) { return {}; } };
   const setTick = (k, v) => { const t = ticks(); if (v) t[k] = 1; else delete t[k]; try { localStorage.setItem(TKEY, JSON.stringify(t)); } catch (e) {} };
   const advice = s => !s.kind;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
   const allScenarios = () => C.situations.flatMap(s => (s.scenarios || []).map((sc, i) => ({ s, sc, i })));
   const practisable = () => C.situations.filter(s => s.scenarios && s.scenarios.length);
@@ -59,7 +60,8 @@
       </div>
       <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><b id="sheet-title"></b><button class="x" aria-label="Close">✕</button></div><div id="sheet-body"></div></dialog>
       ${list.some(advice) ? `<p><a class="pbtn soft" href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
-      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">Health guide</span>' : ""}</a>`).join("")}</div>
+      <h2>📖 Guides and advice</h2><p class="sub">${plural(list.filter(x => x.kind === "guide").length, "health guide")} (the official facts, with links) and ${plural(list.filter(advice).length, "advice card")} (what to say and do, with scenarios to practise).</p>
+      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">🩺 Health guide</span>' : `<span class="pill advice">💬 Advice · ${s.scenarios.length} to practise</span>`}</a>`).join("")}</div>
       ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
       <div class="grid tries">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}
       <nav class="nextstop" aria-label="Previous and next stage">${prev ? `<a class="btn" href="#/stage/${prev.id}">← Before this: ${prev.emoji} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#/stage/${next.id}">Next stop: ${next.emoji} ${esc(next.title)} →</a>` : ""}</nav>`;
@@ -158,11 +160,18 @@
     const p = C.paths.find(x => x.id === id), t = ticks();
     if (!p) {
       const cur = getStage();
-      app.innerHTML = `<h1>🗺️ Your roadmap</h1><p class="sub">Short paths for the big moments, in the order life brings them. Each one is a few cards to read in order; tick them off as you go.</p>
-        <ol class="road zig">${C.paths.map(x => { const done = x.steps.filter(sid => t["path:" + x.id + ":" + sid]).length, all = done === x.steps.length;
-          return `<li class="${all ? "done" : x.stage === cur ? "here" : ""}"><span class="node" aria-hidden="true">${all ? "✓" : x.emoji}</span>
-            <a class="card stop" href="#/paths/${x.id}"><span class="kicker">${esc(x.when)}${x.stage === cur ? " · your stage" : ""}</span><b>${x.emoji} ${esc(x.title)}</b><span class="src">${esc(x.intro)}</span>
-            <span class="meter" role="img" aria-label="${done} of ${x.steps.length} done"><span style="width:${100 * done / x.steps.length}%"></span></span><span class="src">${done} of ${x.steps.length} done</span></a></li>`; }).join("")}
+      // Group the paths under a signpost for their stage; each stage gets its own pastel so its paths read as a set.
+      const tones = ["mint", "butter", "sky", "peach", "lilac"];
+      let side = 0;
+      const stop = (x, tone) => { const done = x.steps.filter(sid => t["path:" + x.id + ":" + sid]).length, all = done === x.steps.length;
+        return `<li class="${all ? "done" : x.stage === cur ? "here" : ""}${side++ % 2 ? " r" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${all ? "✓" : x.emoji}</span>
+          <a class="card stop" href="#/paths/${x.id}"><span class="kicker">${esc(x.when)}</span><b>${x.emoji} ${esc(x.title)}</b><span class="src">${esc(x.intro)}</span>
+          <span class="meter" role="img" aria-label="${done} of ${x.steps.length} done"><span style="width:${100 * done / x.steps.length}%"></span></span><span class="src">${done} of ${x.steps.length} done</span></a></li>`; };
+      app.innerHTML = `<h1>🗺️ Your roadmap</h1><p class="sub">Short paths for the big moments, grouped by stage, in the order life brings them. Each one is a few cards to read in order; tick them off as you go.</p>
+        <ol class="road zig">${C.stages.filter(g => C.paths.some(x => x.stage === g.id)).map((g, i) => { const tone = tones[i % tones.length];
+          return `<li class="sign${g.id === cur ? " cur" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${g.emoji}</span>
+            <a class="signlabel" href="#/stage/${g.id}"><b>${esc(g.title)}</b> <span>${esc(g.ages)}${g.id === cur ? " · your stage" : ""}</span></a></li>`
+            + C.paths.filter(x => x.stage === g.id).map(x => stop(x, tone)).join(""); }).join("")}
           <li class="end"><span class="node" aria-hidden="true">🏡</span><div class="stop"><b>And beyond</b><span class="src">The <a href="#/stage/adults">Young adults</a> cards cover the years after.</span></div></li></ol>`;
       return;
     }
