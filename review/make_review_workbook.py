@@ -19,7 +19,7 @@ cards = sorted(data["cards"], key=lambda c: order.index(c["stage"]))
 MW, CHN, GP, OT, PSY, SCH, DIET = "Midwife", "Child & family health nurse", "GP / paediatrician", "Occupational therapist", "Psychologist / counsellor", "Teacher / school counsellor", "Dietitian / allergy"
 default = {"trying": [GP, MW], "expecting": [MW], "newborn": [MW, CHN], "baby": [CHN, GP], "toddler": [CHN, OT], "kids": [PSY], "teens": [PSY], "adults": [PSY]}
 extra = {
-  "pregnancy-health": [GP], "pregnancy-warning-signs": [GP], "pregnancy-vaccines": [GP], "trying-stress": [PSY], "money-leave": ["Anyone"], "relationship-before-baby": [PSY], "bonding-bump": [PSY], "siblings-ready": [PSY], "gear-home": [CHN], "feeding-plan": [CHN], "different-paths": ["Anyone"], "solids-allergy": [DIET], "milestones": [GP, OT], "toilet-training": [OT], "toddler-active": [OT],
+  "pregnancy-health": [GP], "pregnancy-warning-signs": [GP], "pregnancy-vaccines": [GP], "trying-stress": [PSY], "money-leave": ["Anyone"], "relationship-before-baby": [PSY], "bonding-bump": [PSY], "siblings-ready": [PSY], "gear-home": [CHN], "feeding-plan": [CHN], "different-paths": ["Anyone"], "postnatal-mental-health": [PSY, GP], "nights": [PSY], "partner-bonding": [PSY], "visitors": [PSY], "sibling-adjust": [PSY], "new-parent-lonely": [PSY], "unwell-newborn": [GP], "baby-illness": [GP], "baby-vaccines": [GP], "birth-recovery": [GP], "paperwork": ["Anyone"], "work-childcare": ["Anyone"], "baby-choking": ["First aid trainer"], "baby-safety": ["Anyone"], "solids-allergy": [DIET], "milestones": [GP, OT], "toilet-training": [OT], "toddler-active": [OT],
   "toddler-tantrums": [PSY], "toddler-limits": [PSY], "serve-return": [OT], "separation": [PSY], "first-weeks-team": [PSY], "parent-feelings": [PSY],
   "tantrum": [OT], "frustration": [OT], "homework": [SCH, OT], "eating": [OT, DIET], "sharing": [OT], "chores": [OT], "sleep": [CHN],
   "bedwetting": [GP, CHN], "bullying": [SCH], "friends": [SCH], "hard-talks": [GP],
@@ -63,7 +63,7 @@ rows = [
   ("Minor", "Unclear, incomplete, or could be misread. Should be fixed."),
   ("Suggestion", "Wording, tone or something worth adding. Nice to have."),
   (None, None),
-  ("Example issue", "Ref C-035 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
+  ("Example issue", "Ref C-046 | Section: Guidance | Severity: Major | Current text: 'Start solids at around 6 months...' | What's wrong: ... | Suggested change: ... | Evidence: ASCIA 2026, p.3"),
 ]
 for a, b in rows: st.append([a, b])
 st["A1"].font = Font(bold=True, size=14, color="2F7D6D")

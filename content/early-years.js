@@ -10,8 +10,8 @@
   C.stages = [
     { id: "trying", title: "Trying for a baby", emoji: "🌱", ages: "Before pregnancy", intro: "Getting healthy first, how long it takes, when to get help, and looking after each other." },
     { id: "expecting", title: "Expecting", emoji: "🤰", ages: "Pregnancy", intro: "From finding out through to the birth, for both partners. Cards are in timeline order." },
-    { id: "newborn", title: "Newborn", emoji: "👶", ages: "0–3 months", intro: "Survival mode. Safe sleep, crying, feeding and looking after each other." },
-    { id: "baby", title: "Baby", emoji: "🧸", ages: "3–12 months", intro: "Talking, sleep changes, starting solids and separation." },
+    { id: "newborn", title: "Newborn", emoji: "👶", ages: "0–3 months", intro: "The first 3 months: safe sleep, feeds and nappies, crying and nights, when to worry, recovering from the birth, and looking after each other." },
+    { id: "baby", title: "Baby", emoji: "🧸", ages: "3–12 months", intro: "Talking and play, sleep, starting solids, illnesses and teething, safety as they start to move, and going back to work." },
     { id: "toddler", title: "Toddler", emoji: "🚼", ages: "1–3 years", intro: "Big feelings, limits, milestones and toilet training." },
     { id: "kids", title: "Kids", emoji: "🧒", ages: "3–12 years", intro: "Everyday situations and how to handle them." }
   ];
@@ -22,7 +22,10 @@
       { name: "Lifeline", num: "13 11 14", note: "24/7 crisis support." },
       { name: "PANDA National Helpline", num: "1300 726 306", note: "Perinatal anxiety and depression, for mums, dads and partners. 7 days. Not a crisis line." },
       { name: "Pregnancy, Birth and Baby", num: "1800 882 436", note: "Maternal and child health nurses, 7am–midnight AET, pregnancy to age 5." },
-      { name: "healthdirect", num: "1800 022 222", note: "24/7 nurse advice for any health worry." }
+      { name: "healthdirect", num: "1800 022 222", note: "24/7 nurse advice for any health worry." },
+      { name: "Poisons Information Centre", num: "13 11 26", note: "24/7, if a child may have swallowed medicine, chemicals or a button battery." },
+      { name: "ABA Breastfeeding Helpline", num: "1800 686 268", note: "Australian Breastfeeding Association volunteer counsellors." },
+      { name: "Gidget Foundation", num: "1300 851 758", note: "Support for expecting and new parents' emotional wellbeing." }
     ],
     crying: [
       "Check the basics: hungry, nappy, too hot or cold, unwell (fever or not feeding: call your GP or healthdirect).",
@@ -30,6 +33,13 @@
       "Breathe, have a glass of water, call someone. It's okay to let them cry for a few minutes while you calm down.",
       "Never shake a baby. Shaking for even a few seconds can cause brain damage or death.",
       "Go back when you're calmer. Crying peaks around 6–8 weeks and usually eases by 3–5 months."
+    ],
+    baby: [
+      "Call 000 if your baby is struggling to breathe, has blue or very pale lips, can't be woken, has a seizure, or has a purple or red rash that doesn't fade when you press it.",
+      "Any fever (38°C or more) in a baby under 3 months: go to the emergency department straight away.",
+      "Fewer wet nappies, not feeding, green vomit, or a baby who is floppy or getting sicker quickly: see a doctor or go to hospital now.",
+      "Choking and can't cough or breathe: call 000, then give up to 5 back blows and 5 chest thrusts (see Choking and first aid).",
+      "Not sure? healthdirect (1800 022 222, 24/7) or Pregnancy, Birth and Baby (1800 882 436). Poisons: 13 11 26."
     ],
     pregnancy: [
       "Bleeding, severe pain, fluid leaking, a bad headache or blurred vision, or a fall or blow to the tummy: call your midwife or hospital birth suite straight away.",
@@ -641,6 +651,109 @@
       sources: ["Red Nose", "AAP 2022 safe sleep policy"]
     },
     {
+      id: "first-days", stage: "newborn", kind: "guide", title: "The first days: feeds, nappies and jaundice", emoji: "🌅",
+      blurb: "What's normal in the first week, and what isn't.",
+      guidance: [
+        "Feeds: newborns feed often, about 8–12 or more times in 24 hours, sometimes hourly at first and through the night. Their tummies are tiny: colostrum, the thick yellow first milk, comes in small amounts that are just right.",
+        "Feed on cues, before crying: early cues are stirring, turning the head, opening the mouth and rooting. Crying is a late cue, and a crying baby is harder to feed.",
+        "Milk 'comes in' around day 3–5. Breasts may feel full and heavy; frequent feeds help.",
+        "Wet nappies: at least 1 on day 1, 2 on day 2, 3 on day 3, 4 on day 4, then at least 5–6 heavy wet nappies every day from day 5. Pale wee is good; dark, strong-smelling wee can mean not enough milk.",
+        "Poo: the first poos (meconium) are black and sticky, then greenish-brown, then mustard yellow by about day 5. In the first 6 weeks, most breastfed babies poo at least 3 times a day.",
+        "Losing a little weight after birth is normal. Your midwife or child health nurse will weigh the baby and check they're gaining again.",
+        "Jaundice (yellow skin and eyes) is common: about 1 in 2 full-term babies get it, usually from day 2–4, fading by 1–2 weeks. Frequent feeds help.",
+        "Hospital checks before you go home include the heel prick test, the hearing screen and a full baby check. Your child health nurse will visit or see you in the first couple of weeks."
+      ],
+      partner: ["Keep a simple log of feeds and wet and dirty nappies for the first week. Midwives will ask.", "Bring the baby to feeds, do the nappies and settling, and keep water and snacks within reach."],
+      help_when: [
+        "Jaundice in the first 24 hours, or jaundice with a fever, pale poo or dark wee: go to hospital or call 000.",
+        "Jaundice that spreads down the body, gets worse after a week or hasn't gone after 2 weeks: see a doctor or child health nurse the same day.",
+        "Fewer wet nappies than expected, a rusty orange stain in the nappy after day 4, no poo for a day, or the baby is too sleepy to feed: call your midwife, child health nurse or GP the same day.",
+        "Fever of 38°C or more in a baby under 3 months: go to the emergency department straight away."
+      ],
+      links: [
+        { t: "Australian Breastfeeding Association: feeds and nappies in the first week", url: "https://www.breastfeeding.asn.au/resources/feeds-and-nappies-first-week" },
+        { t: "Pregnancy, Birth and Baby: your baby's first 24 hours", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/after-birth/babys-first-24-hours" },
+        { t: "Pregnancy, Birth and Baby: poos and wees", url: "https://www.pregnancybirthbaby.org.au/babies/daily-care/poos-and-wees" },
+        { t: "Pregnancy, Birth and Baby: jaundice in babies", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/jaundice-in-babies" }
+      ],
+      checked: "Nov 2026",
+      tip: "Stick a feeds and nappies tally on the fridge for the first week.",
+      sources: ["Australian Breastfeeding Association", "Pregnancy, Birth and Baby"]
+    },
+    {
+      id: "breastfeeding-early", stage: "newborn", kind: "guide", title: "Breastfeeding: the first weeks", emoji: "🤱",
+      blurb: "Attachment, cluster feeding, sore nipples, mastitis, and getting enough.",
+      guidance: [
+        "Good attachment: baby's head, shoulders and back in a straight line, nose and mouth level with the nipple, mouth wide open with plenty of breast in. Feeding shouldn't keep hurting. Pain that continues usually means the attachment needs adjusting.",
+        "Cluster feeding (lots of short feeds close together, often in the evening or during growth spurts) is normal and helps build supply.",
+        "Supply builds with frequent feeds and skin-to-skin. Topping up with formula without advice can make supply harder to build.",
+        "Signs baby is getting enough: 5–6 or more heavy wet nappies a day, regular poos, steady weight gain, and periods of being alert and content.",
+        "Engorgement (hard, full breasts around day 3–5): feed often; cold packs between feeds can help. It usually settles.",
+        "Mastitis: a sore, hard, red area on the breast, often with flu-like symptoms. Keep breastfeeding and see a health professional promptly.",
+        "Cracked or bleeding nipples are usually an attachment problem: get help early from your midwife, child health nurse or a lactation consultant."
+      ],
+      partner: ["Learn what good attachment looks like so you can help at 3am.", "Protect her rest: take the baby between feeds, handle visitors, keep the house running.", "Be the one to call for help when feeding is hard. Early help makes a big difference."],
+      help_when: ["Ongoing nipple pain, a red painful area with fever, or worries about weight or wet nappies: call your midwife, child health nurse, GP or the ABA Breastfeeding Helpline (1800 686 268).", "You feel unwell with a high fever: see a doctor the same day."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: breastfeeding your baby", url: "https://www.pregnancybirthbaby.org.au/babies/feeding-and-nutrition/breastfeeding-your-baby" },
+        { t: "Pregnancy, Birth and Baby: common breastfeeding problems", url: "https://www.pregnancybirthbaby.org.au/womens-health/postnatal-health/common-breastfeeding-problems" },
+        { t: "Australian Breastfeeding Association: the first week", url: "https://www.breastfeeding.asn.au/resources/first-week" }
+      ],
+      checked: "Nov 2026",
+      tip: "Find your nearest Australian Breastfeeding Association group or lactation clinic before you need it.",
+      sources: ["Pregnancy, Birth and Baby", "Australian Breastfeeding Association"]
+    },
+    {
+      id: "formula-feeding", stage: "newborn", kind: "guide", title: "Bottle and formula feeding safely", emoji: "🍶",
+      blurb: "Choosing, making up, storing and giving formula.",
+      guidance: [
+        "Use a standard infant formula (usually cow's-milk based) until 12 months. 'Follow-on' formula from 6 months is optional. Use soy or special formulas only on professional advice. Cow's milk isn't suitable as a main drink before 12 months.",
+        "Making a bottle: boil fresh tap water and let it cool to lukewarm. Pour the water into a clean, sterilised bottle first, then add powder with the scoop from that tin: loose, level, not packed. Shake well and test a few drops on your wrist.",
+        "Always follow the tin exactly: too weak can affect growth; too strong can cause constipation and other problems.",
+        "Never microwave a bottle (it heats unevenly). Warm it in a jug of hot water or a bottle warmer.",
+        "Throw away any formula left in the bottle after a feed, and anything not used within 1 hour. Boiled, cooled water can be kept sealed in the back of the fridge for up to 24 hours.",
+        "Wash and sterilise bottles and teats until your baby is 12 months old.",
+        "How much: as a rough guide, about 150 mL per kg of body weight a day from 5 days to 3 months, less per kg as they grow. Babies vary, so follow their hunger cues and your child health nurse's advice.",
+        "Paced feeding: hold baby fairly upright, use a slow-flow teat, let them pause, and never prop a bottle."
+      ],
+      partner: ["Own the bottle station: washing, sterilising and making up feeds.", "Do some night feeds so each of you gets a longer sleep."],
+      help_when: ["Your baby isn't gaining weight, has fewer than 6 wet nappies a day, vomits forcefully, or has blood in their poo: see your GP or child health nurse.", "You're thinking of switching formulas because of symptoms: talk to your GP or child health nurse first."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: feeding your baby with formula", url: "https://www.pregnancybirthbaby.org.au/babies/feeding-and-nutrition/feeding-your-baby-with-formula" },
+        { t: "Pregnancy, Birth and Baby: cleaning and sterilising bottles", url: "https://www.pregnancybirthbaby.org.au/babies/feeding-and-nutrition/cleaning-and-sterilising-baby-bottles" }
+      ],
+      checked: "Nov 2026",
+      tip: "Write the scoops-to-water ratio from your tin on a sticky note by the kettle.",
+      sources: ["Pregnancy, Birth and Baby", "NHMRC Infant Feeding Guidelines (via PBB)"]
+    },
+    {
+      id: "newborn-care", stage: "newborn", kind: "guide", title: "Baths, cord, nappies and spit-up", emoji: "🛁",
+      blurb: "Everyday newborn care, and when spit-up or a rash needs a doctor.",
+      guidance: [
+        "Baths: 2–3 a week is plenty. Use warm water (around 37°C; test with your wrist or elbow), support the head, and never leave the baby alone in the bath, even briefly. Set hot water to come out at no more than 50°C.",
+        "Umbilical cord: the stump usually falls off within 1–2 weeks. Keep it clean and dry with water and cotton pads (no creams or antiseptics), fold the nappy below it, and never pull it off.",
+        "Nappy rash comes from damp or dirty skin. Change nappies often, clean gently, let the skin air-dry when you can. See a doctor if it doesn't improve.",
+        "Spit-up is common and normal. A 'happy spitter' who is feeding well and gaining weight doesn't need treatment, and most grow out of it by 12–18 months.",
+        "Burping is optional: there's no evidence it reduces crying, but it doesn't hurt. Spit-up with burps is normal.",
+        "Crying usually peaks around 6–8 weeks and settles by about 4 months (see Crying and settling)."
+      ],
+      partner: ["Make bath time your job. It's a great way to bond.", "Keep a nappy kit stocked in two places (the change table and a bag)."],
+      help_when: [
+        "Redness, swelling, a bad smell or discharge around the cord: see your GP or child health nurse.",
+        "Forceful (projectile) vomiting, green, yellow or bloody vomit, blood in the poo, a swollen tummy, refusing feeds, or slow weight gain: see a doctor.",
+        "Never shake a baby. If a baby has been shaken, call 000."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: washing your baby", url: "https://www.pregnancybirthbaby.org.au/babies/daily-care/washing-your-baby" },
+        { t: "Pregnancy, Birth and Baby: umbilical cord care", url: "https://www.pregnancybirthbaby.org.au/babies/daily-care/umbilical-care" },
+        { t: "Pregnancy, Birth and Baby: nappy rash", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/nappy-rash" },
+        { t: "Pregnancy, Birth and Baby: spitting up", url: "https://www.pregnancybirthbaby.org.au/babies/daily-care/spitting-up-in-babies" }
+      ],
+      checked: "Nov 2026",
+      tip: "Check your hot water system's temperature setting this week.",
+      sources: ["Pregnancy, Birth and Baby", "Royal Children's Hospital Melbourne"]
+    },
+    {
       id: "crying-settling", stage: "newborn", title: "Crying and settling", emoji: "😭",
       blurb: "Tired signs, settling techniques, and the crying peak at 6–8 weeks.",
       going_on: "Newborn crying increases from about 2 weeks, peaks around 6–8 weeks, and usually eases by 3–5 months. Some crying can't be soothed, and that's normal. Babies settle best when you catch the early tired signs.",
@@ -662,6 +775,12 @@
             { t: "Play a bit longer to tire him out so he sleeps longer.", why: "Overtired babies usually find it harder, not easier, to settle." },
             { t: "Take him to a dim room, wrap him lightly, and rock or pat him on his back until he's drowsy.", why: "Catches the early tired signs and uses responsive settling." },
             { t: "Wait until he cries; then you'll know he's tired.", why: "Crying is the last tired sign; by then settling is harder." }
+          ], best: 1 },
+        { q: "Your 7-week-old has cried every evening for weeks. A relative says you're spoiling her by picking her up.",
+          options: [
+            { t: "Stop picking her up so she learns to settle.", why: "Young babies can't be spoiled. Responding builds security." },
+            { t: "Keep comforting her, remind yourself the crying peak usually passes by 3–4 months, and share the evenings with your partner.", why: "Responsive comfort is right for young babies, and sharing the load protects you." },
+            { t: "Try a new settling method every night until one works.", why: "Constant changes can make it harder. Consistency helps." }
           ], best: 1 }
       ]
     },
@@ -709,10 +828,217 @@
             { t: "Leave the baby stuff to her until feeding's done, and focus on work.", why: "It shuts you out of the baby's first months, and leaves her doing it all." },
             { t: "Take over everything around the feeds: bring the baby to her, burp, change, settle and bath, and do skin-to-skin.", why: "There's plenty for you besides feeding, and it builds your own bond and confidence." },
             { t: "Ask her to switch to formula so you can share the feeds.", why: "Feeding is her decision to make with her midwife. There are other ways to be involved." }
+          ], best: 1 },
+        { q: "Three weeks in, your partner says she feels like she's doing everything and you're 'helping'.",
+          options: [
+            { t: "Point out everything you've done this week.", why: "Keeping score turns it into a contest. Hear what she's saying first." },
+            { t: "Ask which whole jobs you can own completely (nights, baths, meals, shopping), and take them over without being asked.", why: "Owning tasks, not 'helping', shares the mental load as well as the work." },
+            { t: "Tell her you're tired too because of work.", why: "Probably true, but it doesn't solve the imbalance she's describing." }
           ], best: 1 }
       ]
     },
 
+    {
+      id: "unwell-newborn", stage: "newborn", kind: "guide", title: "When your newborn is unwell", emoji: "🌡️",
+      blurb: "Fever under 3 months, signs of serious illness, and medicines.",
+      guidance: [
+        "A fever is a temperature of 38°C or more. In a baby under 3 months, any fever needs to be checked by a doctor straight away: go to the emergency department.",
+        "Take the temperature under the arm with a digital thermometer. Forehead strips and dummy thermometers aren't reliable, and ear thermometers aren't recommended for young babies.",
+        "Young babies can get sick quickly, so trust your instincts. If your baby seems unwell, get them checked, even if there's no fever.",
+        "Signs a baby needs to see a doctor urgently: floppy or very drowsy, not feeding well, fewer than 4 wet nappies in 24 hours, a high-pitched cry, or repeated vomiting.",
+        "Medicines: don't give any medicine to a baby under 1 month without talking to a doctor. Paracetamol can be used from 1 month, dosed by weight, using the syringe that comes with it. Ibuprofen isn't for babies under 3 months. Never give aspirin.",
+        "Treat the baby, not the number: if your baby is comfortable and feeding, you don't need to bring a temperature down. Never use a cold bath or shower to cool a baby."
+      ],
+      partner: ["Save the nearest children's emergency department and healthdirect (1800 022 222) in your phone.", "Whoever takes the baby to hospital: bring the child health record and a list of feeds, nappies and any medicines given."],
+      help_when: [
+        "Call 000 if your baby: is struggling to breathe or breathing with pauses; has blue or very pale lips or skin; can't be woken or is unresponsive; has a seizure; or has a purple or red rash that doesn't fade when you press on it.",
+        "Go to the emergency department now for: a fever of 38°C or more under 3 months, green or bloody vomit, signs of dehydration, or a baby who is getting sicker quickly.",
+        "Not sure? Call healthdirect (1800 022 222, 24/7) or Pregnancy, Birth and Baby (1800 882 436)."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: fever in babies", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/fever-in-babies" },
+        { t: "Pregnancy, Birth and Baby: how to tell if your child is sick", url: "https://www.pregnancybirthbaby.org.au/children/health-and-wellbeing/how-to-tell-if-your-child-is-sick" },
+        { t: "RCH Kids Health Info: fever", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Fever_in_children/" },
+        { t: "Pregnancy, Birth and Baby: medicines for babies and children", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/medicines-for-babies-and-children" }
+      ],
+      checked: "Nov 2026",
+      tip: "Buy a digital thermometer and write your baby's latest weight inside the medicine cupboard.",
+      sources: ["Pregnancy, Birth and Baby", "Royal Children's Hospital Melbourne", "Sydney Children's Hospitals Network"]
+    },
+    {
+      id: "birth-recovery", stage: "newborn", kind: "guide", title: "Recovering from the birth", emoji: "🩹",
+      blurb: "Bleeding, stitches, caesarean healing, pelvic floor, the 6-week check and contraception.",
+      guidance: [
+        "Bleeding (lochia) is heaviest in the first few days, then gets lighter and changes from red to brown to creamy over several weeks. It can last up to 6 weeks.",
+        "Stitches and soreness: ice packs, pain relief, lying down to take pressure off, and plain warm water to wash, patting dry. Stitches usually dissolve in 1–2 weeks. Drink plenty of water and eat fibre so you don't strain on the toilet.",
+        "Afterpains (period-like cramps as the uterus shrinks) are common, especially while breastfeeding and after second or later babies. A warm pack and pain relief help.",
+        "After a caesarean: keep the wound clean and dry, pat it dry after a shower, wear loose clothes, lift nothing heavier than the baby, and expect wound soreness to ease over 3–6 months. Driving may take 2–6 weeks.",
+        "Pelvic floor: about 1 in 3 women leak urine after having a baby. Start gentle pelvic floor exercises as soon as you're comfortable. If leaking or a heavy, dragging feeling lasts beyond about 6 months, see your GP or a women's health physiotherapist. It's treatable.",
+        "6-week check: your own check-up (often alongside the baby's) covers healing, bleeding, blood pressure, bladder and bowel, mood, sex and contraception.",
+        "Contraception: you can get pregnant from about 3 weeks after birth, before your first period and even while breastfeeding. Use contraception from 21 days if you don't want to get pregnant. Breastfeeding alone isn't reliable.",
+        "Sex: there's no set time. Many doctors suggest waiting 4–6 weeks, and until you've healed and feel ready. Dryness is common, especially while breastfeeding; lubricant helps."
+      ],
+      partner: ["Take over lifting, carrying, housework and nights as much as you can, especially after a caesarean.", "Sex can wait. Ask, don't assume, and keep being close in other ways.", "Know the warning signs below, because she may not notice them herself when she's exhausted."],
+      help_when: [
+        "Call 000 if she gave birth in the last 24 hours and is bleeding heavily, or at any time if she's bleeding heavily and feels faint, dizzy, clammy, breathless or has a racing heart.",
+        "Go to emergency or call the hospital straight away for: soaking a pad every hour or two, large clots, a sudden increase in bright red bleeding, or chest pain or trouble breathing.",
+        "Contact a doctor or midwife straight away for: a fever (37.5–38°C or more) or chills, bad-smelling blood loss or discharge, worsening tummy pain, pain, swelling or redness in one leg, a severe headache, blurred vision, a red or oozing wound, or a hard, painful lump in the breast with fever."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: your first few days after birth", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/after-birth/your-first-few-days-after-giving-birth" },
+        { t: "Pregnancy, Birth and Baby: postpartum haemorrhage", url: "https://www.pregnancybirthbaby.org.au/womens-health/postnatal-health/postpartum-haemorrhage" },
+        { t: "Pregnancy, Birth and Baby: recovery after a caesarean", url: "https://www.pregnancybirthbaby.org.au/labour-and-birth/caesarean/recovery-after-a-caesarean" },
+        { t: "Pregnancy, Birth and Baby: bladder weakness after birth", url: "https://www.pregnancybirthbaby.org.au/womens-health/postnatal-health/bladder-weakness-after-birth" },
+        { t: "Pregnancy, Birth and Baby: the 6-week postnatal check", url: "https://www.pregnancybirthbaby.org.au/womens-health/postnatal-health/6-week-postnatal-check" },
+        { t: "Pregnancy, Birth and Baby: sex and intimacy after a baby", url: "https://www.pregnancybirthbaby.org.au/womens-health/wellbeing-and-lifestyle/sex-and-intimacy-after-having-a-baby" }
+      ],
+      checked: "Nov 2026",
+      tip: "Book your own 6-week check now, at the same time as the baby's.",
+      sources: ["Pregnancy, Birth and Baby", "Continence Foundation of Australia (Pelvic Floor First)"]
+    },
+    {
+      id: "postnatal-mental-health", stage: "newborn", kind: "guide", title: "Baby blues, postnatal depression and anxiety", emoji: "💙",
+      blurb: "What's normal, what isn't, and getting help, for mums, dads and partners.",
+      guidance: [
+        "Baby blues: about 4 in 5 new mothers have mood swings, tears, anxiety or trouble sleeping in the first week, often around day 3–5. They pass on their own, usually within about 10 days.",
+        "Postnatal depression: low mood, feeling numb or hopeless, losing interest, changes to sleep and appetite, feeling worthless, or thoughts of harming yourself or the baby, lasting 2 weeks or more. It affects about 1 in 7 mothers in the first year, and up to 1 in 10 fathers and partners.",
+        "Postnatal anxiety often comes with depression or on its own: constant worry, racing thoughts, feeling on edge, panic attacks.",
+        "Partners and dads can show it differently: irritability, anger, working longer hours, drinking more, or withdrawing.",
+        "Postnatal psychosis is rare (about 1–2 in 1,000) and usually starts in the first 4 weeks: sudden changes in mood or energy, confusion, strange beliefs, not sleeping. It's a medical emergency.",
+        "Birth trauma: up to 1 in 3 people find their birth traumatic in some way, partners included. You can ask the hospital for a debrief, even weeks later, and talk to your GP.",
+        "It's common, it's not your fault, and treatment works: talking therapy, support, and sometimes medication. Your GP is a good place to start."
+      ],
+      partner: ["Check in every few days: \"How are you really going?\" Then listen.", "Watch for changes lasting 2 weeks in each other, and offer to book the GP or make the call together.", "Look after your own mental health too. Up to 1 in 10 dads struggle."],
+      help_when: [
+        "Thoughts of harming yourself or the baby, or signs of psychosis: call 000 or go to the emergency department. Lifeline: 13 11 14 (24/7).",
+        "Symptoms lasting 2 weeks or more: see your GP, or call the PANDA National Helpline (1300 726 306) or Gidget Foundation (1300 851 758).",
+        "A difficult birth that keeps coming back to you: talk to your GP or midwife, or the Australasian Birth Trauma Association."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: baby blues", url: "https://www.pregnancybirthbaby.org.au/womens-health/mental-health/baby-blues" },
+        { t: "Pregnancy, Birth and Baby: postnatal depression", url: "https://www.pregnancybirthbaby.org.au/womens-health/mental-health/postnatal-depression" },
+        { t: "PANDA: postnatal psychosis", url: "https://www.panda.org.au/get-support/support-postnatal-psychosis" },
+        { t: "Pregnancy, Birth and Baby: birth trauma", url: "https://www.pregnancybirthbaby.org.au/womens-health/mental-health/birth-trauma-emotional" },
+        { t: "PANDA", url: "https://panda.org.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put PANDA (1300 726 306) in both phones, and agree to tell each other if either of you is struggling.",
+      sources: ["Pregnancy, Birth and Baby", "healthdirect", "PANDA"]
+    },
+    {
+      id: "paperwork", stage: "newborn", kind: "guide", title: "Paperwork after the birth", emoji: "🗂️",
+      blurb: "Birth registration, Medicare, payments and the health record.",
+      guidance: [
+        "Register the birth with your state or territory's Births, Deaths and Marriages registry. Do it soon: there's a time limit (often 60 days; check your state). The hospital gives you the forms in a Parent Pack. You'll need the registration for the birth certificate and Parental Leave Pay.",
+        "Medicare: complete the Newborn Child Declaration from the Parent Pack (a midwife or doctor signs the back). It enrols the baby in Medicare and adds them to the Australian Immunisation Register. You can do it until their first birthday, but sooner is better. The card arrives in about 3–4 weeks.",
+        "Parental Leave Pay: if you claimed before the birth, send proof of birth through myGov to start payments.",
+        "Family Tax Benefit and other family payments: check what you're eligible for in the same myGov claim.",
+        "Child health record: you'll get a personal health record book (the 'blue book' in NSW; names vary by state). Bring it to every check-up and vaccination.",
+        "Add the baby to your private health insurance if you have it, and update your will and life insurance."
+      ],
+      partner: ["Take this list on as your job in the first two weeks.", "Make a 'baby documents' folder, paper or digital."],
+      help_when: ["You're having trouble with payments or enrolment: call Services Australia's families line, or ask your hospital's social worker."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: adding your newborn to Medicare", url: "https://www.pregnancybirthbaby.org.au/healthcare-and-services/medicare-insurance-and-digital-services/adding-your-newborn-to-medicare" },
+        { t: "Services Australia: how to claim Parental Leave Pay", url: "https://www.servicesaustralia.gov.au/how-to-claim-parental-leave-pay" }
+      ],
+      checked: "Nov 2026",
+      tip: "Send off the birth registration and Medicare forms this week.",
+      sources: ["Pregnancy, Birth and Baby", "Services Australia"]
+    },
+    {
+      id: "nights", stage: "newborn", title: "Getting through the nights", emoji: "🌜",
+      blurb: "Night feeds, shifts, and staying safe when you're exhausted.",
+      going_on: "Newborns wake every 1–3 hours, day and night, and that's normal: their tummies are small and they don't have a body clock yet. The aim for now isn't a baby who sleeps through. It's two parents who each get enough sleep to cope, and a baby who sleeps safely.",
+      say: ["\"You take 8 till 1, I'll take 1 till 6.\"", "\"I'm so tired I'm nodding off. Can you take her?\"", "\"Night feeds are quiet and boring. Day is for playing.\""],
+      avoid: ["Feeding on the couch or in an armchair when you might fall asleep", "Bright lights, screens and chatting during night feeds", "Both parents being up for every waking"],
+      steps: ["Split the night into shifts so each of you gets one block of 4–5 hours' sleep. If breastfeeding, the partner can do the settling, nappy and a bottle of expressed milk if you use one.", "Keep nights dull: dim light, quiet voice, change the nappy only if needed, then straight back to bed.", "Make days brighter: daylight, outings and play help the body clock develop over the first few months.", "If you might fall asleep while feeding, feed in bed rather than on a sofa: remove pillows and bedding near the baby and put them back in their own cot afterwards. Falling asleep with a baby on a sofa or armchair is very dangerous.", "Sleep when you can during the day, and say yes to help: someone else holding the baby while you nap.", "If exhaustion is making you feel hopeless or unsafe, tell your partner, GP or child health nurse. Residential and day-stay early parenting services (like Tresillian or Karitane) can help."],
+      why: "Shared shifts protect each parent's sleep, which protects mood and patience. Dim, boring nights and bright days help babies develop their body clock.",
+      tip: "Tonight, agree who takes which shift, and set an alarm so the handover happens.",
+      sources: ["Red Nose", "Pregnancy, Birth and Baby", "Tresillian", "Podcast: Maggie Dent"],
+      scenarios: [
+        { q: "It's 3am. You're feeding the baby on the couch and can feel yourself drifting off.",
+          options: [
+            { t: "Prop yourself up with cushions and push on.", why: "Falling asleep with a baby on a sofa is one of the most dangerous sleep situations." },
+            { t: "Wake your partner to take over, or move to bed with pillows and bedding away from the baby, then put the baby back in the cot.", why: "It keeps the baby safe if you do nod off, and shares the load." },
+            { t: "Put the baby on the couch next to you so you can both rest.", why: "Sofas are unsafe sleep places for babies: they can slip into gaps or be rolled on." }
+          ], best: 1 },
+        { q: "You're both up for every waking and you're both falling apart.",
+          options: [
+            { t: "Keep doing it together; it's only fair.", why: "Two exhausted parents is worse than one rested parent and one on duty." },
+            { t: "Agree on shifts so each of you gets one long stretch of sleep, and swap nights if needed.", why: "Shifts protect sleep, mood and patience for both of you." },
+            { t: "One parent does every night so the other can work.", why: "That parent will burn out fast. Share the nights, even if unevenly." }
+          ], best: 1 },
+        { q: "Your 3-week-old is wide awake and alert at 2am and you want to play to tire her out.",
+          options: [
+            { t: "Turn on the lights and play until she's tired.", why: "Stimulation at night makes it harder for babies to learn the difference between day and night." },
+            { t: "Keep the lights low and your voice quiet, feed or cuddle her, and put her back down drowsy.", why: "Dull nights and bright days help her body clock develop." },
+            { t: "Leave her to cry so she learns it's night time.", why: "Newborns need comfort; they can't learn to settle on their own yet." }
+          ], best: 1 }
+      ]
+    },
+    {
+      id: "partner-bonding", stage: "newborn", title: "Bonding as the non-birthing parent", emoji: "👨‍🍼",
+      blurb: "Finding your own way to connect with your baby.",
+      going_on: "Many non-birthing parents feel unsure or left out in the early weeks, especially if the baby is breastfed and seems to want only Mum. Bonding is built through everyday care, and the more hands-on time you get, the more confident you'll feel.",
+      say: ["\"I've got her. Go have a shower.\"", "\"Hey little one, it's your dad.\"", "\"Can you show me how you do that, then let me try my way?\""],
+      avoid: ["Waiting until the baby is 'more interesting'", "Handing the baby back at the first cry", "Leaving all the care to the parent who's at home"],
+      steps: ["Skin-to-skin: shirt off, baby in just a nappy on your chest, a blanket over you both.", "Take whole jobs: bath time, the evening settle, the morning nappy and cuddle.", "Wear the baby in a carrier for walks (following safe carrier rules).", "Talk, sing and narrate what you're doing. Your voice is already familiar from the womb.", "Have regular solo time with the baby, so you find your own way of doing things.", "Use your paid parental leave days, and any flexible work you can get."],
+      why: "Hands-on care builds confidence and connection, and babies form strong attachments to more than one caregiver. Involved partners also lower the load on the birth parent.",
+      tip: "Do skin-to-skin for 20 minutes today.",
+      sources: ["Raising Children Network", "Pregnancy, Birth and Baby", "Downey, So You're Going to Be a Dad", "Podcast: How Other Dads Dad"],
+      scenarios: [
+        { q: "Your 4-week-old cries when you hold her and stops as soon as Mum takes her.",
+          options: [
+            { t: "Hand her back every time; she just prefers Mum.", why: "It stops you building your own confidence and connection." },
+            { t: "Keep at it: walk, sway, sing, and give it time. Have Mum leave the room for a while so you can find your own way.", why: "Babies settle with you the more practice you both get." },
+            { t: "Wait until she's older and less fussy.", why: "The early weeks are when the habits and the bond start." }
+          ], best: 1 },
+        { q: "You're back at work after two weeks. In the evenings you feel like a visitor.",
+          options: [
+            { t: "Let your partner keep doing everything because she knows best.", why: "It widens the gap and leaves her doing it all." },
+            { t: "Take over the bath and bedtime routine every night it's possible.", why: "A daily routine that's yours builds your bond and gives her a break." },
+            { t: "Focus on weekends instead.", why: "Weekends help, but a small daily routine matters more." }
+          ], best: 1 },
+        { q: "Your partner keeps correcting how you hold and change the baby.",
+          options: [
+            { t: "Stop trying; it's easier to let her do it.", why: "Backing off means you never build confidence, and she never gets a break." },
+            { t: "Say: \"I know it's hard to watch. Can I do it my way unless it's unsafe?\"", why: "It acknowledges her feelings and asks for room to learn." },
+            { t: "Argue that your way is better.", why: "There's more than one right way. Making it a contest helps no one." }
+          ], best: 1 }
+      ]
+    },
+    {
+      id: "visitors", stage: "newborn", title: "Visitors, help and boundaries", emoji: "🚪",
+      blurb: "Saying yes to help, no to germs, and protecting your rest.",
+      going_on: "Everyone wants to meet the baby. Visitors can be a lovely help, but too many, staying too long, or arriving sick can leave new parents exhausted and the baby at risk. It's okay to set limits.",
+      say: ["\"We'd love you to visit. Can you come for an hour on Saturday and bring dinner?\"", "\"Please wash your hands before you hold her.\"", "\"If you're feeling a bit sick, let's catch up once you're better.\""],
+      avoid: ["Hosting: making tea and tidying for guests", "Letting people with a cold, cough or cold sore hold the baby", "Feeling you have to say yes to everyone"],
+      steps: ["Agree as a couple how many visitors, when, and for how long.", "Make the partner the gatekeeper: they handle the texts, the timing and the polite 'time to go'.", "Ask visitors for something useful: a meal, a load of washing, holding the baby while you nap.", "Ask anyone spending time with the baby before 6 months to have a whooping cough vaccine (at least 2 weeks before), and to stay away if they're unwell.", "Handwashing before holding the baby. No kissing the baby's face, and no visitors with a cold sore.", "Have a phrase ready for leaving: \"She's due a feed, so we'll say goodbye for now.\""],
+      why: "Newborns can get very sick from infections like whooping cough, flu and RSV, and new parents need rest. Clear, kind boundaries protect both.",
+      tip: "Write a 'how you can help' list on the fridge for visitors.",
+      sources: ["Pregnancy, Birth and Baby", "Raising Children Network"],
+      scenarios: [
+        { q: "Your mother-in-law wants to stay for a week, starting the day you get home from hospital.",
+          options: [
+            { t: "Say yes to keep the peace, even though you both want time alone first.", why: "You'll likely end up resentful and exhausted." },
+            { t: "Thank her, and suggest she comes for the second week, when you'll really need meals and a hand.", why: "It's kind, protects your first days, and still uses her help." },
+            { t: "Tell her you don't want any visitors at all.", why: "Help can be valuable; it's about timing and limits." }
+          ], best: 1 },
+        { q: "A friend arrives for a visit with a runny nose and wants a cuddle.",
+          options: [
+            { t: "Let them hold the baby; it's just a cold.", why: "Colds and other viruses can make newborns quite sick." },
+            { t: "Kindly say, \"We're being careful while she's tiny. Let's do cuddles next time.\"", why: "Polite and clear. It protects the baby without making a big deal of it." },
+            { t: "Say nothing, but take the baby away as soon as they arrive.", why: "Being clear is kinder and less awkward than avoiding it." }
+          ], best: 1 },
+        { q: "Visitors have been there two hours. Your partner is exhausted and needs to feed.",
+          options: [
+            { t: "Wait for them to notice.", why: "Most visitors won't, and your partner suffers." },
+            { t: "As the gatekeeper, step in: \"Thanks so much for coming. She needs a feed and a rest now, so we'll say bye.\"", why: "The partner protecting the birth parent's rest is one of the most useful things you can do." },
+            { t: "Suggest your partner feeds in front of everyone so they can stay.", why: "Only if she's comfortable. Rest and privacy come first." }
+          ], best: 1 }
+      ]
+    },
     // ---------- BABY ----------
     {
       id: "serve-return", stage: "baby", title: "Talking, reading and play", emoji: "🗣️",
@@ -730,6 +1056,18 @@
             { t: "Say \"yes, darling\" without looking up.", why: "Misses the serve. They need your face and a response they can read." },
             { t: "Put the phone down, look at her: \"Da-da-da! You're talking to me!\" then wait for her next sound.", why: "Serve and return in action: respond, then give her a turn." },
             { t: "Hand her a toy so you can finish.", why: "Sometimes needed, but this was an invitation to connect." }
+          ], best: 1 },
+        { q: "Your 5-month-old is staring at the ceiling fan and cooing.",
+          options: [
+            { t: "Leave him to it; he's happy.", why: "Fine sometimes, but this is a serve you can return." },
+            { t: "Look where he's looking: \"Ooh, the fan! Round and round!\" then pause for his next coo.", why: "Naming what he's focused on and waiting for his turn is serve and return." },
+            { t: "Turn on a baby video so he has something better to look at.", why: "Screens aren't recommended under 18 months, and they can't respond to him." }
+          ], best: 1 },
+        { q: "Your 10-month-old keeps handing you the same book.",
+          options: [
+            { t: "\"We read that one already. Let's find another.\"", why: "Repetition is how babies learn. They love the predictability." },
+            { t: "Read it again, pointing and naming, and let her turn the pages.", why: "Following her lead and making it interactive builds language." },
+            { t: "Read it quickly to get it done.", why: "The back-and-forth matters more than finishing the book." }
           ], best: 1 }
       ]
     },
@@ -749,6 +1087,18 @@
             { t: "Something's wrong with our routine; let's try a totally new method tonight.", why: "Regressions are normal before a leap. Big changes mid-regression usually make it harder." },
             { t: "Recognise it's likely a regression, keep the routine steady, settle responsively, and share the nights.", why: "Steady and supportive; it usually passes in a few weeks." },
             { t: "Start bringing him into your bed to sleep so everyone gets rest.", why: "Bed sharing isn't recommended. Use a safe cot in your room." }
+          ], best: 1 },
+        { q: "Your 7-month-old only falls asleep while feeding, and wakes every time you put him down.",
+          options: [
+            { t: "Keep feeding to sleep forever; it's the only thing that works.", why: "It's fine if it works for you. If it's not working, you can gently change it." },
+            { t: "Move the feed earlier in the routine, then finish with a song and patting in the cot, going back to more help if needed.", why: "Gradually separating feeding from falling asleep helps babies settle with less help." },
+            { t: "Leave him to cry it out tonight.", why: "Sudden change is hard on everyone. Gentle, gradual approaches work and suit most families." }
+          ], best: 1 },
+        { q: "Your 6-month-old has started rolling onto her tummy in her sleep.",
+          options: [
+            { t: "Keep wrapping her firmly so she can't roll.", why: "Once babies roll, wrapping increases the risk. Stop wrapping." },
+            { t: "Stop wrapping, use a safe sleeping bag with arm holes, keep putting her down on her back, and let her find her own position.", why: "That follows Red Nose advice once babies can roll both ways." },
+            { t: "Wedge rolled towels beside her.", why: "Positioners and wedges aren't safe in the cot." }
           ], best: 1 }
       ]
     },
@@ -789,10 +1139,242 @@
             { t: "Wait until he's distracted and slip out quietly.", why: "Sneaking out tends to increase anxiety next time." },
             { t: "Hug him, say \"Bye-bye, I'll be back after lunch,\" hand him over warmly, and go.", why: "Short, honest, predictable. He learns you leave and come back." },
             { t: "Stay until he stops crying, however long it takes.", why: "Long goodbyes usually stretch out the distress." }
+          ], best: 1 },
+        { q: "Your 10-month-old cries when you go to the toilet.",
+          options: [
+            { t: "Sneak away when she's not looking.", why: "Disappearing without warning can make her more anxious." },
+            { t: "Tell her, \"I'm going to the toilet, I'll be right back,\" keep talking through the door, and greet her warmly when you come back.", why: "Short, predictable separations teach her you always come back." },
+            { t: "Take her with you every time from now on.", why: "Sometimes easiest, but small practice separations help her learn." }
+          ], best: 1 },
+        { q: "A friend reaches out to take your 11-month-old, who is clinging to you and looking worried.",
+          options: [
+            { t: "Hand him over; he needs to get used to people.", why: "Pushing him before he's ready can increase stranger wariness." },
+            { t: "Keep him on your lap and say, \"He likes to warm up first.\" Let him watch your friend and approach in his own time.", why: "Going at his pace, from the safety of your lap, builds confidence." },
+            { t: "Leave the room so he stops clinging.", why: "That's likely to frighten him more." }
           ], best: 1 }
       ]
     },
 
+    {
+      id: "baby-illness", stage: "baby", kind: "guide", title: "Fevers, colds and tummy bugs", emoji: "🤒",
+      blurb: "Common illnesses from 3–12 months, medicines, and when to get help.",
+      guidance: [
+        "Fever (38°C or more) is the body fighting infection and isn't harmful in itself. If your baby is comfortable and feeding, you don't need to treat it. Lowering a fever doesn't make the infection go faster or prevent febrile seizures.",
+        "Keep fluids up: extra breastfeeds or bottles. Dress them lightly. Don't use cold baths or showers.",
+        "Medicines: paracetamol from 1 month; ibuprofen from 3 months (not if dehydrated, or if they have asthma, unless a doctor says it's fine). Dose by weight using the syringe provided, and write down the time and amount. Paracetamol: no more than 4 doses in 24 hours. Ibuprofen: no more than 3. See a doctor if you need them for more than 48 hours. Never give aspirin or cough and cold medicines (not for under 6s).",
+        "Colds are common and viral; antibiotics don't help. Saline drops can help a blocked nose before feeds.",
+        "Bronchiolitis (usually RSV) is a chest infection in babies under 12 months: cough, fast breathing, trouble feeding. It usually lasts 7–10 days; the cough can last 4 weeks. Offer small, frequent feeds.",
+        "Croup (6 months to 6 years): a barking 'seal' cough and a harsh noise when breathing in, often at night. Steam isn't recommended.",
+        "Ear infections are common from 6–18 months: pain, fever, irritability, pulling at the ear. See a doctor if it's not better in 1–2 days.",
+        "Gastro: keep breastfeeding or bottle-feeding, more often and in smaller amounts. Oral rehydration solution helps. Don't give medicines to stop diarrhoea.",
+        "Febrile seizures (a seizure with fever) are frightening but usually harmless. Lie the child on their side, time it, and call 000 for a first seizure or one lasting more than 5 minutes."
+      ],
+      partner: ["Take turns being the 'sick shift' so one of you sleeps.", "Keep a note on your phone: temperature, feeds, wet nappies, medicine times and doses."],
+      help_when: [
+        "Call 000: struggling to breathe, pauses in breathing, blue or very pale lips, can't be woken, a seizure (first one, or more than 5 minutes), or a purple or red rash that doesn't fade when pressed.",
+        "Go to hospital: severe dehydration (very sleepy, sunken eyes, cold mottled hands, very little wee), green or bloody vomit, a harsh noise breathing in while resting, or skin sucking in between the ribs.",
+        "See a doctor today: fever lasting more than 2 days, not feeding (less than half the usual amount), fewer wet nappies, vomiting and unable to keep fluids down, ear pain not better in 1–2 days, or you're worried.",
+        "Any fever in a baby under 3 months: emergency department straight away."
+      ],
+      links: [
+        { t: "RCH Kids Health Info: fever", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Fever_in_children/" },
+        { t: "RCH Kids Health Info: pain relief for children", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Pain_relief_for_children/" },
+        { t: "RCH Kids Health Info: bronchiolitis", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Bronchiolitis/" },
+        { t: "RCH Kids Health Info: croup", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Croup/" },
+        { t: "RCH Kids Health Info: gastroenteritis", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Gastroenteritis_gastro/" },
+        { t: "RCH Kids Health Info: dehydration", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Dehydration_in_babies_and_children/" },
+        { t: "Pregnancy, Birth and Baby: ear infections", url: "https://www.pregnancybirthbaby.org.au/children/health-and-wellbeing/ear-infections-in-babies-and-children" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put a digital thermometer, infant paracetamol and oral rehydration solution in one box, with your baby's weight written on the lid.",
+      sources: ["Royal Children's Hospital Melbourne", "Pregnancy, Birth and Baby", "Sydney Children's Hospitals Network"]
+    },
+    {
+      id: "baby-choking", stage: "baby", kind: "guide", title: "Choking and first aid", emoji: "🆘",
+      blurb: "Choking hazards, what to do, and why a baby first aid course is worth it.",
+      guidance: [
+        "Anything smaller than a 20-cent coin can choke a child under 3. Keep coins, button batteries, magnets, marbles, jewellery, pen lids and small toy parts out of reach.",
+        "Food choking hazards: whole nuts, hard raw vegetables, sausages and hot dogs, lollies, marshmallows, and stringy foods like celery. Grate, cook until soft, or cut food into thin strips or small pieces. Always sit with your baby while they eat.",
+        "If your baby (under 1) is choking but can't cough, cry or breathe properly: call 000 (or get someone to). Lay them face down, head lower than their body, along your forearm or across your lap, and give up to 5 sharp back blows with the heel of your hand between the shoulder blades. Check after each blow whether it has cleared.",
+        "If that doesn't clear it, turn them onto their back, head down across your thigh, and give up to 5 chest thrusts on the lower half of the breastbone, the same spot and method as infant CPR: hands around the chest pressing with both thumbs, or the heel of one hand. Make them sharper and slower than CPR compressions, and check after each one. Keep alternating 5 back blows and 5 chest thrusts until it clears or help arrives.",
+        "Older guides show two fingers for infant compressions. Australia's resuscitation council (ANZCOR) now recommends two thumbs with the hands around the chest, or the heel of one hand if you can't press deep enough (about 4 cm). A first aid course will show you.",
+        "If your baby becomes unresponsive and isn't breathing normally, start CPR and follow the 000 operator's instructions. Don't do blind finger sweeps; only remove an object you can clearly see in the mouth.",
+        "If your baby is coughing hard, they're clearing it themselves. Stay with them and don't pat their back or put your fingers in their mouth.",
+        "Button batteries can burn through tissue in hours. If you think one has been swallowed or put in a nose or ear, go to the emergency department immediately (or call the Poisons Information Centre on 13 11 26 on the way)."
+      ],
+      partner: ["Both of you should do a baby first aid and CPR course (St John, Red Cross and Royal Life Saving run them).", "Do a 'crawl-height' sweep of the floor together every week."],
+      help_when: ["Your baby can't cough, cry or breathe, makes a harsh noise breathing in, or goes blue: call 000 straight away.", "A swallowed or inserted button battery, magnet or medicine: emergency department or Poisons Information Centre (13 11 26)."],
+      links: [
+        { t: "ANZCOR Guideline 4: Airway (choking)", url: "https://www.anzcor.org/home/basic-life-support/guideline-4-airway" },
+        { t: "ANZCOR Guideline 6: Compressions (infant technique)", url: "https://www.anzcor.org/home/basic-life-support/guideline-6-compressions" },
+        { t: "Pregnancy, Birth and Baby: choking, suffocation and swallowed objects", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/choking-suffocation-and-swallowed-objects" },
+        { t: "ACCC Product Safety: button batteries", url: "https://www.productsafety.gov.au/consumers/be-safe-around-the-home/safely-use-batteries-and-technology/button-batteries-guide" },
+        { t: "St John Ambulance Australia: first aid courses", url: "https://www.stjohn.org.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Book a baby first aid course for both of you.",
+      sources: ["ANZCOR Guidelines 4 and 6", "Pregnancy, Birth and Baby", "ACCC Product Safety", "Kidsafe"]
+    },
+    {
+      id: "baby-safety", stage: "baby", kind: "guide", title: "Keeping a moving baby safe", emoji: "🧯",
+      blurb: "Falls, burns, water, poisons, cars and sun, as your baby starts to roll and crawl.",
+      guidance: [
+        "Falls: babies can roll off a bed or change table well before you expect. Keep one hand on them on a change table, bed or lap. The floor is the safest place to play. Use highchair, pram and trolley harnesses every time.",
+        "Water: babies can drown in 5 cm of water, silently. Most infant drownings happen in baths and buckets. Never leave a baby alone in or near water, even for a moment. Empty baths and buckets straight after use, keep the toilet lid down, and make sure pools are fenced.",
+        "Burns and scalds: keep hot drinks out of reach and never hold one while holding the baby. Use the back hotplates and turn handles in. Hot water should come out of taps at no more than 50°C. For a burn: cool running water for 20 minutes, and call 000 for a bad burn.",
+        "Poisons and medicines: store them up high in a locked cupboard, including laundry capsules, dishwasher tablets and cleaning products. Poisons Information Centre: 13 11 26 (24/7).",
+        "Home: anchor furniture and TVs to the wall, put safety gates on stairs, tie up blind cords, and cover power points.",
+        "Car: babies ride rear-facing in an approved restraint. Children under 4 can't sit in the front seat. If buying a second-hand car seat, make sure it's undamaged, under 10 years old and meets the Australian standard. Never leave a baby alone in the car, even for a minute.",
+        "Sun: keep babies under 12 months out of direct sun when the UV index is 3 or above: shade, clothing and a hat. Sunscreen isn't recommended under 6 months."
+      ],
+      partner: ["Get down on your hands and knees and look at each room from the baby's height.", "Pick one safety job each weekend: furniture straps, gates, the medicine cupboard."],
+      help_when: [
+        "Call 000 after a fall if your baby loses consciousness, hit their head after falling a metre or more, vomits more than once, or seems unwell or drowsy. See a doctor soon for any head injury, possible broken bone, or ongoing pain.",
+        "A bad burn, or any burn on the face, hands or genitals: call 000 or go to hospital.",
+        "A possible poisoning: call the Poisons Information Centre (13 11 26). Call 000 if your baby is drowsy, having trouble breathing or fitting."
+      ],
+      links: [
+        { t: "Pregnancy, Birth and Baby: preventing falls", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/preventing-falls-for-babies-and-children" },
+        { t: "Pregnancy, Birth and Baby: water safety for babies", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/water-safety-for-babies" },
+        { t: "Pregnancy, Birth and Baby: preventing burns and scalds", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/preventing-burns-and-scalds-in-children" },
+        { t: "Pregnancy, Birth and Baby: car safety", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/car-safety-for-babies" },
+        { t: "Pregnancy, Birth and Baby: sun protection for babies", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/sun-protection-for-babies-and-kids" },
+        { t: "ACCC Product Safety: toppling furniture and TVs", url: "https://www.productsafety.gov.au/consumers/be-safe-around-the-home/use-products-inside-the-home-safely/toppling-furniture-and-televisions-guide" }
+      ],
+      checked: "Nov 2026",
+      tip: "This weekend, strap the heaviest piece of furniture to the wall and move the cleaning products up high.",
+      sources: ["Pregnancy, Birth and Baby", "ACCC Product Safety", "Kidsafe", "Cancer Council (via PBB)"]
+    },
+    {
+      id: "teething", stage: "baby", kind: "guide", title: "Teething and first teeth", emoji: "🦷",
+      blurb: "What teething does and doesn't cause, what helps, and looking after new teeth.",
+      guidance: [
+        "First teeth usually come through at about 6 months (but anywhere in the first year is normal). Most children have all their baby teeth by 2–3 years.",
+        "Signs: red, swollen gums, dribbling, chewing on things, and being cranky or unsettled for a few days.",
+        "Teething does not cause high fever (38°C or more), diarrhoea, vomiting, rashes, coughs or seizures. If your baby has these, look for another cause and see a doctor.",
+        "What helps: rub the gums gently with a clean finger, offer a cooled (not frozen) teething ring or a cold face washer, and give infant paracetamol if they're in real pain.",
+        "Avoid teething gels and anaesthetic mouth gels, and avoid teething necklaces or bracelets (amber or other beads): they're a choking and strangulation risk. Never dip a dummy in honey or anything sweet.",
+        "Clean teeth as soon as they appear, with a soft baby toothbrush or a cloth. From 18 months, use a pea-sized amount of low-fluoride children's toothpaste, twice a day.",
+        "First dental visit: when the first teeth appear, or by the first birthday. Some families can get free dental care through the Child Dental Benefits Schedule."
+      ],
+      partner: ["Take over teeth-cleaning as part of the bedtime routine."],
+      help_when: ["Fever of 38°C or more, diarrhoea, vomiting or a rash: it's not teething. See a doctor.", "Your baby is in a lot of pain, or won't feed: see your GP or child health nurse."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: teething and baby teeth", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/teething" }
+      ],
+      checked: "Nov 2026",
+      tip: "Buy a soft baby toothbrush and start brushing the first tooth twice a day.",
+      sources: ["Pregnancy, Birth and Baby", "Royal Children's Hospital Melbourne"]
+    },
+    {
+      id: "baby-vaccines", stage: "baby", kind: "guide", title: "Immunisations in the first year", emoji: "💉",
+      blurb: "The free schedule from birth to 12 months, RSV protection, and after-vaccine care.",
+      guidance: [
+        "Birth: hepatitis B (usually in hospital).",
+        "2 months and 4 months: a combined injection (diphtheria, tetanus, whooping cough, hepatitis B, polio and Hib), pneumococcal, rotavirus (drops by mouth) and meningococcal B.",
+        "6 months: the combined injection again (plus extra pneumococcal or meningococcal B for some children). Flu vaccine every year from 6 months to under 5 years.",
+        "12 months: meningococcal ACWY, measles-mumps-rubella (MMR), pneumococcal and meningococcal B. (Next round at 18 months.) Schedules vary a little by state, so check yours.",
+        "RSV: if the mother didn't have the RSV vaccine in pregnancy (or had it less than 2 weeks before birth), babies can get an RSV immunisation (nirsevimab) before or during their first RSV season. It's free through state programs.",
+        "Vaccines on the National Immunisation Program are free with Medicare, though some clinics charge a fee. They're recorded on the Australian Immunisation Register and in your child's health record. Staying up to date affects some family payments and childcare subsidies ('No Jab, No Pay').",
+        "Afterwards: a sore leg, mild fever and grizzling are common. Give paracetamol if they're uncomfortable. For the meningococcal B vaccine under 2, paracetamol is recommended as a set course: ask your nurse or GP how to give it."
+      ],
+      partner: ["Go to the vaccination appointments together if you can: one holds and comforts, one handles the paperwork.", "Feed or cuddle straight afterwards; it really helps."],
+      help_when: ["Trouble breathing, swelling of the face or a floppy, pale baby soon after a vaccine: call 000 (clinics keep you 15 minutes to watch for this).", "A high fever, crying for more than 3 hours, or you're worried after a vaccine: call your GP or healthdirect (1800 022 222)."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: immunisation for your child", url: "https://www.pregnancybirthbaby.org.au/children/health-and-wellbeing/immunisation-and-vaccinations-for-your-child" },
+        { t: "NCIRS: RSV frequently asked questions", url: "https://ncirs.org.au/ncirs-fact-sheets-faqs-and-other-resources/respiratory-syncytial-virus-rsv-frequently-asked" },
+        { t: "NCIRS: state immunisation schedules", url: "https://ncirs.org.au/public/immunisation-schedules" }
+      ],
+      checked: "Nov 2026",
+      tip: "Put the 2, 4, 6 and 12-month vaccination dates in a shared calendar now.",
+      sources: ["Pregnancy, Birth and Baby", "NCIRS"]
+    },
+    {
+      id: "work-childcare", stage: "baby", kind: "guide", title: "Going back to work and childcare", emoji: "💼",
+      blurb: "Timing, flexible work, choosing care, the subsidy, and breastfeeding at work.",
+      guidance: [
+        "When to go back is a personal decision that depends on your work, finances, family support and how your child copes with change. There's no right answer.",
+        "Talk to your employer early about your return date and any flexible arrangements (part-time, hours, working from home). Many parents use flexible work with young children, and you have a right to request it.",
+        "Types of care: long day care centres, family day care (in an educator's home), in-home care, nannies, and family or friends. Look at quality ratings and visit before you choose; Starting Blocks shows vacancies, fees and ratings.",
+        "Child Care Subsidy: paid straight to approved services to lower your fees. How much you get depends on family income, your child's age and circumstances. Apply through myGov, and use the Starting Blocks calculator to estimate costs.",
+        "Waitlists can be long in some areas, so put your name down early.",
+        "Settling in: do a few short visits first, keep goodbyes short and warm, and expect tears and more illnesses in the first months. Both usually settle.",
+        "Breastfeeding: you can keep breastfeeding after returning to work. Set up a pumping routine a few weeks before you go back, and talk to your employer about time and a private space to express."
+      ],
+      partner: ["Share the drop-offs, pick-ups and sick days. Don't leave it to the parent who went back last.", "Plan who covers when the baby is sick. It will happen often in the first year of care."],
+      help_when: ["You're being treated unfairly at work because you're a parent or breastfeeding: contact the Fair Work Ombudsman (13 13 94).", "Your child is still very distressed after several weeks in care: talk to the educators and your child health nurse."],
+      links: [
+        { t: "Pregnancy, Birth and Baby: returning to work", url: "https://www.pregnancybirthbaby.org.au/womens-health/wellbeing-and-lifestyle/returning-to-work" },
+        { t: "Pregnancy, Birth and Baby: Child Care Subsidy", url: "https://www.pregnancybirthbaby.org.au/parenting-and-family/support-and-financial-services/child-care-subsidy" },
+        { t: "Starting Blocks: find care and estimate costs", url: "https://www.startingblocks.gov.au/" },
+        { t: "Australian Breastfeeding Association", url: "https://www.breastfeeding.asn.au/" }
+      ],
+      checked: "Nov 2026",
+      tip: "Visit two childcare options this month, even if you're not going back for a while.",
+      sources: ["Pregnancy, Birth and Baby", "Starting Blocks (ACECQA)", "Fair Work Ombudsman"]
+    },
+    {
+      id: "sibling-adjust", stage: "baby", title: "Big brother or sister: after the baby arrives", emoji: "🧒",
+      blurb: "Jealousy, regression and making room for the older child.",
+      going_on: "After the new baby comes home, older children often feel pushed out. They may become clingy, act up, or go backwards: wanting a bottle, toileting accidents, baby talk. It's a normal way of saying \"Do you still love me?\" and it usually passes in a few weeks to months.",
+      say: ["\"You're my big girl, and you're still my baby too.\"", "\"It's hard waiting while I feed him. Come and sit with us.\"", "\"Let's have our special time, just you and me.\""],
+      avoid: ["Telling them off for going backwards", "Making them 'share' all their toys with the baby", "\"Be quiet, you'll wake the baby\" all day"],
+      steps: ["Give the older child some one-on-one time every day, even 10 minutes, with each parent.", "Let them help if they want (fetching a nappy, choosing clothes), but don't make them.", "Have a 'feeding basket' of books or a special toy for while you feed the baby.", "Accept the regression calmly and give the comfort they're asking for. It passes faster that way.", "Let them have angry or jealous feelings, and stop unsafe actions: \"You can be cross. I won't let you hit the baby.\"", "Ask visitors to say hello to the older child first."],
+      why: "Children need to know their place in the family is safe. Attention, acceptance of feelings and calm limits help them adjust.",
+      tip: "Book 10 minutes of special time with your older child every day this week.",
+      sources: ["Raising Children Network", "Kennedy, Good Inside"],
+      scenarios: [
+        { q: "Your 3-year-old, toilet trained for months, starts having accidents after the baby comes home.",
+          options: [
+            { t: "Tell her big girls don't wet themselves.", why: "Shame makes regression worse. It's usually a bid for reassurance." },
+            { t: "Clean up calmly, without fuss, and give her extra one-on-one time and cuddles.", why: "Calm acceptance plus more connection helps regression pass." },
+            { t: "Put her back in nappies for good.", why: "A short break can be okay, but it usually resolves with time and attention." }
+          ], best: 1 },
+        { q: "Your 4-year-old pokes the baby hard while you're feeding.",
+          options: [
+            { t: "Yell at him and send him to his room.", why: "Stopping it is right, but harsh punishment adds to the feeling of being pushed out." },
+            { t: "Calmly block it: \"I won't let you hurt the baby. You're feeling left out. Come sit with me and let's read while I feed.\"", why: "A firm limit plus naming the feeling and bringing him close." },
+            { t: "Ignore it so he doesn't get attention for it.", why: "The baby needs protecting. Calmly stopping it is essential." }
+          ], best: 1 },
+        { q: "Your 2-year-old wants a bottle 'like the baby'.",
+          options: [
+            { t: "\"No, bottles are for babies.\"", why: "It can increase the feeling that the baby is getting something they're not." },
+            { t: "Let her try it, without fuss. Most toddlers lose interest quickly.", why: "Low-key acceptance meets the need without making it a battle." },
+            { t: "Tell her she's being silly.", why: "Mocking the wish adds to the hurt underneath." }
+          ], best: 1 }
+      ]
+    },
+    {
+      id: "new-parent-lonely", stage: "baby", title: "Feeling lonely or lost as a new parent", emoji: "☕",
+      blurb: "Isolation, identity changes, and finding your people.",
+      going_on: "Days at home with a baby can be lonely, even while you're never alone. Many new parents miss work, friends, adult conversation and the person they were before. It's very common, and it's easier to fix early than late.",
+      say: ["\"Do you want to come for a walk with the prams on Thursday?\"", "\"I love her, and some days I miss my old life. Both are true.\"", "\"Can you take the baby Saturday morning so I can see my friends?\""],
+      avoid: ["Waiting until you 'feel ready' to go out", "Comparing your real life with other people's online highlights", "Letting weeks go by without adult conversation"],
+      steps: ["Join a new parents' group. Your child health nurse often runs one for babies born around the same time.", "Try a playgroup, a library rhyme time, or a parent-and-baby exercise class.", "Get out of the house every day, even just for a walk to the shops.", "Keep up one thing that's yours: a hobby, a friend, exercise.", "Partners: plan regular time for each of you to have a break, and time out together.", "If loneliness turns into low mood or anxiety for 2 weeks or more, talk to your GP or call PANDA (1300 726 306)."],
+      why: "Social support is one of the strongest protections against postnatal depression and anxiety. Connecting with other parents also normalises the hard days.",
+      tip: "Go to one group, class or meet-up this week.",
+      sources: ["Pregnancy, Birth and Baby", "PANDA", "Raising Children Network"],
+      scenarios: [
+        { q: "It's been a week since you spoke to an adult other than your partner. You feel flat and a bit lost.",
+          options: [
+            { t: "Wait until the baby's older and life's easier.", why: "Isolation tends to snowball. It's easier to reconnect now." },
+            { t: "Message someone from your parents' group about a walk, and tell your partner how you're feeling.", why: "Small steps to connect, and sharing how you feel, protect your mood." },
+            { t: "Scroll social media in the evenings to feel connected.", why: "It often makes things feel worse. Real contact helps more." }
+          ], best: 1 },
+        { q: "Your partner, home with the baby, seems quieter and has stopped seeing friends.",
+          options: [
+            { t: "Give them space; they'll talk when they're ready.", why: "They might not. Gently checking in matters." },
+            { t: "Gently say what you've noticed, ask how they're going, and offer to take the baby so they can get out.", why: "Noticing, asking and making time are what partners can do." },
+            { t: "Suggest they're just tired and need more sleep.", why: "It may be more than tiredness. Ask and listen." }
+          ], best: 1 },
+        { q: "You go to a new parents' group, but everyone seems to be coping better than you.",
+          options: [
+            { t: "Don't go back.", why: "Most people show their best side at first. Connections usually take a few visits." },
+            { t: "Go again, and share one honest thing about a hard day. Others will usually open up too.", why: "Honesty invites honesty, and that's where real support starts." },
+            { t: "Pretend things are perfect to fit in.", why: "It keeps you isolated, even in a group." }
+          ], best: 1 }
+      ]
+    },
     // ---------- TODDLER ----------
     {
       id: "toddler-tantrums", stage: "toddler", title: "Toddler tantrums", emoji: "🌋",

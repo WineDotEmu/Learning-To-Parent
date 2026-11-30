@@ -155,7 +155,7 @@ Use the **Issues** sheet, **one row per problem**, even if a card has several.
 
 | Column | What to put |
 |---|---|
-| **Ref** | The card's Ref from the Checklist (e.g. `C-035`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
+| **Ref** | The card's Ref from the Checklist (e.g. `C-046`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
 | **Card** | The card title. |
 | **Section** | Pick from the list: What's going on, Say, Avoid, Steps, Why it works, Tip, Guidance, For the partner, Get help when, Links, Scenario, Help page, Other. |
 | **Severity** | See below. |
@@ -180,7 +180,7 @@ Leave **Status** and **Liam's notes** blank; Liam uses those to track fixes.
 
 | Ref | Card | Section | Severity | Current text | What's wrong | Suggested change | Evidence |
 |---|---|---|---|---|---|---|---|
-| C-035 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
+| C-046 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
 
 *(This is only an example of the format.)*
 

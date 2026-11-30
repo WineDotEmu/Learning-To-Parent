@@ -68,6 +68,7 @@
     const h = C.help;
     app.innerHTML = `<h1>Get help</h1><p class="sub">${esc(h.intro)}</p>
       <div class="card"><h2>Phone lines (Australia)</h2><ul class="lines">${h.lines.map(l => `<li>${tel(l.num)} <b>${esc(l.name)}</b>: ${esc(l.note)}</li>`).join("")}</ul></div>
+      ${h.baby ? `<div class="warn"><h2>Worried about your baby</h2><ul>${li(h.baby)}</ul></div>` : ""}
       ${h.pregnancy ? `<div class="warn"><h2>Worried in pregnancy</h2><ul>${li(h.pregnancy)}</ul></div>` : ""}
       <div class="warn"><h2>When the crying won't stop</h2><ol>${li(h.crying)}</ol></div>
       ${h.teen ? `<div class="warn"><h2>Worried about your teen</h2><ol>${li(h.teen)}</ol></div>` : ""}
