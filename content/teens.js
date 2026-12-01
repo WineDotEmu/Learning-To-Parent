@@ -146,13 +146,13 @@
     {
       id: "teen-puberty", stage: "teens", title: "Puberty and body talks", emoji: "🌱",
       blurb: "Periods, wet dreams, body changes and body image (usually 8–14).",
-      going_on: "Puberty usually starts between 8 and 13 for girls and 9 and 14 for boys, and there's a wide range of normal. Kids cope much better when they know what's coming before it happens. Short, matter-of-fact chats work better than one big talk.",
+      going_on: "Puberty usually starts between 8 and 13 for girls and 9 and 14 for boys, and there's a wide range of normal. It counts as early if it starts before 8 in girls or 9 in boys, and late if there are no signs by 13 in girls or 14 in boys, or a girl has other signs but no period by 16. Kids who develop early often get treated as older than they are, so they need extra explaining and protection. Kids cope much better when they know what's coming before it happens. Short, matter-of-fact chats work better than one big talk.",
       say: ["\"Your body's going to start changing soon. Here's what to expect.\"", "\"There's nothing you can't ask me about.\"", "\"Everyone's body changes at a different time. You're normal.\""],
       avoid: ["Leaving it all to the other parent", "Jokes or comments about their body or weight", "Waiting until it's already happening"],
-      steps: ["Start before it begins (from around 8 for girls, 9 for boys).", "Use correct names for body parts. Keep it short and factual, and come back to it.", "Have the practical stuff ready: pads, deodorant, a plan for a first period at school.", "Comment on what their body can do, not how it looks. See a GP if puberty seems very early, very late, or you're worried."],
+      steps: ["Start before it begins (from around 8 for girls, 9 for boys).", "Use correct names for body parts. Keep it short and factual, and come back to it.", "Have the practical stuff ready: pads, deodorant, a plan for a first period at school.", "Comment on what their body can do, not how it looks. See a GP if signs start before 8 (girls) or 9 (boys), if there are none by 13 (girls) or 14 (boys), if there's no period by 16, or if you're worried."],
       why: "Kids who are prepared for puberty feel less anxious and ashamed, and are more likely to come to you with questions later.",
       tip: "Leave a good puberty book where your child will find it, and tell them they can ask you anything.",
-      sources: ["NSW Kids Health Hub (Sydney Children's Hospitals)", "healthdirect", "Podcast: Maggie Dent"],
+      sources: ["NSW Kids Health Hub (Sydney Children's Hospitals)", "healthdirect", "Raising Children Network", "Podcast: Maggie Dent"],
       scenarios: [
         { q: "Your 11-year-old son asks, embarrassed, why he's \"getting hairy.\" His mum isn't home.",
           options: [

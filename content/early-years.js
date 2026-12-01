@@ -171,6 +171,7 @@
         "Book your first pregnancy appointment before 10 weeks, ideally at 6–8 weeks. Start with your GP, who can refer you, or go straight to a midwife service.",
         "The first visit usually includes blood tests (blood group, iron, rubella and infection checks), blood pressure, weight, a urine test, and questions about how you're feeling.",
         "Choose your model of care. Main options: public hospital care (free with Medicare), shared care (your GP or a midwife plus the hospital), midwifery group practice (the same midwife throughout, publicly funded), or a private obstetrician. There are also private midwives, birth centres and home birth.",
+        "A known midwife: in midwifery group practice (continuity of care), the same midwife or small team sees you through pregnancy, birth and the early weeks. Research reviews find women in these models tend to have fewer interventions (such as epidurals and assisted births) and fewer premature births, and rate their care highly. Places are limited, and if you have a health condition or complications your care will also include doctors. You can ask to change your care provider at any time.",
         "Birth centres and midwifery group practices fill up fast, so ask about them early if you want one.",
         "Private health: most policies have a 12-month waiting period for pregnancy and birth, and it has to be finished before you're admitted. Check your cover now. Medicare doesn't cover private accommodation, gap fees or the NIPT blood test.",
         "Telling people: there's no right week. It's your choice. Work: there's no legal deadline, but you need to give at least 10 weeks' notice before parental leave, and you're protected from discrimination."
@@ -180,32 +181,36 @@
       links: [
         { t: "Pregnancy, Birth and Baby: your first antenatal visit", url: "https://www.pregnancybirthbaby.org.au/pregnancy/antenatal-care-and-tests/your-first-antenatal-visit" },
         { t: "Pregnancy, Birth and Baby: maternity models of care", url: "https://www.pregnancybirthbaby.org.au/healthcare-and-services/healthcare-professionals-and-services/maternity-models-of-care" },
+        { t: "Department of Health: types of pregnancy care (2025)", url: "https://www.health.gov.au/sites/default/files/2025-09/fact-sheet-types-of-pregnancy-care.pdf" },
         { t: "Pregnancy, Birth and Baby: private health insurance and pregnancy", url: "https://www.pregnancybirthbaby.org.au/healthcare-and-services/medicare-insurance-and-digital-services/private-health-insurance-and-pregnancy" },
         { t: "Pregnancy, Birth and Baby: when to tell people", url: "https://www.pregnancybirthbaby.org.au/pregnancy/nutrition-and-lifestyle/when-to-tell-people-you-are-pregnant" }
       ],
-      checked: "Nov 2026",
+      checked: "Dec 2026",
       tip: "Book the GP appointment this week, and look up what your hospital offers.",
-      sources: ["Pregnancy, Birth and Baby"]
+      sources: ["Pregnancy, Birth and Baby", "Department of Health", "Midwifery continuity of care research (Cochrane review)"]
     },
     {
       id: "pregnancy-health", stage: "expecting", kind: "guide", title: "Health basics in pregnancy", emoji: "🍎",
-      blurb: "Supplements, alcohol, smoking, food safety and caffeine.",
+      blurb: "Supplements, alcohol, smoking, food safety, caffeine and CMV.",
       guidance: [
         "Folic acid: 0.5 mg a day (a 400 mcg supplement is also fine) from at least 1 month before conception through the first 3 months. Your doctor may advise 5 mg in some situations.",
         "Iodine: a 150 mcg supplement daily when planning, pregnant or breastfeeding. Avoid kelp supplements.",
         "Alcohol: there is no known safe amount in pregnancy. Not drinking is safest when breastfeeding too.",
         "Smoking and second-hand smoke raise the risk of sudden infant death, before and after birth. This applies to partners too.",
         "Food safety: avoid deli meats, pâté, raw or smoked seafood, raw sushi, and soft cheeses unless cooked to 75°C. Limit high-mercury fish (shark, swordfish, marlin).",
-        "Caffeine: under 200 mg a day (roughly one coffee)."
+        "Caffeine: under 200 mg a day (roughly one coffee).",
+        "CMV (cytomegalovirus): a common virus that's usually harmless, but can harm the baby (most often their hearing) if you catch it in pregnancy. Most babies aren't affected, but simple hygiene lowers the risk. Young children are the usual source, through saliva and wee. Wash your hands after nappies, wiping noses and feeding children; don't share food, cups, cutlery or toothbrushes; and kiss toddlers on the cheek or head rather than the lips, and don't put their dummy in your mouth. There's no vaccine, and it isn't part of routine pregnancy testing."
       ],
-      partner: ["Go alcohol- and smoke-free together; it's easier as a team.", "Take on the cooking and shopping that keep these rules easy."],
-      help_when: ["You have diabetes, take epilepsy medicine or have a family history of neural tube defects: ask about a higher folic acid dose.", "You're finding it hard to stop drinking or smoking: talk to your GP or midwife; there's no judgment."],
+      partner: ["Go alcohol- and smoke-free together; it's easier as a team.", "Take on the cooking and shopping that keep these rules easy.", "Already have a toddler? Take on more of the nappies, runny noses and leftover food to lower the CMV risk."],
+      help_when: ["You have diabetes, take epilepsy medicine or have a family history of neural tube defects: ask about a higher folic acid dose.", "You're finding it hard to stop drinking or smoking: talk to your GP or midwife; there's no judgment.",
+        "You get a fever or flu-like illness: call your midwife or doctor straight away (see Warning signs in pregnancy), and ask whether you need a CMV test. Work closely with young children, for example in child care? Ask about testing at your next visit."],
       links: [
         { t: "Pregnancy, Birth and Baby: vitamins", url: "https://www.pregnancybirthbaby.org.au/pregnancy/nutrition-and-lifestyle/vitamins-and-supplements-during-pregnancy" },
         { t: "Pregnancy, Birth and Baby: foods to avoid", url: "https://www.pregnancybirthbaby.org.au/foods-to-avoid-when-pregnant" },
+        { t: "Pregnancy, Birth and Baby: CMV during pregnancy", url: "https://www.pregnancybirthbaby.org.au/pregnancy/health-conditions-and-complications/cytomegalovirus-cmv-during-pregnancy" },
         { t: "NHMRC: iodine", url: "https://www.nhmrc.gov.au/about-us/publications/iodine-supplementation-pregnant-and-breastfeeding-women" }
       ],
-      checked: "Nov 2026",
+      checked: "Dec 2026",
       tip: "Put folic acid and iodine on the shopping list this week.",
       sources: ["Pregnancy, Birth and Baby", "NHMRC", "NHS", "ACOG"]
     },
@@ -660,7 +665,7 @@
         "Wet nappies: at least 1 on day 1, 2 on day 2, 3 on day 3, 4 on day 4, then at least 5–6 heavy wet nappies every day from day 5. Pale wee is good; dark, strong-smelling wee can mean not enough milk.",
         "Poo: the first poos (meconium) are black and sticky, then greenish-brown, then mustard yellow by about day 5. In the first 6 weeks, most breastfed babies poo at least 3 times a day.",
         "Losing a little weight after birth is normal. Your midwife or child health nurse will weigh the baby and check they're gaining again.",
-        "Jaundice (yellow skin and eyes) is common: about 1 in 2 full-term babies get it, usually from day 2–4, fading by 1–2 weeks. Frequent feeds help.",
+        "Jaundice (yellow skin and eyes) is common: more than half of full-term babies get it, usually from day 2–4, fading by 1–2 weeks. Frequent feeds help.",
         "Hospital checks before you go home include the heel prick test, the hearing screen and a full baby check. Your child health nurse will visit or see you in the first couple of weeks."
       ],
       partner: ["Keep a simple log of feeds and wet and dirty nappies for the first week. Midwives will ask.", "Bring the baby to feeds, do the nappies and settling, and keep water and snacks within reach."],
@@ -676,9 +681,9 @@
         { t: "Pregnancy, Birth and Baby: poos and wees", url: "https://www.pregnancybirthbaby.org.au/babies/daily-care/poos-and-wees" },
         { t: "Pregnancy, Birth and Baby: jaundice in babies", url: "https://www.pregnancybirthbaby.org.au/babies/health-and-wellbeing/jaundice-in-babies" }
       ],
-      checked: "Nov 2026",
+      checked: "Dec 2026",
       tip: "Stick a feeds and nappies tally on the fridge for the first week.",
-      sources: ["Australian Breastfeeding Association", "Pregnancy, Birth and Baby"]
+      sources: ["Australian Breastfeeding Association", "Pregnancy, Birth and Baby", "Queensland Clinical Guidelines"]
     },
     {
       id: "breastfeeding-early", stage: "newborn", kind: "guide", title: "Breastfeeding: the first weeks", emoji: "🤱",
@@ -906,6 +911,7 @@
         "Partners and dads can show it differently: irritability, anger, working longer hours, drinking more, or withdrawing.",
         "Postnatal psychosis is rare (about 1–2 in 1,000) and usually starts in the first 4 weeks: sudden changes in mood or energy, confusion, strange beliefs, not sleeping. It's a medical emergency.",
         "Birth trauma: up to 1 in 3 people find their birth traumatic in some way, partners included. You can ask the hospital for a debrief, even weeks later, and talk to your GP.",
+        "Screening is routine: your midwife, GP or child health nurse should ask everyone a short set of mood questions (usually the Edinburgh scale) early in pregnancy, again later in pregnancy, and 6–12 weeks after the birth. Partners should be offered it too, in pregnancy and from 3–6 months after the birth. Answer honestly; it's there to catch problems early. Don't wait for a check if you're struggling: see the help below.",
         "It's common, it's not your fault, and treatment works: talking therapy, support, and sometimes medication. Your GP is a good place to start."
       ],
       partner: ["Check in every few days: \"How are you really going?\" Then listen.", "Watch for changes lasting 2 weeks in each other, and offer to book the GP or make the call together.", "Look after your own mental health too. Up to 1 in 10 dads struggle."],
@@ -921,9 +927,9 @@
         { t: "Pregnancy, Birth and Baby: birth trauma", url: "https://www.pregnancybirthbaby.org.au/womens-health/mental-health/birth-trauma-emotional" },
         { t: "PANDA", url: "https://panda.org.au/" }
       ],
-      checked: "Nov 2026",
+      checked: "Dec 2026",
       tip: "Put PANDA (1300 726 306) in both phones, and agree to tell each other if either of you is struggling.",
-      sources: ["Pregnancy, Birth and Baby", "healthdirect", "PANDA"]
+      sources: ["Pregnancy, Birth and Baby", "healthdirect", "PANDA", "COPE Perinatal Mental Health Guideline (2023)"]
     },
     {
       id: "paperwork", stage: "newborn", kind: "guide", title: "Paperwork after the birth", emoji: "🗂️",
