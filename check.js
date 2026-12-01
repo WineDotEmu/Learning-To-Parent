@@ -47,6 +47,8 @@ for (const g of stages) if (!situations.some(s => s.stage === g.id)) errs.push(`
 if (!help || !help.lines.length || !help.crying.length) errs.push("help page content missing");
 // Paths and the same-page check-in must point at real cards and stages.
 for (const p of window.CONTENT.paths || []) { if (!p.id || !p.title || !p.when || !p.steps.length) errs.push(`path ${p.id}: incomplete`); if (!stageIds.has(p.stage)) errs.push(`path ${p.id}: unknown stage ${p.stage}`); p.steps.forEach(id => { if (id !== "help" && !ids.has(id)) errs.push(`path ${p.id}: unknown card ${id}`); }); }
+// Every card sits on at least one roadmap path.
+{ const onPath = new Set((window.CONTENT.paths || []).flatMap(p => p.steps)); for (const id of ids) if (!onPath.has(id)) errs.push(`card ${id}: not on any path`); }
 const T = window.CONTENT.together;
 if (!T || !T.general.length) errs.push("same-page check-in missing");
 else Object.keys(T.byStage).forEach(k => { if (!stageIds.has(k)) errs.push(`same-page: unknown stage ${k}`); });

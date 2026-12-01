@@ -151,7 +151,7 @@ dialog#sheet::backdrop { background: rgba(31, 58, 43, .4); }
 .road label.row { gap: 8px; margin-top: 4px; color: var(--muted); }
 .road .done .stop b { color: var(--muted); }
 /* Roadmap stage signposts: each stage's paths share its pastel. */
-.road > li.sign { padding-bottom: 22px; }
+.road > li.sign { padding-bottom: 22px; scroll-margin-top: 90px; }
 .road > li.sign .node { width: 52px; height: 52px; font-size: 1.5rem; background: var(--tone); border-color: var(--accent); top: 2px; }
 .road > li.sign.cur .node { box-shadow: 0 0 0 5px var(--goodbg); }
 .signlabel { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 12px; padding: 6px 16px; border-radius: 999px;

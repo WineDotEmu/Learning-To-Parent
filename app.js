@@ -53,7 +53,7 @@
     app.innerHTML = `<nav class="journey" aria-label="Life stage"><ol>${C.stages.map((x, j) => `<li class="${j < i ? "past" : j === i ? "on" : ""}"><a href="#/stage/${x.id}"${j === i ? ' aria-current="step"' : ""}><span class="node">${x.emoji}</span><b>${esc(x.title)}</b><small>${esc(x.ages)}</small></a></li>`).join("")}</ol></nav>
       <p class="kicker">Stage ${i + 1} of ${C.stages.length} · ${esc(g.ages)}</p>
       <h1>${g.emoji} ${esc(g.title)}</h1><p class="sub">${esc(g.intro)}</p>
-      ${stagePaths.length ? `<div class="row paths-here">${stagePaths.map(p => `<a class="btn" href="#/paths/${p.id}">${p.emoji} Path: ${esc(p.title)}</a>`).join("")}</div>` : ""}
+      ${stagePaths.length ? `<div class="row paths-here"><a class="btn" href="#/paths">🗺️ ${plural(stagePaths.length, "path")} for this stage on the roadmap</a></div>` : ""}
       <div class="quick">
         <button class="tile" data-sheet="today"><span class="kicker">☀️ Try this today</span><b class="clamp">${esc(todayPick(g).s.tip)}</b><span>Plus today's experiment →</span></button>
         <button class="tile" data-sheet="together"><span class="kicker">🤝 Same-page check-in</span><b>Five minutes for both parents, once a week</b><span id="together-count"></span></button>
@@ -165,14 +165,16 @@
       let side = 0;
       const stop = (x, tone) => { const done = x.steps.filter(sid => t["path:" + x.id + ":" + sid]).length, all = done === x.steps.length;
         return `<li class="${all ? "done" : x.stage === cur ? "here" : ""}${side++ % 2 ? " r" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${all ? "✓" : x.emoji}</span>
-          <a class="card stop" href="#/paths/${x.id}"><span class="kicker">${esc(x.when)}</span><b>${x.emoji} ${esc(x.title)}</b><span class="src">${esc(x.intro)}</span>
+          <a class="card stop" href="#/paths/${x.id}"><span class="kicker">${esc(x.when)}${x.steps.every(sid => (byId(sid) || {}).kind === "try") ? " · 🧪 Try at home" : ""}</span><b>${x.emoji} ${esc(x.title)}</b><span class="src">${esc(x.intro)}</span>
           <span class="meter" role="img" aria-label="${done} of ${x.steps.length} done"><span style="width:${100 * done / x.steps.length}%"></span></span><span class="src">${done} of ${x.steps.length} done</span></a></li>`; };
       app.innerHTML = `<h1>🗺️ Your roadmap</h1><p class="sub">Short paths for the big moments, grouped by stage, in the order life brings them. Each one is a few cards to read in order; tick them off as you go.</p>
         <ol class="road zig">${C.stages.filter(g => C.paths.some(x => x.stage === g.id)).map((g, i) => { const tone = tones[i % tones.length];
           return `<li class="sign${g.id === cur ? " cur" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${g.emoji}</span>
             <a class="signlabel" href="#/stage/${g.id}"><b>${esc(g.title)}</b> <span>${esc(g.ages)}${g.id === cur ? " · your stage" : ""}</span></a></li>`
             + C.paths.filter(x => x.stage === g.id).map(x => stop(x, tone)).join(""); }).join("")}
-          <li class="end"><span class="node" aria-hidden="true">🏡</span><div class="stop"><b>And beyond</b><span class="src">The <a href="#/stage/adults">Young adults</a> cards cover the years after.</span></div></li></ol>`;
+          <li class="end"><span class="node" aria-hidden="true">🏁</span><div class="stop"><b>And beyond</b><span class="src">Come back to any path when you need it.</span></div></li></ol>`;
+      // Open the map at "you are here" rather than at the top.
+      const here = app.querySelector(".sign.cur"); if (here && here !== app.querySelector(".sign")) here.scrollIntoView({ block: "start" });
       return;
     }
     const n = p.steps.length;
