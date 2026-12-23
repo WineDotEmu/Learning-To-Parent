@@ -47,7 +47,9 @@
     if (stageById(stageId)) setStage(stageId);
     const g = stageById(getStage());
     const all = C.situations.filter(s => s.stage === g.id);
-    const list = all.filter(s => s.kind !== "try"), tries = all.filter(s => s.kind === "try");
+    const list = all.filter(s => s.kind !== "try" && s.kind !== "learn"), tries = all.filter(s => s.kind === "try"), learns = all.filter(s => s.kind === "learn" && !s.topic), feels = all.filter(s => s.topic === "feelings");
+    const learnTiles = (h, intro, l) => l.length ? `<h2>${h}</h2><p class="sub">${esc(intro)}</p>
+      <div class="grid learns">${l.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill learn">${esc(s.age)}</span></a>`).join("")}</div>` : "";
     const i = C.stages.indexOf(g), prev = C.stages[i - 1], next = C.stages[i + 1];
     const stagePaths = (C.paths || []).filter(p => p.stage === g.id);
     app.innerHTML = `<nav class="journey" aria-label="Life stage"><ol>${C.stages.map((x, j) => `<li class="${j < i ? "past" : j === i ? "on" : ""}"><a href="#/stage/${x.id}"${j === i ? ' aria-current="step"' : ""}><span class="node">${x.emoji}</span><b>${esc(x.title)}</b><small>${esc(x.ages)}</small></a></li>`).join("")}</ol></nav>
@@ -62,6 +64,8 @@
       ${list.some(advice) ? `<p><a class="pbtn soft" href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
       <h2>📖 Guides and advice</h2><p class="sub">${plural(list.filter(x => x.kind === "guide").length, "health guide")} (the official facts, with links) and ${plural(list.filter(advice).length, "advice card")} (what to say and do, with scenarios to practise).</p>
       <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">🩺 Health guide</span>' : `<span class="pill advice">💬 Advice · ${s.scenarios.length} to practise</span>`}</a>`).join("")}</div>
+      ${learnTiles("💛 Feelings: what and when", C.feelIntro, feels)}
+      ${learnTiles("🎓 Learning: what and when", C.learnIntro, learns)}
       ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
       <div class="grid tries">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}
       <nav class="nextstop" aria-label="Previous and next stage">${prev ? `<a class="btn" href="#/stage/${prev.id}">← Before this: ${prev.emoji} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#/stage/${next.id}">Next stop: ${next.emoji} ${esc(next.title)} →</a>` : ""}</nav>`;
@@ -96,6 +100,17 @@
       <p class="src">Based on: ${esc(s.sources.join(" · "))}</p>`;
   }
 
+  function learnCard(s) {
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
+      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} <span class="pill learn">${esc(s.age)}</span></p>
+      ${s.sections.map(([h, items]) => `<div class="card"><h2>${esc(h)}</h2><ul>${li(items)}</ul></div>`).join("")}
+      <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
+      <div class="tip">${s.topic === "feelings" ? "Ages are rough guides, not tests. Children who feel things strongly often need more time and help, and that's not a failure of theirs or yours." : "Ages are ranges, not deadlines. Follow your child's interest, and if it stops being fun, ease off and come back later."}</div>
+      ${s.related ? `<div class="card"><h2>Related cards</h2><div class="linkbtns">${s.related.map(byId).map(x => `<a class="pbtn soft" href="#/s/${x.id}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></div>` : ""}
+      <div class="card"><h2>Find out more</h2>${links(s.links)}
+        <p class="src">Based on: ${esc(s.sources.join(" · "))}. Last checked ${esc(s.checked)}.</p></div>`;
+  }
+
   function help() {
     const h = C.help;
     app.innerHTML = `<h1>Get help</h1><p class="sub">${esc(h.intro)}</p>
@@ -112,6 +127,7 @@
     if (!s) return home();
     if (s.kind === "guide") return guide(s);
     if (s.kind === "try") return tryCard(s);
+    if (s.kind === "learn") return learnCard(s);
     app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
       <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
       <div class="card"><h2>What's likely going on</h2><p>${esc(s.going_on)}</p></div>
@@ -155,6 +171,12 @@
     };
   }
 
+  // The part of a card a path stop shows, so the stop teaches something before you tick it. Health guides always keep their warning signs.
+  const gist = s => {
+    const [h, items] = s.sections ? s.sections.find(([t]) => /^(What to do|In the moment|The five steps)/.test(t)) || s.sections[0] : s.try ? ["Try this", s.try] : s.guidance ? ["The official guidance", s.guidance] : ["What to do", s.steps];
+    return `<details><summary>${esc(h)}</summary><ul>${li(items)}</ul>${s.help_when ? `<div class="warn"><b>Get help when:</b><ul>${li(s.help_when)}</ul></div>` : ""}${s.tip ? `<p><b>Try this week:</b> ${esc(s.tip)}</p>` : ""}<a class="pbtn soft" href="#/s/${s.id}">Read the full card →</a></details>`;
+  };
+
   // Paths: the index is one roadmap through family life; each path is a road of numbered stops.
   function paths(id) {
     const p = C.paths.find(x => x.id === id), t = ticks();
@@ -182,7 +204,7 @@
       <p class="src" id="count"></p><span class="meter"><span id="bar"></span></span>
       <ol class="road">${p.steps.map((sid, i) => { const s = sid === "help" ? { id: "help", emoji: "🆘", title: "Get help: phone lines and the crying plan", blurb: "Save the numbers before you need them." } : byId(sid); const k = "path:" + p.id + ":" + sid;
         return `<li><span class="node" aria-hidden="true" data-n="${i + 1}"></span><div class="card stop">
-          <a class="stop-title" href="${sid === "help" ? "#/help" : "#/s/" + s.id}"><b>${s.emoji} ${esc(s.title)}</b></a><span class="src">${esc(s.blurb)}</span>
+          <a class="stop-title" href="${sid === "help" ? "#/help" : "#/s/" + s.id}"><b>${s.emoji} ${esc(s.title)}</b></a><span class="src">${esc(s.blurb)}</span>${sid === "help" ? "" : gist(s)}
           <label class="row"><input type="checkbox" data-k="${k}"${t[k] ? " checked" : ""}> <span>Done</span></label></div></li>`; }).join("")}
         <li class="end"><span class="node" aria-hidden="true">🏁</span><div class="stop"><b>End of the path</b><span class="src">Come back to any stop when you need it.</span></div></li></ol>`;
     const boxes = [...app.querySelectorAll("input[data-k]")];
@@ -194,8 +216,10 @@
       app.querySelector("#count").textContent = done === n ? `All ${n} stops done.` : `${done} of ${n} stops done.` + (firstOpen >= 0 ? ` You're up to stop ${firstOpen + 1}.` : "");
       app.querySelector("#bar").style.width = 100 * done / n + "%";
     };
-    boxes.forEach(b => b.onchange = () => { setTick(b.dataset.k, b.checked); mark(); });
-    mark();
+    // Open the stop you're up to; the rest stay folded.
+    const openHere = () => app.querySelectorAll(".road details").forEach(d => { d.open = d.closest("li").className === "here"; });
+    boxes.forEach(b => b.onchange = () => { setTick(b.dataset.k, b.checked); mark(); openHere(); });
+    mark(); openHere();
   }
 
   // Same page: the weekly check-in, drawn into the stage page's dialog.

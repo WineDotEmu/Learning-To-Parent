@@ -59,6 +59,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 6px; }
 .grid .tile:nth-child(5n+5) .e { background: var(--lilac); }
 .pill.advice { background: var(--peach); color: var(--ink); }
 .grid.tries .pill { background: var(--lilac); color: var(--ink); }
+.pill.learn { background: var(--sky); color: var(--ink); }
 .tile b { display: block; margin-top: 4px; }
 .tile span { color: var(--muted); font-size: 0.9em; }
 .tile .pill { margin-top: 8px; }
@@ -148,6 +149,7 @@ dialog#sheet::backdrop { background: rgba(31, 58, 43, .4); }
 .road a.stop { text-decoration: none; color: inherit; }
 .road a.stop:hover, .road .here .stop.card { border-color: var(--accent); }
 .road .end .stop { padding: 18px 0 0; }
+.road details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
 .road label.row { gap: 8px; margin-top: 4px; color: var(--muted); }
 .road .done .stop b { color: var(--muted); }
 /* Roadmap stage signposts: each stage's paths share its pastel. */
