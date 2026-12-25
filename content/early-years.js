@@ -1206,10 +1206,10 @@
         "Older guides show two fingers for infant compressions. Australia's resuscitation council (ANZCOR) now recommends two thumbs with the hands around the chest, or the heel of one hand if you can't press deep enough (about 4 cm). A first aid course will show you.",
         "If your baby becomes unresponsive and isn't breathing normally, start CPR and follow the 000 operator's instructions. Don't do blind finger sweeps; only remove an object you can clearly see in the mouth.",
         "If your baby is coughing hard, they're clearing it themselves. Stay with them and don't pat their back or put your fingers in their mouth.",
-        "Button batteries can burn through tissue in hours. If you think one has been swallowed or put in a nose or ear, go to the emergency department immediately (or call the Poisons Information Centre on 13 11 26 on the way)."
+        "Button batteries can burn through tissue in hours. If you think one has been swallowed or put in a nose or ear, call 000 or go straight to the emergency department. Don't wait for symptoms and don't make them vomit. If it was swallowed, on the way give 2 teaspoons of jam every 10 minutes if they're under 12 months (never honey), or honey if they're older. Give nothing if they have trouble breathing or are bleeding."
       ],
       partner: ["Both of you should do a baby first aid and CPR course (St John, Red Cross and Royal Life Saving run them).", "Do a 'crawl-height' sweep of the floor together every week."],
-      help_when: ["Your baby can't cough, cry or breathe, makes a harsh noise breathing in, or goes blue: call 000 straight away.", "A swallowed or inserted button battery, magnet or medicine: emergency department or Poisons Information Centre (13 11 26)."],
+      help_when: ["Your baby can't cough, cry or breathe, makes a harsh noise breathing in, or goes blue: call 000 straight away.", "A button battery, swallowed or in the nose or ear, or swallowed magnets: call 000 or go straight to the emergency department.", "Medicine or a chemical: Poisons Information Centre (13 11 26), or 000 if they've collapsed or can't breathe properly."],
       links: [
         { t: "ANZCOR Guideline 4: Airway (choking)", url: "https://www.anzcor.org/home/basic-life-support/guideline-4-airway" },
         { t: "ANZCOR Guideline 6: Compressions (infant technique)", url: "https://www.anzcor.org/home/basic-life-support/guideline-6-compressions" },
@@ -1277,9 +1277,10 @@
       blurb: "The free schedule from birth to 12 months, RSV protection, and after-vaccine care.",
       guidance: [
         "Birth: hepatitis B (usually in hospital).",
-        "2 months and 4 months: a combined injection (diphtheria, tetanus, whooping cough, hepatitis B, polio and Hib), pneumococcal, rotavirus (drops by mouth) and meningococcal B.",
-        "6 months: the combined injection again (plus extra pneumococcal or meningococcal B for some children). Flu vaccine every year from 6 months to under 5 years.",
-        "12 months: meningococcal ACWY, measles-mumps-rubella (MMR), pneumococcal and meningococcal B. (Next round at 18 months.) Schedules vary a little by state, so check yours.",
+        "2 months and 4 months: a combined injection (diphtheria, tetanus, whooping cough, hepatitis B, polio and Hib), pneumococcal, and rotavirus (drops by mouth).",
+        "6 months: the combined injection again (plus extra pneumococcal or meningococcal B for some children). Flu vaccine every year from 6 months (free to under 5 years). The first time, a child under 2 needs 2 doses, 4 weeks apart.",
+        "12 months: meningococcal ACWY, measles-mumps-rubella (MMR), and pneumococcal. (Next round at 18 months.) Schedules vary a little by state, so check yours.",
+        "Meningococcal B is recommended for all babies, but it isn't free for everyone. It's free nationally for Aboriginal and Torres Strait Islander children under 2 and people with some medical conditions, and some states (including Queensland, SA, the NT and Tasmania) fund it for all babies. Elsewhere, ask your GP about the cost. It's usually given with the early vaccines and again at 12 months.",
         "RSV: if the mother didn't have the RSV vaccine in pregnancy (or had it less than 2 weeks before birth), babies can get an RSV immunisation (nirsevimab) before or during their first RSV season. It's free through state programs.",
         "Vaccines on the National Immunisation Program are free with Medicare, though some clinics charge a fee. They're recorded on the Australian Immunisation Register and in your child's health record. Staying up to date affects some family payments and childcare subsidies ('No Jab, No Pay').",
         "Afterwards: a sore leg, mild fever and grizzling are common. Give paracetamol if they're uncomfortable. For the meningococcal B vaccine under 2, paracetamol is recommended as a set course: ask your nurse or GP how to give it."
@@ -1289,9 +1290,10 @@
       links: [
         { t: "Pregnancy, Birth and Baby: immunisation for your child", url: "https://www.pregnancybirthbaby.org.au/children/health-and-wellbeing/immunisation-and-vaccinations-for-your-child" },
         { t: "NCIRS: RSV frequently asked questions", url: "https://ncirs.org.au/ncirs-fact-sheets-faqs-and-other-resources/respiratory-syncytial-virus-rsv-frequently-asked" },
-        { t: "NCIRS: state immunisation schedules", url: "https://ncirs.org.au/public/immunisation-schedules" }
+        { t: "NCIRS: state immunisation schedules", url: "https://ncirs.org.au/public/immunisation-schedules" },
+        { t: "Australian Immunisation Handbook: meningococcal", url: "https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/meningococcal-disease" }
       ],
-      checked: "Nov 2026",
+      checked: "Dec 2026",
       tip: "Put the 2, 4, 6 and 12-month vaccination dates in a shared calendar now.",
       sources: ["Pregnancy, Birth and Baby", "NCIRS"]
     },

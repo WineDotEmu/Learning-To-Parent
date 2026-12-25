@@ -3,6 +3,7 @@ global.window = {};
 require("./content/situations.js");
 require("./content/kids-extra.js");
 require("./content/early-years.js");
+require("./content/kids-health.js");
 require("./content/teens.js");
 require("./content/young-adults.js");
 require("./content/try-at-home.js");
