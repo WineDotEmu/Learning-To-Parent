@@ -289,11 +289,12 @@
         "Alcohol: Australia's guidelines (NHMRC 2020) say under-18s should not drink alcohol. Their brains are still developing, and starting early raises the risk of problems later. Delaying the first drink is the goal.",
         "Giving alcohol to other people's under-18 children without their parents' permission is illegal in most states. The rules vary, so check your state.",
         "Vaping: since 1 October 2024, vapes can only be sold in pharmacies. Under-18s need a prescription, and some states don't allow it at all. Any vape bought from a shop or friend is illegal.",
+        "Sniffing or 'chroming' (spray cans, glue, petrol, nitrous 'nangs') is most common in the first years of high school. It can stop the heart, even the first time. A clue: unusual amounts of glue, spray cans, lighter gas or cartridges.",
         "Talk early and often, explain your reasons, and be clear about your family's rules.",
         "Agree a no-questions-that-night pick-up for whenever they're unsafe, drunk, or with a driver who's been drinking."
       ],
       partner: ["Agree your family rules together, and think about how your own drinking looks to them."],
-      help_when: ["Your teen is drinking or using drugs regularly, or you're worried about their safety: talk to your GP or call the ADF's DrugInfo line via adf.org.au.", "Someone is unconscious, hard to wake, or having trouble breathing: call 000."],
+      help_when: ["Your teen is drinking or using drugs regularly, or you're worried about their safety: talk to your GP or call the National Alcohol and Other Drug Hotline, 1800 250 015 (free, 24/7 in most states).", "Someone is unconscious, hard to wake, or having trouble breathing: call 000."],
       links: [
         { t: "NHMRC: alcohol guidelines", url: "https://www.nhmrc.gov.au/health-advice/alcohol" },
         { t: "ADF: secondary supply laws", url: "https://adf.org.au/insights/secondary-supply/" },
@@ -313,9 +314,10 @@
         "Report image-based abuse, sextortion and serious cyberbullying to eSafety (esafety.gov.au/report).",
         "Promise they won't be punished or lose their phone for telling you something went wrong online."
       ],
-      help_when: ["Someone is sharing or threatening to share an image of your teen: report to eSafety now, and to police if they're under 18.", "Your teen seems frightened, withdrawn or talks about self-harm after something online: get help the same day (see Mental health)."],
+      help_when: ["Someone is sharing or threatening to share an image of your teen: report to eSafety now, and, if they're under 18, to the police-led ACCCE (accce.gov.au/report).", "Your teen seems frightened, withdrawn or talks about self-harm after something online: get help the same day (see Mental health)."],
       links: [
         { t: "eSafety: report abuse", url: "https://www.esafety.gov.au/report" },
+        { t: "ACCCE: sextortion help", url: "https://www.accce.gov.au/sextortionhelp" },
         { t: "eSafety: young people and porn research", url: "https://www.esafety.gov.au/newsroom/blogs/too-much-too-soon-the-reality-of-childrens-access-to-porn-online" },
         { t: "Youth Law Australia (state laws)", url: "https://yla.org.au/" }
       ],

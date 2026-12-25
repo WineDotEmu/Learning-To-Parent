@@ -18,7 +18,7 @@
 The Parenting Toolkit is a small app Liam built for himself and friends. It covers parenting from pregnancy to adult children. It isn't a public or commercial product yet. Before sharing it more widely, Liam wants professionals to check that nothing in it is **wrong, out of date, unsafe, or misleading**.
 
 The content was written from:
-- official sources (e.g. Red Nose, ASCIA, NHMRC, WHO, health.gov.au, eSafety, CDC)
+- official sources (e.g. Red Nose, ASCIA, ANZCOR, NHMRC, Royal Children's Hospital, health.gov.au, eSafety, National Office for Child Safety)
 - research papers
 - well-known parenting books
 - a podcast series
@@ -32,7 +32,7 @@ Every card is a paraphrased summary, not the original source.
 ## 2. How the app is laid out (5-minute tour)
 
 1. Open the app link. Along the top are **8 stages**: Trying for a baby, Expecting, Newborn (0–3 months), Baby (3–12 months), Toddler (1–3), Kids (3–12), Tweens and teens (12–19), Young adults (20+).
-2. Each stage has **cards**. There are three kinds:
+2. Each stage has **cards**. There are five kinds:
    - **Health guides** (marked "Health guide", shaded pink in the workbook). These summarise official health, safety or legal guidance. Each has:
      - The official guidance
      - For the partner
@@ -46,7 +46,9 @@ Every card is a paraphrased summary, not the original source.
      - Why it works
      - Try this week
      - Sources
-   - **Try this at home** cards (Newborn to Kids, ages 0–5; marked "Try at home"): classic child-development studies turned into simple games for parents. Each has the typical age, Try this, What you might see, What it shows, and the study it's based on. Please check that the ages and findings match the research, that each one is safe to do at home, and that nothing reads as a test a child can fail.
+   - **Try this at home** cards (Newborn to Teens, ages 0–19; marked "Try at home"): classic child-development studies turned into simple games for parents. Each has the typical age, Try this, What you might see, What it shows, and the study it's based on. Please check that the ages and findings match the research, that each one is safe to do at home, and that nothing reads as a test a child can fail.
+   - **Learning** cards (Newborn to Year 6): what's usually learnt or taught at each age, how to help at home, and books and shows. Please check the ages, the school years and the reading and maths advice.
+   - **Feelings** cards (Newborn to 19): what to expect at each age and how to coach feelings. Please check the ages, the tools and when to get help.
 3. **Practice** (top menu): multiple-choice scenarios. Each has three options, and the app marks one as the **best answer** and explains why each option is or isn't best.
 4. **Get help** (top menu): Australian phone lines and crisis steps (a baby who won't stop crying; worried about your teen).
 5. **Today**: a daily tip (no need to review separately; the tips come from the cards).
@@ -55,17 +57,35 @@ Every card is a paraphrased summary, not the original source.
 
 ## 3. Your section
 
-You don't need to review the whole app. In the workbook's **Checklist** sheet, filter the **Suggested reviewer** column to your profession. The table below is a guide.
+### Review these first
+
+A mistake in these could cost a life, or stop a child being protected. In the workbook, filter **Priority** to `1 - First`.
+
+1. **Emergencies:** *CPR and choking*, *Is this serious?*, *Allergic reactions*, *Asthma*, *Head knocks*, *Fever and medicines*, *Poisons*, *Burns*, *Cuts and broken bones*, *Snakes and stings*, *Water, heat and sun*, *Pools, beaches, rivers and dams*, *Signs that build slowly*, and the baby choking, illness and safety cards.
+2. **Protecting kids from sexual abuse:** every card on the *Protecting kids from sexual abuse* and *When something is wrong* paths, plus *Talking to teens about sexual abuse and pressure*, *If your teen has been sexually assaulted*, *When a nude or AI fake gets shared* and *Violent online groups that target kids*.
+3. **Safe sleep, solids and allergies, pregnancy warning signs, and mental health and suicide.**
+4. **Get help page:** every number.
+
+If only two people can help, a **GP or paediatrician** and a **child protection or sexual assault specialist** cover the most risk. A first aid trainer is next.
+
+### Who reviews what
+
+You don't need to review the whole app. In the workbook's **Checklist** sheet, filter the **Suggested reviewer** column to your profession, then do Priority 1 before the rest. The table below is a guide.
 
 | Reviewer | Main focus | Stages / cards |
 |---|---|---|
 | **Midwife** | Pregnancy health, birth, newborn safety | Trying for a baby (health guides), Expecting (all), Newborn (all), *Grandparent health and safety* |
 | **Child & family health nurse** | Newborn to toddler health, sleep, feeding, development | Newborn, Baby, Toddler, *Bedwetting*, *Bedtime and sleep*, *Grandparent health and safety* |
-| **GP / paediatrician** | Medical accuracy, when-to-seek-help thresholds, vaccines, mental health | All **Health guides** (including Trying for a baby), *Bedwetting*, *Milestones*, teen and young-adult mental health guides, *Hard conversations* |
+| **GP / paediatrician** | Medical accuracy, when-to-seek-help thresholds, vaccines, mental health | All **Health guides** for children's health, ages 1–12, and the other health guides (including Trying for a baby), *Bedwetting*, *Milestones*, teen and young-adult mental health guides, *Hard conversations* |
 | **Occupational therapist** | Development, self-care skills, sensory and emotional regulation, play, eating | Toddler (milestones, toilet training, play/screens), Kids: *Big meltdown*, *Giving up and perfectionism*, *Fussy eating*, *Sharing*, *Chores*, *Homework*, Baby: *Talking, reading and play* |
-| **Psychologist / counsellor** | Behaviour, emotions, relationships, mental health | Kids (all advice cards), all **Try this at home** cards, Teens (all), Young adults (all), Trying for a baby: *When it's taking a while*, Expecting: *Your feelings*, Newborn: *First weeks as a team* |
-| **Teacher / school counsellor** | School, friendships, bullying, online safety | *Bullying*, *Friendship troubles*, *Homework*, *School pressure*, *Online safety* |
-| **Dietitian / allergy specialist** | Infant feeding, allergies, eating | *Starting solids and allergies*, *Fussy eating*, *Eating disorders* |
+| **Psychologist / counsellor** | Behaviour, emotions, relationships, mental health | Kids (all advice cards), all **Try this at home** and **Feelings** cards, Teens (all), Young adults (all), Trying for a baby: *When it's taking a while*, Expecting: *Your feelings*, Newborn: *First weeks as a team* |
+| **Teacher / school counsellor** | School, friendships, bullying, online safety | *Bullying*, *Friendship troubles*, *Homework*, *School pressure*, *Online safety*, all **Learning** cards |
+| **Dietitian / allergy specialist** | Infant feeding, allergies, eating | *Starting solids and allergies*, *Allergic reactions and anaphylaxis*, *Fussy eating*, *Eating disorders* |
+| **First aid trainer** | Emergency steps match current Australian guidelines (ANZCOR), in the right order | *First aid for kids* path, *Allergic reactions*, *Asthma*, *Head knocks*, *Choking and first aid* (baby) |
+| **Child protection / sexual assault specialist** | What to teach, warning signs, what to do when a child tells, reporting | *Protecting kids from sexual abuse* and *When something is wrong* paths, *Online dangers for teens* path, *Talking to teens about sexual abuse and pressure*, *If your teen has been sexually assaulted* |
+| **Child injury prevention worker / car seat fitter** | Roads, driveways, car seats, bikes, falls, home, play, dogs, farms | *Roads, cars and bikes*, *Safe at home and at play* and *Water, independence and emergencies* paths, *E-scooters and e-bikes* |
+| **Pharmacist** | Doses, medicine safety, poisons | *Fever, pain relief and medicines*, *Asthma*, *Poisons* |
+| **Dentist**; **optometrist or audiologist** | One card each | *Teeth*; *Eyesight, hearing and snoring checks* |
 
 **If something outside your section jumps out at you, please log it anyway.**
 
@@ -115,6 +135,28 @@ Work through your rows in the **Checklist** sheet, top to bottom.
 | ☐ | **Links:** each link opens and supports what the card says. |
 | ☐ | **Plain English:** a tired parent would understand it and not misread it. |
 
+### A2. Emergency and first aid cards (as well as A)
+
+| ✓ | Check |
+|---|---|
+| ☐ | **Order:** the first line is what a parent should do first, and "call 000" comes early enough. |
+| ☐ | **Steps match** current ANZCOR and Australian guidance for that age. |
+| ☐ | **Usable in a panic:** short, clear, and can't be misread. |
+| ☐ | **Nothing harmful:** no step that delays help or makes the injury worse. |
+
+### A3. Sexual abuse cards (as well as A)
+
+| ✓ | Check |
+|---|---|
+| ☐ | **If a child tells you:** the words, the questions to avoid and the order of steps are right, and nothing could harm the child or an investigation. |
+| ☐ | **Reporting:** the numbers and "you don't need proof" are right for each state, including when the person lives in the home. |
+| ☐ | **Evidence:** the advice about chats, images, washing and clothes is right and legal. |
+| ☐ | **Never the child's fault:** nothing puts the job of staying safe on the child. |
+| ☐ | **Signs and normal behaviour:** ordinary curiosity isn't treated as abuse, and real warning signs aren't played down. |
+| ☐ | **Who it leaves out:** disability, First Nations families, boys, same-sex parents, survivors who are now parents. |
+| ☐ | **After an assault:** the 72-hour advice, the exam, consent under 16 and mandatory reporting are right in your state. |
+| ☐ | **Tone:** calm, clear and not graphic. |
+
 ### B. Advice cards
 
 | ✓ | Check |
@@ -155,7 +197,7 @@ Use the **Issues** sheet, **one row per problem**, even if a card has several.
 
 | Column | What to put |
 |---|---|
-| **Ref** | The card's Ref from the Checklist (e.g. `C-046`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
+| **Ref** | The card's Ref from the Checklist (e.g. `C-048`), the scenario's Ref (e.g. `S-042`), or `H-001` for the Get help page. |
 | **Card** | The card title. |
 | **Section** | Pick from the list: What's going on, Say, Avoid, Steps, Why it works, Tip, Guidance, For the partner, Get help when, Links, Scenario, Help page, Other. |
 | **Severity** | See below. |
@@ -180,7 +222,7 @@ Leave **Status** and **Liam's notes** blank; Liam uses those to track fixes.
 
 | Ref | Card | Section | Severity | Current text | What's wrong | Suggested change | Evidence |
 |---|---|---|---|---|---|---|---|
-| C-046 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
+| C-048 | Starting solids and allergies | Get help when | Minor | "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP." | Could also mention an ASCIA action plan once an allergy is diagnosed. | Add: "If an allergy is diagnosed, ask for an ASCIA Action Plan." | ASCIA website, 2026 |
 
 *(This is only an example of the format.)*
 
