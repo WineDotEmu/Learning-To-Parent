@@ -486,6 +486,7 @@
         "A tourniquet is only for life-threatening bleeding from an arm or leg that hard pressure can't stop, and ideally used by someone trained. Put it about 5 cm above the wound, not on a joint, and note the time.",
         "Small cut or graze: press for 5 minutes, rinse with running water, and cover. You don't need antiseptic cream.",
         "Bites that break the skin, from an animal or a person, need medical care the same day. They get infected easily.",
+        "Any bat bite or scratch in Australia, however small, or any animal bite overseas: wash it with soap and water for 15 minutes, then go to hospital straight away. It could be rabies or a virus like it. Never touch a bat.",
         "Tetanus: check their vaccines are up to date after a dirty or deep wound. See a doctor if it's been more than 5 years since the last tetanus dose, or you're not sure.",
         "NOSEBLEED: sit them up, leaning slightly forward. Pinch the soft part of the nose, below the bone, for 10 minutes without peeking. Still bleeding? Pinch for another 20. Don't tilt the head back or lie them down.",
         "BROKEN BONE? Signs are pain, swelling, an odd shape, or not using it. Little ones may just stop walking or using an arm. Keep it still with a splint or sling, use a wrapped ice pack, give pain relief, and get it checked.",
@@ -500,6 +501,7 @@
         "See a doctor: any possible break, dirt you can't get out, nosebleeds that keep coming back or in a child under 2, or a wound that gets redder, more swollen, more painful or has pus."
       ],
       links: [
+        { t: "healthdirect: rabies and bat bites", url: "https://www.healthdirect.gov.au/conditions/viral-infections/rabies" },
         { t: "RCH: cuts, grazes and lacerations", url: RCH + "Cuts,_grazes,_and_lacerations/" },
         { t: "RCH: nosebleeds", url: RCH + "Nosebleeds/" },
         { t: "RCH: broken bones", url: RCH + "Fractures_broken_bones/" },
@@ -507,7 +509,7 @@
         { t: "ANZCOR: management of bleeding", url: ANZ + "guideline-9-1-1-first-aid-for-management-of-bleeding" }
       ],
       tip: "Check your first aid kit has non-stick dressings, a sling and at least two wide elastic bandages.",
-      sources: ["ANZCOR Guidelines 9.1.1 and 9.1.6", "Royal Children's Hospital Melbourne"]
+      sources: ["healthdirect", "ANZCOR Guidelines 9.1.1 and 9.1.6", "Royal Children's Hospital Melbourne"]
     },
     {
       id: "kids-bites-stings", title: "Snakes, spiders, jellyfish and stings", emoji: "🐍",

@@ -40,6 +40,13 @@
   const stageById = id => C.stages.find(g => g.id === id);
   const getStage = () => { try { const v = localStorage.getItem(SKEY); if (stageById(v)) return v; } catch (e) {} return "kids"; };
   const setStage = v => { try { localStorage.setItem(SKEY, v); } catch (e) {} };
+
+  // One child's birth (or due) date, kept in this browser only. shortcut: one child, add a list if families ask for more.
+  const DKEY = "parenting-toolkit-dob", F = window.FIND;
+  const getDob = () => { try { return localStorage.getItem(DKEY) || ""; } catch (e) { return ""; } };
+  const setDob = v => { try { if (v) localStorage.setItem(DKEY, v); else localStorage.removeItem(DKEY); return true; } catch (e) { return false; } };
+  const childMonths = () => F.months(getDob(), new Date());
+
   const links = ls => `<div class="linkbtns">${ls.map(l => `<a class="pbtn soft" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} <span aria-hidden="true">↗</span></a>`).join("")}</div>`;
   const tel = n => `<a class="pbtn call" href="tel:${n.replace(/\s/g, "")}">📞 ${esc(n)}</a>`;
 
@@ -51,19 +58,22 @@
     const learnTiles = (h, intro, l) => l.length ? `<h2>${h}</h2><p class="sub">${esc(intro)}</p>
       <div class="grid learns">${l.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill learn">${esc(s.age)}</span></a>`).join("")}</div>` : "";
     const i = C.stages.indexOf(g), prev = C.stages[i - 1], next = C.stages[i + 1];
+    const cm = childMonths();
     const stagePaths = (C.paths || []).filter(p => p.stage === g.id);
     app.innerHTML = `<nav class="journey" aria-label="Life stage"><ol>${C.stages.map((x, j) => `<li class="${j < i ? "past" : j === i ? "on" : ""}"><a href="#/stage/${x.id}"${j === i ? ' aria-current="step"' : ""}><span class="node">${x.emoji}</span><b>${esc(x.title)}</b><small>${esc(x.ages)}</small></a></li>`).join("")}</ol></nav>
       <p class="kicker">Stage ${i + 1} of ${C.stages.length} · ${esc(g.ages)}</p>
       <h1>${g.emoji} ${esc(g.title)}</h1><p class="sub">${esc(g.intro)}</p>
+      <a class="searchbox" href="#/search">🔍 Search: fever, lunchbox, bullying…</a>
       ${stagePaths.length ? `<div class="row paths-here"><a class="btn" href="#/paths">🗺️ ${plural(stagePaths.length, "path")} for this stage on the roadmap</a></div>` : ""}
       <div class="quick">
         <button class="tile" data-sheet="today"><span class="kicker">☀️ Try this today</span><b class="clamp">${esc(todayPick(g).s.tip)}</b><span>Plus today's experiment →</span></button>
         <button class="tile" data-sheet="together"><span class="kicker">🤝 Same-page check-in</span><b>Five minutes for both parents, once a week</b><span id="together-count"></span></button>
+        <a class="tile" href="#/next"><span class="kicker">🎂 What's next</span><b>${cm === null ? "Add your child's birth date" : `Your child is ${esc(F.ageText(cm))}`}</b><span>${cm === null ? "See what matters at their age →" : "What matters now, and what's coming →"}</span></a>
       </div>
       <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><b id="sheet-title"></b><button class="x" aria-label="Close">✕</button></div><div id="sheet-body"></div></dialog>
       ${list.some(advice) ? `<p><a class="pbtn soft" href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
-      <h2>📖 Guides and advice</h2><p class="sub">${plural(list.filter(x => x.kind === "guide").length, "health guide")} (the official facts, with links) and ${plural(list.filter(advice).length, "advice card")} (what to say and do, with scenarios to practise).</p>
-      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">🩺 Health guide</span>' : `<span class="pill advice">💬 Advice · ${s.scenarios.length} to practise</span>`}</a>`).join("")}</div>
+      <h2>📖 Guides and advice</h2><p class="sub">${plural(list.filter(x => x.kind === "guide").length, "guide")} (the official facts, with links) and ${plural(list.filter(advice).length, "advice card")} (what to say and do, with scenarios to practise).</p>
+      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">📘 Guide</span>' : `<span class="pill advice">💬 Advice · ${s.scenarios.length} to practise</span>`}</a>`).join("")}</div>
       ${learnTiles("💛 Feelings: what and when", C.feelIntro, feels)}
       ${learnTiles("🎓 Learning: what and when", C.learnIntro, learns)}
       ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
@@ -109,6 +119,52 @@
       ${s.related ? `<div class="card"><h2>Related cards</h2><div class="linkbtns">${s.related.map(byId).map(x => `<a class="pbtn soft" href="#/s/${x.id}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></div>` : ""}
       <div class="card"><h2>Find out more</h2>${links(s.links)}
         <p class="src">Based on: ${esc(s.sources.join(" · "))}. Last checked ${esc(s.checked)}.</p></div>`;
+  }
+
+  const tile = s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(stageById(s.stage).title)}</span></a>`;
+
+  function searchPage(q) {
+    try { q = decodeURIComponent(q || ""); } catch (e) { q = ""; }
+    app.innerHTML = `<h1>🔍 Search</h1><p class="sub">Every guide, advice card and activity.</p>
+      <input id="q" type="search" value="${esc(q)}" placeholder="Try: fever, lunchbox, bullying" aria-label="Search all cards" autocomplete="off" enterkeyhint="search">
+      <div class="warn"><b>Emergency?</b> Call 000. <a href="#/help">Other phone lines</a></div>
+      <p class="src" id="found" role="status"></p><div class="grid" id="hits"></div>`;
+    const box = document.getElementById("q"), max = 30;
+    const show = () => {
+      const all = box.value.trim() ? F.search(box.value, C.situations) : [];
+      document.getElementById("found").textContent = !box.value.trim() ? "" : all.length ? (all.length > max ? `Best ${max} of ${all.length} cards` : plural(all.length, "card")) : "Nothing found. Try one simpler word, like \"sleep\" or \"school\".";
+      document.getElementById("hits").innerHTML = all.slice(0, max).map(tile).join("");
+    };
+    // Keep the words in the address, so Back returns to the same results.
+    box.oninput = () => { history.replaceState(null, "", "#/search/" + encodeURIComponent(box.value.trim())); show(); };
+    show(); if (!q) box.focus();
+  }
+
+  function nextPage() {
+    const dob = getDob(), m = childMonths();
+    const entry = (x, when) => { const s = byId(x.id); return `<li><a class="card stop" href="#/s/${s.id}">${when ? `<span class="kicker">${esc(when)}</span>` : ""}<b>${s.emoji} ${esc(x.t)}</b><span class="src">${esc(s.title)}</span></a></li>`; };
+    let body = "";
+    if (m !== null) {
+      const { now, next } = F.upcoming(C.timeline, m, 6), g = stageById(F.stageFor(m));
+      const away = x => { const d = x.from - m; return d < 12 ? `In about ${plural(d, "month")}` : `In about ${plural(Math.round(d / 12), "year")}`; };
+      body = `<h2>What matters now</h2>${now.length ? `<ul class="nextlist">${now.map(x => entry(x)).join("")}</ul>` : ""}
+        ${next.length ? `<h2>What's coming up</h2><ul class="nextlist">${next.map(x => entry(x, away(x))).join("")}</ul>` : ""}
+        <p><a class="btn primary" href="#/stage/${g.id}">Everything for this stage: ${g.emoji} ${esc(g.title)}</a></p>
+        <p class="src">Ages are a guide, and every child is different. Born early? Go by the due date for development until at least 2, but by the birth date for vaccines.</p>`;
+    }
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/">← Topics</a></p><h1>🎂 What's next</h1>
+      <p class="sub">${m === null ? "Add your child's birth date, or your due date, to see what matters at their age." : `Your child is ${esc(F.ageText(m))}.`}</p>
+      <form class="card" id="dobform"><label for="dob"><b>Birth date or due date</b></label>
+        <div class="row"><input id="dob" type="date" required value="${esc(dob)}"><button class="primary">Save</button>${dob ? '<button type="button" id="forget">Remove</button>' : ""}</div>
+        <p class="src" id="dobnote" role="status">It's saved on this device only, and isn't sent anywhere.</p></form>${body}`;
+    document.getElementById("dobform").onsubmit = e => {
+      e.preventDefault();
+      const v = document.getElementById("dob").value, mm = F.months(v, new Date()), note = document.getElementById("dobnote");
+      if (mm === null || mm < -10 || mm > 1200) { note.textContent = "That date doesn't look right. Check the year."; return; }
+      if (!setDob(v)) { note.textContent = "This browser is blocking storage, so the date can't be saved."; return; }
+      setStage(F.stageFor(mm)); nextPage();
+    };
+    const f = document.getElementById("forget"); if (f) f.onclick = () => { setDob(""); nextPage(); };
   }
 
   function help() {
@@ -284,6 +340,8 @@
     else if (page === "practice") practice(arg);
     else if (page === "today" || page === "together") { home(null); openSheet(page); }
     else if (page === "help") help();
+    else if (page === "search") searchPage(arg);
+    else if (page === "next") nextPage();
     else if (page === "paths") paths(arg);
     else if (page === "fridge") fridge(arg, location.hash.split("/")[3]);
     else home(page === "stage" ? arg : null);

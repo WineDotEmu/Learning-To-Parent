@@ -1180,9 +1180,11 @@
         "Call 000: struggling to breathe, pauses in breathing, blue or very pale lips, can't be woken, a seizure (first one, or more than 5 minutes), or a purple or red rash that doesn't fade when pressed.",
         "Go to hospital: severe dehydration (very sleepy, sunken eyes, cold mottled hands, very little wee), green or bloody vomit, a harsh noise breathing in while resting, or skin sucking in between the ribs.",
         "See a doctor today: fever lasting more than 2 days, not feeding (less than half the usual amount), fewer wet nappies, vomiting and unable to keep fluids down, ear pain not better in 1–2 days, or you're worried.",
-        "Any fever in a baby under 3 months: emergency department straight away."
+        "Any fever in a baby under 3 months: emergency department straight away.",
+        "Sudden jerks, nods or arm lifts that come in clusters, often around sleep. They can be infantile spasms, a kind of seizure. Film it and go to emergency the same day."
       ],
       links: [
+        { t: "Sydney Children's Hospitals: infantile spasms", url: "https://www.schn.health.nsw.gov.au/factsheets/infantile-spasms" },
         { t: "RCH Kids Health Info: fever", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Fever_in_children/" },
         { t: "RCH Kids Health Info: pain relief for children", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Pain_relief_for_children/" },
         { t: "RCH Kids Health Info: bronchiolitis", url: "https://www.rch.org.au/kidsinfo/fact_sheets/Bronchiolitis/" },
