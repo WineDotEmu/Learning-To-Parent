@@ -62,7 +62,7 @@
     { id: "trying", stage: "trying", when: "Before pregnancy", emoji: "🌱", title: "Trying for a baby", intro: "Getting healthy first, knowing when to get help, and looking after each other.",
       steps: ["trying-health", "trying-timing", "trying-stress", "fertility-treatment"] },
     { id: "just-found-out", stage: "expecting", when: "Weeks 4–12", emoji: "📅", title: "We've just found out", intro: "The first few weeks: your first appointments, health basics, vaccines and the warning signs to know.",
-      steps: ["just-found-out", "pregnancy-health", "pregnancy-warning-signs", "appointments-tests", "pregnancy-vaccines"] },
+      steps: ["just-found-out", "pregnancy-health", "pregnancy-warning-signs", "appointments-tests", "pregnancy-vaccines", "preg-piles"] },
     { id: "becoming-parents", stage: "expecting", when: "Any time in pregnancy", emoji: "💞", title: "Becoming parents together", intro: "The feelings side: working as a team, your relationship, bonding with the bump, and every way of becoming a family.",
       steps: ["becoming-a-team", "parent-feelings", "relationship-before-baby", "bonding-bump", "different-paths"] },
     { id: "planning-ahead", stage: "expecting", when: "Weeks 12–28", emoji: "📝", title: "Planning ahead", intro: "The decisions worth making early: leave and money, birth choices, feeding, and getting other kids ready.",

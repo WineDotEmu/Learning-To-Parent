@@ -745,7 +745,8 @@
       partner: ["Make bath time your job. It's a great way to bond.", "Keep a nappy kit stocked in two places (the change table and a bag)."],
       help_when: [
         "Redness, swelling, a bad smell or discharge around the cord: see your GP or child health nurse.",
-        "Forceful (projectile) vomiting, green, yellow or bloody vomit, blood in the poo, a swollen tummy, refusing feeds, or slow weight gain: see a doctor.",
+        "Green, yellow or bloody vomit, or a swollen, hard tummy: go to the emergency department now.",
+        "Forceful (projectile) vomiting, blood in the poo or refusing feeds: see a doctor today. Slow weight gain: see your GP or nurse.",
         "Never shake a baby. If a baby has been shaken, call 000."
       ],
       links: [
@@ -857,7 +858,7 @@
       partner: ["Save the nearest children's emergency department and healthdirect (1800 022 222) in your phone.", "Whoever takes the baby to hospital: bring the child health record and a list of feeds, nappies and any medicines given."],
       help_when: [
         "Call 000 if your baby: is struggling to breathe or breathing with pauses; has blue or very pale lips or skin; can't be woken or is unresponsive; has a seizure; or has a purple or red rash that doesn't fade when you press on it.",
-        "Go to the emergency department now for: a fever of 38°C or more under 3 months, green or bloody vomit, signs of dehydration, or a baby who is getting sicker quickly.",
+        "Go to the emergency department now for: a fever of 38°C or more under 3 months, green, yellow or bloody vomit, signs of dehydration, or a baby who is getting sicker quickly.",
         "Not sure? Call healthdirect (1800 022 222, 24/7) or Pregnancy, Birth and Baby (1800 882 436)."
       ],
       links: [
@@ -1178,7 +1179,7 @@
       partner: ["Take turns being the 'sick shift' so one of you sleeps.", "Keep a note on your phone: temperature, feeds, wet nappies, medicine times and doses."],
       help_when: [
         "Call 000: struggling to breathe, pauses in breathing, blue or very pale lips, can't be woken, a seizure (first one, or more than 5 minutes), or a purple or red rash that doesn't fade when pressed.",
-        "Go to hospital: severe dehydration (very sleepy, sunken eyes, cold mottled hands, very little wee), green or bloody vomit, a harsh noise breathing in while resting, or skin sucking in between the ribs.",
+        "Go to hospital: severe dehydration (very sleepy, sunken eyes, cold mottled hands, very little wee), green, yellow or bloody vomit, a harsh noise breathing in while resting, or skin sucking in between the ribs.",
         "See a doctor today: fever lasting more than 2 days, not feeding (less than half the usual amount), fewer wet nappies, vomiting and unable to keep fluids down, ear pain not better in 1–2 days, or you're worried.",
         "Any fever in a baby under 3 months: emergency department straight away.",
         "Sudden jerks, nods or arm lifts that come in clusters, often around sleep. They can be infantile spasms, a kind of seizure. Film it and go to emergency the same day."

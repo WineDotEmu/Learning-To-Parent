@@ -15,14 +15,15 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#/">Parenting Toolkit <span id="age"></span></a>
-  <nav>
-    <a href="#/" data-nav="home">Topics</a>
-    <a href="#/paths" data-nav="paths">Roadmap</a>
-    <a href="#/practice" data-nav="practice">Practice</a>
-    <a href="#/help" data-nav="help">Get help</a>
+  <a class="brand" href="#/">Parenting Toolkit</a>
+  <nav class="bar" aria-label="Main">
+    <a href="#/" data-nav="home"><i aria-hidden="true">🏠</i>Home</a>
+    <a href="#/t/learn" data-nav="learn"><i aria-hidden="true">🎓</i>Learn</a>
+    <a href="#/t/play" data-nav="play"><i aria-hidden="true">🧪</i>Play &amp; test</a>
+    <a href="#/paths" data-nav="story"><i aria-hidden="true">🗺️</i>Story</a>
+    <a href="#/search" data-nav="find"><i aria-hidden="true">🔍</i>Find</a>
   </nav>
-  <a class="theme find" href="#/search" aria-label="Search" title="Search">🔍</a>
+  <a class="sos" href="#/help">🆘 Help now</a>
   <button id="theme" class="theme" type="button"></button>
 </header>
 <main id="app"></main>
@@ -40,6 +41,9 @@
 <script src="content/learning.js"></script>
 <script src="content/feelings.js"></script>
 <script src="content/extras.js"></script>
+<script src="content/look-up.js"></script>
+<script src="content/topics.js"></script>
+<script src="content/checks.js"></script>
 <script src="find.js"></script>
 <script src="app.js"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>

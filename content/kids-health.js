@@ -697,18 +697,19 @@
         "Don't buy melatonin online. In Australia children need a prescription for it, and products bought online may not be safe.",
         "Movement: ages 1 to 5, at least 3 hours spread over the day, including an hour of energetic play from age 3. Ages 5 to 17, at least an hour a day of puffing exercise, with running, climbing or jumping on 3 of those days.",
         "Screens for fun, sitting down: none for ages 1 to 2, up to 1 hour a day from 3 to 5, and up to 2 hours from 5 to 17. Less is better.",
-        "Puberty can start any time from about 8 to 14. Breasts, pubic hair or growing testicles before 8, or no signs by 15, should be checked by a GP."
+        "Puberty can start any time from about 8 to 14. Breasts, pubic hair or growing testicles before 8 in girls or 9 in boys, or no signs by 14, should be checked by a GP."
       ],
       partner: ["Agree on one bedtime and both keep it, weekends too.", "Move together. A walk or a kick at the park counts for all of you."],
       help_when: [
         "Snoring with pauses, gasping, or always tired in the day: see your GP.",
-        "See a GP if your child is losing weight, isn't growing out of clothes and shoes as you'd expect, or shows signs of puberty before 8."
+        "See a GP if your child is losing weight, isn't growing out of clothes and shoes as you'd expect, or shows signs of puberty before 8 in girls or 9 in boys."
       ],
       links: [
         { t: "healthdirect: sleep tips for children", url: "https://www.healthdirect.gov.au/healthy-living/physical-wellbeing/sleep-tips-for-children" },
         { t: "Health Department: activity and sleep, birth to 5", url: "https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians/recommendations-for-infants-toddlers-and-preschoolers-birth-to-5-years" },
         { t: "Health Department: activity and sleep, 5 to 17", url: "https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians/recommendations-for-children-and-young-people-5-to-17-years" },
-        { t: "NHS: early or delayed puberty", url: "https://www.nhs.uk/conditions/early-or-delayed-puberty/" }
+        { t: "NHS: early or delayed puberty", url: "https://www.nhs.uk/conditions/early-or-delayed-puberty/" },
+        { t: "Better Health Channel: parenting children through puberty", url: "https://www.betterhealth.vic.gov.au/health/healthyliving/Parenting-children-through-puberty" }
       ],
       tip: "Count back from wake-up time to find the right bedtime, then try it for a week.",
       sources: ["Australian Department of Health", "healthdirect", "NHS (UK)"]

@@ -13,6 +13,9 @@ require("./content/try-at-home.js");
 require("./content/learning.js");
 require("./content/feelings.js");
 require("./content/extras.js");
+require("./content/look-up.js");
+require("./content/topics.js");
+require("./content/checks.js");
 const { situations, stages, help } = window.CONTENT;
 const errs = [];
 const ids = new Set();
@@ -61,6 +64,9 @@ if (!help || !help.lines.length || !help.crying.length) errs.push("help page con
 for (const p of window.CONTENT.paths || []) { if (!p.id || !p.title || !p.when || !p.steps.length) errs.push(`path ${p.id}: incomplete`); if (!stageIds.has(p.stage)) errs.push(`path ${p.id}: unknown stage ${p.stage}`); p.steps.forEach(id => { if (id !== "help" && !ids.has(id)) errs.push(`path ${p.id}: unknown card ${id}`); }); }
 // Every card sits on at least one roadmap path.
 { const onPath = new Set((window.CONTENT.paths || []).flatMap(p => p.steps)); for (const id of ids) if (!onPath.has(id)) errs.push(`card ${id}: not on any path`); }
+// Look-up cards sit only on look-up paths of 2–7 guides; everyday ideas are kept apart from official guidance.
+for (const p of window.CONTENT.paths) if (p.look && (p.steps.length < 2 || p.steps.length > 7 || p.steps.some(id => !(situations.find(s => s.id === id) || {}).look))) errs.push(`path ${p.id}: look-up paths need 2–7 look-up cards`);
+for (const s of situations) if (s.ideas && (s.kind !== "guide" || !s.ideas.length || s.ideas.some(x => s.guidance.includes(x)))) errs.push(`${s.id}: bad ideas`);
 // Related cards must exist.
 for (const s of situations) (s.related || []).forEach(id => { if (!ids.has(id) || id === s.id) errs.push(`${s.id}: bad related card ${id}`); });
 // The birth date list must point at real cards, with sensible windows and no gaps in the years at home.
@@ -70,7 +76,33 @@ for (let m = -9; m < 240; m++) if (!TL.some(x => x.from <= m && m < x.to)) errs.
 // Search and age sums.
 require("./find.js");
 const F = window.FIND, top = (q, id, n = 3) => { const r = F.search(q, situations).slice(0, n).map(s => s.id); if (!r.includes(id)) errs.push(`search "${q}": wanted ${id}, got ${r}`); };
-top("fussy eating", "eating"); top("lunchbox", "food-lunchbox"); top("stammer", "dev-speech-clear"); top("my son won't go to school", "school-refusal"); top("nits", "kids-lice-worms"); top("my child is choking", "kids-cpr-choking"); top("vomiting", "kids-tummy"); top("biting", "aggression", 5); top("my son hits", "aggression"); top("speech", "dev-speech-clear"); top("sore ears", "kids-chest-ears"); top("car seat", "safe-car-seats"); top("bed wetting", "bedwetting"); top("adhd", "dev-adhd"); top("suicide", "teen-mental-health"); top("burnout", "fam-burnout"); top("moving house", "move-house"); top("coming out", "teen-coming-out"); top("twins", "fam-twins");
+top("fussy eating", "eating"); top("lunchbox", "food-lunchbox"); top("stammer", "dev-speech-clear"); top("my son won't go to school", "school-refusal"); top("nits", "kids-lice-worms"); top("my child is choking", "kids-cpr-choking"); top("vomiting", "kids-tummy"); top("biting", "aggression", 5); top("my son hits", "aggression"); top("speech", "dev-speech-clear"); top("sore ears", "kids-chest-ears"); top("car seat", "safe-car-seats"); top("bed wetting", "bedwetting"); top("adhd", "dev-adhd"); top("suicide", "teen-mental-health"); top("burnout", "fam-burnout"); top("moving house", "move-house"); top("coming out", "teen-coming-out"); top("twins", "fam-twins"); top("pimples", "teen-acne"); top("tummy pain", "az-appendicitis", 5); top("pink eye", "az-conjunctivitis"); top("migraine", "az-headaches"); top("seizure", "az-epilepsy", 5); top("nightmares", "sleep-nightmares"); top("limp", "az-limping"); top("uti", "az-uti"); top("period pain", "teen-period-pain"); top("home school", "home-schooling", 5); top("eczema", "kids-eczema-hayfever"); top("fever", "kids-medicines", 6); top("weaning", "bf-weaning"); top("snoring", "sleep-snoring");
+// The layout: every card has one topic, one group and an age range, and no group is too long to scan.
+const { topics, place, ages, placedTwice } = window.CONTENT;
+for (const id of ids) if (!place[id]) errs.push(`${id}: no topic in topics.js`);
+for (const id of Object.keys(place)) { const p = place[id]; if (!ids.has(id)) errs.push(`topics.js: unknown card ${id}`); if (!(p.from < p.to)) errs.push(`topics.js: bad ages for ${id}`); if (!ages.some(a => p.from < a.to && p.to > a.from)) errs.push(`topics.js: ${id} never shows`); }
+placedTwice.forEach(id => errs.push(`topics.js: ${id} placed twice`));
+for (const t of topics) for (const g of t.groups) { g.also.forEach(id => { if (!ids.has(id)) errs.push(`topics.js: unknown card ${id}`); }); for (const a of ages) { const n = [...g.own, ...g.also].filter(id => place[id].from < a.to && place[id].to > a.from).length; if (n > 20) errs.push(`topics.js: ${g.title} has ${n} cards at ${a.t}`); } }
+// A card's topic ages must cover the ages written on the card itself.
+for (const s of situations) if (s.age && !/all ages/i.test(s.age)) { const n = (s.age.replace(/½/g, ".5").match(/\d*\.?\d+/g) || []).map(Number), unit = /year|\(/i.test(s.age) ? 1 : /week/i.test(s.age) ? 52 : 12, p = place[s.id]; if (n.length && p && (p.from > n[0] / unit + 0.1 || (n[1] && p.to < n[1] / unit - 0.1))) errs.push(`${s.id}: says "${s.age}" but shows ${p.from}–${p.to}`); }
+// Safety cards that must never be hidden at these ages.
+const must = (id, ...at) => at.forEach(y => { const p = place[id]; if (!(p.from <= y && y < p.to)) errs.push(`${id}: hidden at age ${y}`); });
+["kids-anaphylaxis", "kids-burns", "kids-poison-swallowed", "kids-head-injury", "az-epilepsy", "safe-water", "protect-if-told", "az-measles", "az-whooping-cough"].forEach(id => must(id, 0, 2, 4, 6, 10, 14));
+["kids-cpr-choking", "kids-sick-signs", "kids-medicines", "kids-asthma", "kids-slow-signs", "az-appendicitis"].forEach(id => must(id, 1, 2, 4, 6, 10, 14)); must("baby-choking", 0); must("unwell-newborn", 0); must("safe-sleep", -0.5, 0, 0.5); must("safe-car-seats", 0, 2, 6); must("teen-mental-health", 10, 14); must("teen-self-harm", 10, 14); must("teen-online-safety", 10, 14);
+// Five-minute checks: every age 3-12 is covered, every question is well formed, and every sum is right (worked out again here).
+const checks = window.CONTENT.checks;
+for (let y = 3; y < 12; y++) if (checks.filter(c => c.from <= y && y < c.to).length !== 1) errs.push(`checks: age ${y} needs exactly one level`);
+for (const c of checks) { if (!ids.has(c.learn)) errs.push(`checks ${c.id}: unknown card ${c.learn}`);
+  for (const k of ["maths", "words"]) for (const [name, how, make] of c[k]) { const seen = new Set(); if (!how) errs.push(`checks ${c.id} ${name}: no next step`);
+    for (let i = 0; i < 300; i++) { const q = make(), o = (q.opts || []).map(String), m = /^(\d+) ([+−×÷]) (\d+) = \?$/.exec(q.ask), bad = why => errs.push(`checks ${c.id} ${name}: ${why} in ${JSON.stringify(q)}`);
+      seen.add(q.ask + q.show + (o[0] || q.answer));
+      if (!q.ask || (q.opts ? o.length < 2 || new Set(o).size !== o.length : !q.answer) || /undefined|NaN/.test(JSON.stringify(q))) { bad("bad question"); break; }
+      if (m) { const a = +m[1], b = +m[3], v = { "+": a + b, "−": a - b, "×": a * b, "÷": a / b }[m[2]]; if (+o[0] !== v) { bad("wrong answer"); break; } } }
+    if (seen.size < 2) errs.push(`checks ${c.id} ${name}: only one question`); } }
+// Everyday searches: a section door, or the right card in the top 3.
+const door = (q, want) => { const s = F.section(q, topics), got = s ? s.t.id + (s.at === undefined ? "" : "/" + (s.t.groups[s.at] || { title: "?" }).title) : "none"; if (got !== want) errs.push(`search "${q}": wanted section ${want}, got ${got}`); };
+door("quiz", "play"); door("test my child", "play"); door("exercises for my 5 year old", "play"); door("learning", "learn/By age"); door("is my child on track", "learn/By age"); door("what should my 6 year old learn", "learn/By age"); door("what to watch", "learn/Books and shows"); door("books for a 9 year old", "learn/Books and shows"); door("times tables", "learn/Maths"); door("how to teach reading", "learn/Reading and talking"); door("not talking yet", "learn/Reading and talking"); door("my child is naughty", "feel/Tantrums, hitting and not listening"); door("first aid", "health/First aid"); door("fever", "none"); door("rash", "none");
+top("fever", "kids-medicines"); top("homework", "homework", 1); top("potty training", "toilet-training", 1); top("swallowed a battery", "kids-poison-swallowed", 1); top("bee sting", "kids-bites-stings", 1); top("earache", "kids-chest-ears"); top("wont share", "sharing"); top("depressed", "mind-depression"); top("drugs", "teen-substances", 1); top("divorce", "separation-divorce", 1); top("chickenpox", "az-chickenpox", 1); top("wont eat dinner", "eating", 1); top("bullied", "bullying", 1); top("screen time", "screens"); top("choking", "baby-choking"); top("choking", "kids-cpr-choking");
 if (F.search("", situations).length || F.search("zzqx", situations).length) errs.push("search: empty or nonsense words should find nothing");
 const age = (dob, now, want) => { const got = F.months(dob, new Date(now + "T12:00")); if (got !== want) errs.push(`age ${dob} at ${now}: wanted ${want}, got ${got}`); };
 age("2022-12-26", "2026-12-26", 48); age("2022-12-27", "2026-12-26", 47); age("2027-03-01", "2026-12-26", -3); age("2024-02-29", "2025-02-28", 11); age("junk", "2026-12-26", null);

@@ -1,7 +1,6 @@
 (function () {
   const C = window.CONTENT;
   const app = document.getElementById("app");
-  document.getElementById("age").textContent = "· " + (C.tagline || "ages " + C.ageRange);
 
   // Light/dark button: follows the device until tapped, then remembers the choice in this browser.
   const themeBtn = document.getElementById("theme"), dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
@@ -29,17 +28,12 @@
   const TKEY = "parenting-toolkit-ticks";
   const ticks = () => { try { return JSON.parse(localStorage.getItem(TKEY)) || {}; } catch (e) { return {}; } };
   const setTick = (k, v) => { const t = ticks(); if (v) t[k] = 1; else delete t[k]; try { localStorage.setItem(TKEY, JSON.stringify(t)); } catch (e) {} };
-  const advice = s => !s.kind;
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
   const allScenarios = () => C.situations.flatMap(s => (s.scenarios || []).map((sc, i) => ({ s, sc, i })));
   const practisable = () => C.situations.filter(s => s.scenarios && s.scenarios.length);
 
-  // The chosen life stage is remembered per browser; defaults to the 3-12 cards.
-  const SKEY = "parenting-toolkit-stage";
-  const stageById = id => C.stages.find(g => g.id === id);
-  const getStage = () => { try { const v = localStorage.getItem(SKEY); if (stageById(v)) return v; } catch (e) {} return "kids"; };
-  const setStage = v => { try { localStorage.setItem(SKEY, v); } catch (e) {} };
+  const stageById = id => C.stages.find(g => g.id === id), topicById = id => C.topics.find(t => t.id === id), topicOf = s => topicById(C.place[s.id].topic);
 
   // One child's birth (or due) date, kept in this browser only. shortcut: one child, add a list if families ask for more.
   const DKEY = "parenting-toolkit-dob", F = window.FIND;
@@ -50,94 +44,195 @@
   const links = ls => `<div class="linkbtns">${ls.map(l => `<a class="pbtn soft" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} <span aria-hidden="true">↗</span></a>`).join("")}</div>`;
   const tel = n => `<a class="pbtn call" href="tel:${n.replace(/\s/g, "")}">📞 ${esc(n)}</a>`;
 
-  function home(stageId) {
-    if (stageById(stageId)) setStage(stageId);
-    const g = stageById(getStage());
-    const all = C.situations.filter(s => s.stage === g.id);
-    const list = all.filter(s => s.kind !== "try" && s.kind !== "learn"), tries = all.filter(s => s.kind === "try"), learns = all.filter(s => s.kind === "learn" && !s.topic), feels = all.filter(s => s.topic === "feelings");
-    const learnTiles = (h, intro, l) => l.length ? `<h2>${h}</h2><p class="sub">${esc(intro)}</p>
-      <div class="grid learns">${l.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill learn">${esc(s.age)}</span></a>`).join("")}</div>` : "";
-    const i = C.stages.indexOf(g), prev = C.stages[i - 1], next = C.stages[i + 1];
-    const cm = childMonths();
-    const stagePaths = (C.paths || []).filter(p => p.stage === g.id);
-    app.innerHTML = `<nav class="journey" aria-label="Life stage"><ol>${C.stages.map((x, j) => `<li class="${j < i ? "past" : j === i ? "on" : ""}"><a href="#/stage/${x.id}"${j === i ? ' aria-current="step"' : ""}><span class="node">${x.emoji}</span><b>${esc(x.title)}</b><small>${esc(x.ages)}</small></a></li>`).join("")}</ol></nav>
-      <p class="kicker">Stage ${i + 1} of ${C.stages.length} · ${esc(g.ages)}</p>
-      <h1>${g.emoji} ${esc(g.title)}</h1><p class="sub">${esc(g.intro)}</p>
-      <a class="searchbox" href="#/search">🔍 Search: fever, lunchbox, bullying…</a>
-      ${stagePaths.length ? `<div class="row paths-here"><a class="btn" href="#/paths">🗺️ ${plural(stagePaths.length, "path")} for this stage on the roadmap</a></div>` : ""}
-      <div class="quick">
-        <button class="tile" data-sheet="today"><span class="kicker">☀️ Try this today</span><b class="clamp">${esc(todayPick(g).s.tip)}</b><span>Plus today's experiment →</span></button>
-        <button class="tile" data-sheet="together"><span class="kicker">🤝 Same-page check-in</span><b>Five minutes for both parents, once a week</b><span id="together-count"></span></button>
-        <a class="tile" href="#/next"><span class="kicker">🎂 What's next</span><b>${cm === null ? "Add your child's birth date" : `Your child is ${esc(F.ageText(cm))}`}</b><span>${cm === null ? "See what matters at their age →" : "What matters now, and what's coming →"}</span></a>
-      </div>
-      <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><b id="sheet-title"></b><button class="x" aria-label="Close">✕</button></div><div id="sheet-body"></div></dialog>
-      ${list.some(advice) ? `<p><a class="pbtn soft" href="#/fridge/${g.id}">🖨️ Print fridge cards for this stage</a></p>` : ""}
-      <h2>📖 Guides and advice</h2><p class="sub">${plural(list.filter(x => x.kind === "guide").length, "guide")} (the official facts, with links) and ${plural(list.filter(advice).length, "advice card")} (what to say and do, with scenarios to practise).</p>
-      <div class="grid">${list.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span>${s.kind === "guide" ? '<span class="pill">📘 Guide</span>' : `<span class="pill advice">💬 Advice · ${s.scenarios.length} to practise</span>`}</a>`).join("")}</div>
-      ${learnTiles("💛 Feelings: what and when", C.feelIntro, feels)}
-      ${learnTiles("🎓 Learning: what and when", C.learnIntro, learns)}
-      ${tries.length ? `<h2>🔬 Try this at home</h2><p class="sub">${esc(C.tryIntro)}</p>
-      <div class="grid tries">${tries.map(s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(s.age)}</span></a>`).join("")}</div>` : ""}
-      <nav class="nextstop" aria-label="Previous and next stage">${prev ? `<a class="btn" href="#/stage/${prev.id}">← Before this: ${prev.emoji} ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#/stage/${next.id}">Next stop: ${next.emoji} ${esc(next.title)} →</a>` : ""}</nav>`;
-    quickCounts(g);
+  // The child's age: the button tapped last, else the birth date, else the old saved stage. Null means "not chosen", which shows every age.
+  const AKEY = "parenting-toolkit-age", SKEY = "parenting-toolkit-stage", STAGE_AGE = { trying: 0, expecting: 0, newborn: 1, baby: 1, toddler: 2, teens: 6, adults: 7 };
+  const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const keep = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  const ageAt = m => C.ages.findIndex(a => m / 12 < a.to);
+  let picked = C.ages[read(AKEY)] && read(AKEY) !== null ? +read(AKEY) : null, wide = false; // wide: "show all ages", until an age is tapped
+  const age = () => { if (picked !== null) return picked; const m = childMonths(); if (m !== null) return ageAt(Math.min(m, 1187)); const g = STAGE_AGE[read(SKEY)]; return g === undefined ? null : g; };
+  const setAge = i => { picked = i; wide = false; keep(AKEY, i); };
+  // The story chapter for that age. Trying/expecting and newborn/baby share an age button, so the saved stage decides between them.
+  const getStage = () => { const i = age(), g = read(SKEY); return i === null ? (stageById(g) ? g : "kids") : STAGE_AGE[g] === i ? g : C.ages[i].stage; };
+  const fits = (s, i = age()) => { const c = C.place[s.id], a = C.ages[i]; return i === null || (c.from < a.to && c.to > a.from); };
+  const short = n => n < 2 && n % 1 ? Math.round(n * 12) + " months" : n + (n === 1 ? " year" : " years");
+  const ageLabel = s => { const { from, to } = C.place[s.id]; return s.age || (to <= 0 ? "Pregnancy" : to === 99 ? (from >= 20 ? "20 and up" : from < 1 ? "Any age" : `From ${short(from)}`) : from < 0 ? `Pregnancy to ${short(to)}` : from === 0 ? `Birth to ${short(to)}` : from % 1 && from < 2 ? `${short(from)} to ${short(to)}` : `${from}–${short(to)}`); };
+
+  const row = (s, small) => `<a class="row2" href="#/s/${s.id}"><span class="e" aria-hidden="true">${s.emoji}</span><span class="t">${esc(s.title)}<small>${esc(small || ageLabel(s))}</small></span><span aria-hidden="true">›</span></a>`;
+  const door = t => `<a class="door" style="--tone:var(--${t.tone})" href="#/t/${t.id}"><b><span aria-hidden="true">${t.emoji}</span> ${esc(t.title)}</b><small>${esc(t.blurb)}</small></a>`;
+  const ageChips = () => `<div class="chips" role="group" aria-label="Your child's age">${C.ages.map((a, i) => `<button data-age="${i}" aria-pressed="${!wide && i === age()}">${esc(a.t)}</button>`).join("")}</div>`;
+  // Tapping an age redraws the page it sits on and keeps the keyboard focus there.
+  const wireAges = draw => {
+    app.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { setAge(+b.dataset.age); draw(); app.querySelector(`[data-age="${b.dataset.age}"]`).focus({ preventScroll: true }); });
+    const on = app.querySelector('.chips [aria-pressed="true"]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 60;
+  };
+
+  // Folded lists you opened stay open while you look at a card and come back.
+  const opened = new Set(["learn:0"]);
+  const wireFolds = () => app.querySelectorAll("details[data-k]").forEach(d => d.ontoggle = () => opened[d.open ? "add" : "delete"](d.dataset.k));
+
+  // Can they do it yet? The five-minute checks from content/checks.js.
+  const checksFor = i => C.checks.filter(c => i === null || (c.from < C.ages[i].to && c.to > C.ages[i].from));
+  const checkBtns = c => `<a class="pbtn soft" href="#/check/${c.id}/maths" aria-label="${esc(c.t)}: numbers">🔢 Numbers</a><a class="pbtn soft" href="#/check/${c.id}/words" aria-label="${esc(c.t)}: words">📖 Words</a>`;
+  const checkBox = i => {
+    const l = checksFor(i);
+    if (i !== null && C.ages[i].to <= 3 && C.ages[i].to > 0) return `<div class="box"><h2>✅ Can they do it yet?</h2>${row(byId("milestones"), "What most babies and toddlers can do, and when to ask for help")}</div>`;
+    return l.length ? `<div class="box"><h2>✅ Can they do it yet?</h2><p class="src">Five minutes, side by side. You'll see what they know and what to try next.</p>${l.map(c => `<div class="lvl"><b>${esc(c.t)}${/^Ages/.test(c.t) ? "" : ` <span class="src">ages ${c.from}–${c.to}</span>`}</b><div class="linkbtns">${checkBtns(c)}</div></div>`).join("")}</div>` : "";
+  };
+  // The child's exact age if we know it, else the middle of the chosen range. Used to choose what comes first, never to hide anything.
+  const aboutAge = () => { const m = childMonths(), i = age(); return i === null ? null : picked === null && m !== null ? m / 12 : (C.ages[i].from + C.ages[i].to) / 2; };
+
+  function checkPage(id, subj) {
+    const c = C.checks.find(x => x.id === id), k = C.checks.indexOf(c);
+    if (!c || !["maths", "words"].includes(subj)) return topicPage("play");
+    const skills = c[subj], got = skills.map(() => 0), asked = skills.map(() => 0), seen = new Set(), total = skills.length * 2;
+    const name = subj === "maths" ? "Numbers" : "Words", other = subj === "maths" ? "words" : "maths", easier = C.checks[k - 1], harder = C.checks[k + 1];
+    const head = `<p><a class="pbtn soft back" href="#/t/play">← Play and test</a></p><h1>${subj === "maths" ? "🔢" : "📖"} ${name}: ${esc(c.t)}</h1>`;
+    let n = 0;
+    const next = () => {
+      if (n === total) return done();
+      const at = n % skills.length; let q, key, tries = 0;
+      do { q = skills[at][2](); key = [q.ask, q.show, (q.opts || [q.answer])[0]].join("|"); } while (seen.has(key) && ++tries < 30); // no repeats in one check
+      seen.add(key); n++;
+      app.innerHTML = `${head}${n === 1 ? `<p class="sub">${c.from < 7 ? "Read each question out loud." : "Let them read, or read it together."} Stop whenever it isn't fun.</p>` : ""}
+        <p class="src">Question ${n} of ${total}</p><span class="meter"><span style="width:${100 * (n - 1) / total}%"></span></span>
+        <div class="card ask"><h2 id="ask" tabindex="-1">${esc(q.ask)}</h2>${q.show ? `<p class="show${/[.!?]/.test(q.show) ? " text" : ""}">${esc(q.show)}</p>` : ""}
+        ${q.opts ? `<div class="opts" id="opts">${shuffle(q.opts.map((o, i) => ({ o, i }))).map(x => `<button data-i="${x.i}">${esc(x.o)}</button>`).join("")}</div>`
+          : `${q.answer && q.answer !== q.show ? `<p><b>Look for:</b> ${esc(q.answer)}</p>` : ""}<div class="opts" id="opts"><button data-i="0">✓ They did it</button><button data-i="1">Not yet</button></div>`}
+        <div id="after" role="status"></div></div>
+        <div class="row"><button id="stop">Finish now</button>${easier ? `<a class="pbtn soft" href="#/check/${easier.id}/${subj}">Too hard? Go easier</a>` : ""}</div>`;
+      if (n > 1) document.getElementById("ask").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      document.getElementById("stop").onclick = done;
+      document.getElementById("opts").onclick = e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const right = b.dataset.i === "0"; asked[at]++; if (right) got[at]++;
+        if (!q.opts) return next();
+        document.querySelectorAll("#opts button").forEach(x => { x.disabled = true; if (x.dataset.i === "0") x.classList.add("good"); });
+        document.getElementById("after").innerHTML = `<p><b>${right ? "Yes, that's it!" : "Good try. The right answer is green."}</b></p><button class="primary" id="go">${n === total ? "See how they went" : "Next question"}</button>`;
+        const go = document.getElementById("go"); go.onclick = next; go.focus({ preventScroll: true }); go.scrollIntoView({ block: "nearest" });
+      };
+    };
+    const done = () => {
+      const res = skills.map(([t, how], i) => ({ t, how, s: !asked[i] ? 0 : got[i] === asked[i] ? 3 : got[i] ? 2 : 1 })).filter(x => x.s);
+      const learning = res.filter(x => x.s < 3), all = res.length === skills.length && !learning.length;
+      app.innerHTML = `${head}<h2 id="ask" tabindex="-1">${!res.length ? "No questions done yet" : all ? "They know all of this" : "How they went"}</h2>
+        ${res.length ? `<div class="box"><ul class="res">${res.map(x => `<li><span class="pill${x.s === 3 ? "" : " wait"}">${["", "Not yet", "Getting there", "Got it"][x.s]}</span> ${esc(x.t)}</li>`).join("")}</ul></div>` : ""}
+        ${learning.length ? `<div class="card"><h2>What to try next</h2><ul>${learning.slice(0, 3).map(x => `<li><b>${esc(x.t)}:</b> ${esc(x.how)}</li>`).join("")}</ul></div>` : ""}
+        <div class="linkbtns">${all && harder ? `<a class="pbtn" href="#/check/${harder.id}/${subj}">Try the next step: ${esc(harder.t)}</a>` : ""}${easier && learning.length > 2 ? `<a class="pbtn" href="#/check/${easier.id}/${subj}">Try the step before: ${esc(easier.t)}</a>` : ""}<button class="btn" id="again">New questions</button><a class="pbtn soft" href="#/check/${c.id}/${other}">Now try ${other === "maths" ? "numbers" : "words"}</a></div>
+        <div class="box">${row(byId(c.learn), "What's taught at this age, and how to help")}</div>
+        <div class="tip">This is a quick look, not a school test. Children learn at different times, and two questions can't settle anything. If you've been worried for a while, talk to their teacher or your GP. ${c.from >= 5 ? '<a href="#/s/dev-learning">Dyslexia and trouble with numbers</a>' : '<a href="#/s/dev-assessment">Getting an assessment</a>'}</div>`;
+      window.scrollTo(0, 0); document.getElementById("ask").focus({ preventScroll: true });
+      document.getElementById("again").onclick = () => checkPage(id, subj);
+    };
+    next();
+  }
+
+  function home() {
+    wide = false;
+    const i = age(), g = stageById(getStage()), cm = childMonths(), day = Math.floor(Date.now() / 864e5);
+    const inTopic = id => C.situations.filter(s => C.place[s.id].topic === id && fits(s));
+    const y = aboutAge(), hit = s => { const p = C.place[s.id]; return p.from <= y && y < p.to; };
+    const span = s => C.place[s.id].to - C.place[s.id].from;
+    const plays = inTopic("play"), play = plays[day % plays.length], learn = inTopic("learn").filter(s => s.kind === "learn").sort((a, b) => hit(b) - hit(a) || span(a) - span(b))[0], check = y === null ? null : C.checks.find(c => c.from <= y && y < c.to);
+    app.innerHTML = `<h1>How old is your child?</h1>${ageChips()}
+      <a class="searchbox" href="#/search">🔍 Try "fever" or "times tables"</a>
+      <div class="doors">${C.topics.filter(t => inTopic(t.id).length).map(door).join("")}</div>
+      ${i === null ? "" : `<div class="box"><h2>Good for right now</h2>${learn ? row(learn, "What to learn · " + learn.age) : ""}${check ? `<a class="row2" href="#/check/${check.id}/${day % 2 ? "words" : "maths"}"><span class="e" aria-hidden="true">✅</span><span class="t">Can they do it yet? ${day % 2 ? "Words" : "Numbers"}<small>5-minute check · ${esc(check.t)}</small></span><span aria-hidden="true">›</span></a>` : ""}${play ? row(play, "Game for today · " + play.blurb) : ""}
+        <button class="row2" data-sheet="today"><span class="e" aria-hidden="true">☀️</span><span class="t">Today's tip<small class="clamp">${esc(todayPick().tip)}</small></span><span aria-hidden="true">›</span></button></div>`}
+      <details class="box" data-k="home:parents"${opened.has("home:parents") ? " open" : ""}><summary>For parents <span class="src">What's next, practice, weekly check-in</span></summary>
+        <a class="row2" href="#/next"><span class="e" aria-hidden="true">🎂</span><span class="t">What's next<small>${cm === null ? "Add a birth date to see what's coming" : `Your child is ${esc(F.ageText(cm))}`}</small></span><span aria-hidden="true">›</span></a>
+        <a class="row2" href="#/practice"><span class="e" aria-hidden="true">💬</span><span class="t">Practise what to say<small>Tricky moments, for you to try</small></span><span aria-hidden="true">›</span></a>
+        <button class="row2" data-sheet="together"><span class="e" aria-hidden="true">🤝</span><span class="t">Same-page check-in<small id="together-count"></small></span><span aria-hidden="true">›</span></button></details>
+      <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><b id="sheet-title"></b><button class="x" aria-label="Close">✕</button></div><div id="sheet-body"></div></dialog>`;
+    quickCounts(g); wireFolds(); wireAges(home);
     app.querySelectorAll("[data-sheet]").forEach(b => b.onclick = () => openSheet(b.dataset.sheet));
     const d = document.getElementById("sheet");
     d.querySelector(".x").onclick = () => d.close();
     d.onclick = e => { if (e.target === d) d.close(); }; // tap outside the sheet to close
-    // Keep the current stop in view on narrow screens, where the track scrolls sideways.
-    const track = app.querySelector(".journey ol"), on = track.querySelector(".on");
-    if (track.scrollWidth > track.clientWidth) track.scrollLeft = on.offsetLeft - (track.clientWidth - on.offsetWidth) / 2;
   }
 
+  // One topic: its groups, folded, for the chosen age.
+  function topicPage(id, at) {
+    const t = topicById(id); if (!t) return home();
+    if (t.groups[at]) opened.add(`${id}:${at}`);
+    const draw = () => {
+      const i = wide ? null : age(), of = g => [...g.own, ...g.also].map(byId).filter(s => fits(s, i));
+      const all = t.groups.flatMap(g => g.own), here = all.filter(x => fits(byId(x), i)).length, a = C.ages[i];
+      const pool = t.groups.flatMap(g => g.own.map(byId).filter(s => fits(s, i)));
+      app.innerHTML = `<h1>${t.emoji} ${esc(t.title)}</h1>${ageChips()}
+        ${id === "play" ? `${checkBox(i)}<h2>🧪 Games that show how they think</h2>` : id === "learn" && checksFor(i).length ? `<p><a class="pbtn soft" href="#/t/play">✅ Can they do it yet? 5-minute checks</a></p>` : ""}
+        <p class="sub">${id === "play" ? `Any answer is a good answer here. ` : ""}${plural(here, id === "play" ? "game" : "card")} ${a ? (i === 0 ? "for pregnancy" : a.from >= 12 ? "for " + a.t.toLowerCase() : "for ages " + a.t) : "for all ages"}.</p>
+        ${id === "play" && pool.length ? `<p><button class="btn primary" id="pick">🎲 Pick one for me</button></p>` : ""}
+        ${t.groups.map((g, k) => [g, k, of(g)]).filter(x => x[2].length).map(([g, k, l]) => `<details class="box" data-k="${id}:${k}"${opened.has(`${id}:${k}`) ? " open" : ""}><summary>${g.emoji} ${esc(g.title)} <span class="src">${l.length}</span></summary>${l.map(s => row(s, id === "play" || id === "learn" ? `${s.blurb} · ${ageLabel(s)}` : "")).join("")}</details>`).join("")}
+        ${here < all.length ? `<p><button class="btn" id="wide">Show all ages (${all.length - here} more)</button></p>` : ""}
+        ${id === "feel" ? `<p><a class="pbtn soft" href="#/practice">💬 Practise what to say</a> <a class="pbtn soft" href="#/fridge">🖨️ Print fridge cards</a></p>` : ""}`;
+      wireFolds();
+      const w = document.getElementById("wide"); if (w) w.onclick = () => { wide = true; draw(); window.scrollTo(0, 0); };
+      const pick = document.getElementById("pick"); if (pick) pick.onclick = () => { location.hash = "#/s/" + pool[Math.floor(Math.random() * pool.length)].id; };
+      wireAges(draw);
+    };
+    draw();
+    const target = app.querySelector(`[data-k="${id}:${at}"]`); if (target) target.scrollIntoView({ block: "start" });
+  }
+
+  // Shared top and bottom of every card: back to its topic, and what to look at next.
+  const cardTop = (s, extra) => { const t = topicOf(s); return `<p><a class="pbtn soft back" href="#/t/${t.id}">← ${esc(t.title)}</a></p>
+      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} ${extra || ""}</p>`; };
+  const cardNext = s => {
+    const g = topicOf(s).groups.find(x => x.own.includes(s.id)), k = g.own.indexOf(s.id);
+    const near = [...new Set([...(s.related || []), ...g.own.slice(k + 1), ...g.own.slice(0, k)])].map(byId).filter(x => (s.related || []).includes(x.id) || fits(x)).slice(0, Math.max(3, (s.related || []).length));
+    return near.length ? `<div class="box"><h2>Next</h2>${near.map(x => row(x)).join("")}</div>` : "";
+  };
+
   function guide(s) {
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
-      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
-      <div class="card"><h2>The official guidance</h2><ul>${li(s.guidance)}</ul></div>
+    const warn = `<div class="warn"><b>Get help when:</b><ul>${li(s.help_when)}</ul></div>`, c = C.place[s.id];
+    const first = c.topic === "health" && !["First aid", "Frightening moments"].includes(c.group); // in first aid, what to do comes first
+    app.innerHTML = `${cardTop(s)}${first ? warn : ""}
+      <div class="card"><h2>${s.look ? "What to know and do" : "The official guidance"}</h2><ul>${li(s.guidance)}</ul></div>
+      ${s.ideas ? `<div class="card"><h2>Everyday ideas</h2><p class="src">General tips, not from the official pages linked below.</p><ul>${li(s.ideas)}</ul></div>` : ""}
       ${s.partner ? `<div class="card"><h2>For the partner</h2><ul>${li(s.partner)}</ul></div>` : ""}
-      <div class="warn"><b>Get help when:</b><ul>${li(s.help_when)}</ul></div>
+      ${first ? "" : warn}
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <div class="card"><h2>Check the source</h2>${links(s.links)}
-        <p class="src">Last checked ${esc(s.checked)}. Guidance changes, so check the links, and talk to your GP, midwife or child health nurse about your own situation.</p></div>`;
+        <p class="src">Last checked ${esc(s.checked)}. Guidance changes, so check the links, and talk to your GP, midwife or child health nurse about your own situation.</p></div>${cardNext(s)}`;
   }
 
   function tryCard(s) {
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
-      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} <span class="pill">${esc(s.age)}</span></p>
+    app.innerHTML = `${cardTop(s, `<span class="pill">${esc(s.age)}</span>`)}
       <div class="card"><h2>Try this</h2><ol>${li(s.try)}</ol></div>
       <div class="card"><h2>What you might see</h2><p>${esc(s.see)}</p><h2>What it shows</h2><p>${esc(s.shows)}</p></div>
       ${s.note ? `<div class="warn"><b>Note:</b> ${esc(s.note)}</div>` : ""}
       <div class="tip">A game, not a test. Ages are averages, and children vary by months either way. If they're not interested, try again in a month or two.</div>
-      <p class="src">Based on: ${esc(s.sources.join(" · "))}</p>`;
+      <p class="src">Based on: ${esc(s.sources.join(" · "))}</p>${cardNext(s)}`;
   }
 
   function learnCard(s) {
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
-      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)} <span class="pill learn">${esc(s.age)}</span></p>
-      ${s.sections.map(([h, items]) => `<div class="card"><h2>${esc(h)}</h2><ul>${li(items)}</ul></div>`).join("")}
+    app.innerHTML = `${cardTop(s, `<span class="pill learn">${esc(s.age)}</span>`)}
+      ${C.checks.filter(c => c.learn === s.id).map(c => `<div class="box"><h2>✅ Can they do it yet? ${esc(c.t)}</h2><div class="linkbtns">${checkBtns(c)}</div></div>`).join("")}
+      ${s.sections.map(([h, items], i) => `<details class="box"${!i || /what to do|help at home/i.test(h) ? " open" : ""}><summary>${esc(h)}</summary><ul>${li(items)}</ul></details>`).join("")}
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <div class="tip">${s.topic === "feelings" ? "Ages are rough guides, not tests. Children who feel things strongly often need more time and help, and that's not a failure of theirs or yours." : "Ages are ranges, not deadlines. Follow your child's interest, and if it stops being fun, ease off and come back later."}</div>
-      ${s.related ? `<div class="card"><h2>Related cards</h2><div class="linkbtns">${s.related.map(byId).map(x => `<a class="pbtn soft" href="#/s/${x.id}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></div>` : ""}
       <div class="card"><h2>Find out more</h2>${links(s.links)}
-        <p class="src">Based on: ${esc(s.sources.join(" · "))}. Last checked ${esc(s.checked)}.</p></div>`;
+        <p class="src">Based on: ${esc(s.sources.join(" · "))}. Last checked ${esc(s.checked)}.</p></div>${cardNext(s)}`;
   }
-
-  const tile = s => `<a class="tile" href="#/s/${s.id}"><div class="e">${s.emoji}</div><b>${esc(s.title)}</b><span>${esc(s.blurb)}</span><span class="pill">${esc(stageById(s.stage).title)}</span></a>`;
 
   function searchPage(q) {
     try { q = decodeURIComponent(q || ""); } catch (e) { q = ""; }
-    app.innerHTML = `<h1>🔍 Search</h1><p class="sub">Every guide, advice card and activity.</p>
-      <input id="q" type="search" value="${esc(q)}" placeholder="Try: fever, lunchbox, bullying" aria-label="Search all cards" autocomplete="off" enterkeyhint="search">
-      <div class="warn"><b>Emergency?</b> Call 000. <a href="#/help">Other phone lines</a></div>
-      <p class="src" id="found" role="status"></p><div class="grid" id="hits"></div>`;
-    const box = document.getElementById("q"), max = 30;
+    app.innerHTML = `<h1>🔍 Find anything</h1>
+      <input id="q" type="search" value="${esc(q)}" placeholder="Try: rash, maths, bullying" aria-label="Search all cards" autocomplete="off" enterkeyhint="search">
+      <p class="src" id="found" role="status"></p><div id="hits"></div>`;
+    const box = document.getElementById("q"), max = 20;
     const show = () => {
-      const all = box.value.trim() ? F.search(box.value, C.situations) : [];
-      document.getElementById("found").textContent = !box.value.trim() ? "" : all.length ? (all.length > max ? `Best ${max} of ${all.length} cards` : plural(all.length, "card")) : "Nothing found. Try one simpler word, like \"sleep\" or \"school\".";
-      document.getElementById("hits").innerHTML = all.slice(0, max).map(tile).join("");
+      const v = box.value.trim(), all = v ? F.search(v, C.situations) : [], sec = v && F.section(v, C.topics);
+      document.getElementById("found").textContent = !v ? "Or browse a topic:" : all.length ? (all.length > max ? `Best ${max} of ${all.length} cards` : plural(all.length, "card")) : sec ? "" : "Nothing found. Try one simpler word, like \"sleep\" or \"school\".";
+      document.getElementById("hits").innerHTML = !v ? `<div class="doors">${C.topics.map(door).join("")}</div>`
+        : (sec ? `<a class="door" style="--tone:var(--${sec.t.tone})" href="#/t/${sec.t.id}${sec.at === undefined ? "" : "/" + sec.at}"><b>${sec.t.emoji} ${esc(sec.t.title)}${sec.at === undefined ? "" : ": " + esc(sec.t.groups[sec.at].title.toLowerCase())}</b><small>Open the whole section</small></a>${sec.t.id === "learn" && /Maths|Reading|By age/.test((sec.t.groups[sec.at] || {}).title) ? `<a class="door" style="--tone:var(--mint)" href="#/t/play"><b>✅ Can they do it yet?</b><small>5-minute checks for numbers and words, ages 3–12</small></a>` : ""}` : "")
+        + (all.length ? `<div class="box">${all.slice(0, max).map(s => row(s, `${topicOf(s).title} · ${ageLabel(s)}`)).join("")}</div>` : "");
     };
     // Keep the words in the address, so Back returns to the same results.
     box.oninput = () => { history.replaceState(null, "", "#/search/" + encodeURIComponent(box.value.trim())); show(); };
-    show(); if (!q) box.focus();
+    show(); if (!q) box.focus({ preventScroll: true });
   }
 
   function nextPage() {
@@ -145,14 +240,14 @@
     const entry = (x, when) => { const s = byId(x.id); return `<li><a class="card stop" href="#/s/${s.id}">${when ? `<span class="kicker">${esc(when)}</span>` : ""}<b>${s.emoji} ${esc(x.t)}</b><span class="src">${esc(s.title)}</span></a></li>`; };
     let body = "";
     if (m !== null) {
-      const { now, next } = F.upcoming(C.timeline, m, 6), g = stageById(F.stageFor(m));
+      const { now, next } = F.upcoming(C.timeline, m, 6), a = C.ages[ageAt(Math.min(m, 1187))];
       const away = x => { const d = x.from - m; return d < 12 ? `In about ${plural(d, "month")}` : `In about ${plural(Math.round(d / 12), "year")}`; };
       body = `<h2>What matters now</h2>${now.length ? `<ul class="nextlist">${now.map(x => entry(x)).join("")}</ul>` : ""}
         ${next.length ? `<h2>What's coming up</h2><ul class="nextlist">${next.map(x => entry(x, away(x))).join("")}</ul>` : ""}
-        <p><a class="btn primary" href="#/stage/${g.id}">Everything for this stage: ${g.emoji} ${esc(g.title)}</a></p>
+        <p><a class="btn primary" id="see" href="#/">See everything for this age: ${esc(a.t)}</a></p>
         <p class="src">Ages are a guide, and every child is different. Born early? Go by the due date for development until at least 2, but by the birth date for vaccines.</p>`;
     }
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/">← Topics</a></p><h1>🎂 What's next</h1>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/">← Home</a></p><h1>🎂 What's next</h1>
       <p class="sub">${m === null ? "Add your child's birth date, or your due date, to see what matters at their age." : `Your child is ${esc(F.ageText(m))}.`}</p>
       <form class="card" id="dobform"><label for="dob"><b>Birth date or due date</b></label>
         <div class="row"><input id="dob" type="date" required value="${esc(dob)}"><button class="primary">Save</button>${dob ? '<button type="button" id="forget">Remove</button>' : ""}</div>
@@ -162,14 +257,18 @@
       const v = document.getElementById("dob").value, mm = F.months(v, new Date()), note = document.getElementById("dobnote");
       if (mm === null || mm < -10 || mm > 1200) { note.textContent = "That date doesn't look right. Check the year."; return; }
       if (!setDob(v)) { note.textContent = "This browser is blocking storage, so the date can't be saved."; return; }
-      setStage(F.stageFor(mm)); nextPage();
+      picked = null; keep(AKEY, null); keep(SKEY, F.stageFor(mm)); nextPage();
     };
+    const see = document.getElementById("see"); if (see) see.onclick = () => { picked = null; keep(AKEY, null); }; // follow the birth date again
     const f = document.getElementById("forget"); if (f) f.onclick = () => { setDob(""); nextPage(); };
   }
 
   function help() {
     const h = C.help;
-    app.innerHTML = `<h1>Get help</h1><p class="sub">${esc(h.intro)}</p>
+    const line = (num, when) => `<li>${tel(num)} ${esc(when)}</li>`;
+    app.innerHTML = `<h1>🆘 Help now</h1><div class="warn"><ul class="lines">${line("000", "In danger, can't breathe, or won't wake up")}${line("13 11 26", "Swallowed something: Poisons Information")}${line("1800 022 222", "Not sure if it's serious: healthdirect nurses")}${line("1800 55 1800", "A child or teen needs to talk: Kids Helpline")}</ul></div>
+      ${topicById("health").groups.slice(0, 3).map(g => `<details class="box"><summary>${g.emoji} ${esc(g.title)}</summary>${g.own.map(byId).map(s => row(s)).join("")}</details>`).join("")}
+      <p class="sub">${esc(h.intro)}</p>
       <div class="card"><h2>Phone lines (Australia)</h2><ul class="lines">${h.lines.map(l => `<li>${tel(l.num)} <b>${esc(l.name)}</b>: ${esc(l.note)}</li>`).join("")}</ul></div>
       ${h.baby ? `<div class="warn"><h2>Worried about your baby</h2><ul>${li(h.baby)}</ul></div>` : ""}
       ${h.pregnancy ? `<div class="warn"><h2>Worried in pregnancy</h2><ul>${li(h.pregnancy)}</ul></div>` : ""}
@@ -184,26 +283,27 @@
     if (s.kind === "guide") return guide(s);
     if (s.kind === "try") return tryCard(s);
     if (s.kind === "learn") return learnCard(s);
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/stage/${s.stage}">← ${esc(stageById(s.stage).title)}</a></p>
-      <h1>${s.emoji} ${esc(s.title)}</h1><p class="sub">${esc(s.blurb)}</p>
-      <div class="card"><h2>What's likely going on</h2><p>${esc(s.going_on)}</p></div>
+    app.innerHTML = `${cardTop(s)}
       <div class="card"><h2><span class="pill">Say</span></h2><ul class="say">${li(s.say)}</ul>
         <h2><span class="pill bad">Avoid</span></h2><ul class="avoid">${li(s.avoid)}</ul></div>
-      <div class="card"><h2>What to do</h2><ol>${li(s.steps)}</ol><h2>Why it works</h2><p>${esc(s.why)}</p></div>
+      <div class="card"><h2>What to do</h2><ol>${li(s.steps)}</ol></div>
+      <details class="box"><summary>What's going on, and why this works</summary><p>${esc(s.going_on)}</p><p>${esc(s.why)}</p></details>
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <p class="src">Sources: ${esc(s.sources.join(" · "))}</p>
       <p><a class="pbtn soft" href="#/fridge/${s.stage}/${s.id}">🖨️ Print as a fridge card</a></p>
-      <a class="btn primary" href="#/practice/${s.id}">Practise this (${s.scenarios.length} scenario${s.scenarios.length > 1 ? "s" : ""})</a>`;
+      <a class="btn primary" href="#/practice/${s.id}">Practise this (${s.scenarios.length} scenario${s.scenarios.length > 1 ? "s" : ""})</a>${cardNext(s)}`;
   }
 
   function practice(id) {
-    const pool = id && byId(id) && byId(id).scenarios ? allScenarios().filter(x => x.s.id === id) : allScenarios();
+    let pool = id && byId(id) && byId(id).scenarios ? allScenarios().filter(x => x.s.id === id) : allScenarios().filter(x => fits(x.s));
+    if (!pool.length) pool = allScenarios();
     const pick = pool[Math.floor(Math.random() * pool.length)];
     const { s, sc } = pick;
     const p = load();
     const opts = shuffle(sc.options.map((o, i) => ({ ...o, i })));
     const filter = `<select id="f" aria-label="Choose topic"><option value="">All topics</option>${C.stages.map(g => `<optgroup label="${esc(g.title)}">${practisable().filter(x => x.stage === g.id).map(x => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</optgroup>`).join("")}</select>`;
-    app.innerHTML = `<div class="row"><h1 style="flex:1">Practice</h1>${filter}</div>
+    app.innerHTML = `<div class="row"><h1 style="flex:1">💬 Practise what to say</h1>${filter}</div>
+      <p class="sub">Tricky moments for you to try, not a test for your child.</p>
       <p class="score">Score so far: ${p.correct} of ${p.answered} best answers</p>
       <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(sc.q)}</b></p>
       <p>What do you do?</p><div class="opts" id="opts">${opts.map((o, k) => `<button data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
@@ -229,34 +329,29 @@
 
   // The part of a card a path stop shows, so the stop teaches something before you tick it. Health guides always keep their warning signs.
   const gist = s => {
-    const [h, items] = s.sections ? s.sections.find(([t]) => /^(What to do|In the moment|The five steps)/.test(t)) || s.sections[0] : s.try ? ["Try this", s.try] : s.guidance ? ["The official guidance", s.guidance] : ["What to do", s.steps];
+    const [h, items] = s.sections ? s.sections.find(([t]) => /^(What to do|In the moment|The five steps)/.test(t)) || s.sections[0] : s.try ? ["Try this", s.try] : s.guidance ? [s.look ? "What to know and do" : "The official guidance", s.guidance] : ["What to do", s.steps];
     return `<details><summary>${esc(h)}</summary><ul>${li(items)}</ul>${s.help_when ? `<div class="warn"><b>Get help when:</b><ul>${li(s.help_when)}</ul></div>` : ""}${s.tip ? `<p><b>Try this week:</b> ${esc(s.tip)}</p>` : ""}<a class="pbtn soft" href="#/s/${s.id}">Read the full card →</a></details>`;
   };
 
-  // Paths: the index is one roadmap through family life; each path is a road of numbered stops.
+  // The story: eight chapters of family life, folded. Inside, the paths sit under the topic most of their cards belong to.
+  const pathTopic = p => { const n = {}; p.steps.forEach(x => { if (byId(x)) { const k = C.place[x].topic; n[k] = (n[k] || 0) + 1; } }); return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; };
+  function story(t) {
+    const cur = age() === null ? null : getStage();
+    app.innerHTML = `<h1>🗺️ The story</h1><p class="sub">Eight chapters of raising a child. Open one to see its short paths, and tick cards off as you go.</p>
+      <ol class="story">${C.stages.map(g => {
+        const ps = C.paths.filter(p => p.stage === g.id && !p.look), done = p => p.steps.filter(x => t[`path:${p.id}:${x}`]).length, full = ps.filter(p => done(p) === p.steps.length).length;
+        return `<li${g.id === cur ? ' class="here"' : ""}><span class="node" aria-hidden="true">${g.emoji}</span><div>${g.id === cur ? '<p class="kicker">You are here</p>' : ""}
+          <details class="box" data-k="story:${g.id}"${opened.has("story:" + g.id) ? " open" : ""}><summary>${esc(g.title)} <span class="src">${esc(g.ages)} · ${full ? `${full} of ${ps.length} paths done` : plural(ps.length, "path")}</span></summary><p class="src">${esc(g.intro)}</p>
+          ${C.topics.map(x => [x, ps.filter(p => pathTopic(p) === x.id)]).filter(x => x[1].length).map(([x, l]) => `<h3 class="kicker">${x.emoji} ${esc(x.title)}</h3>${l.map(p => `<a class="row2" href="#/paths/${p.id}"><span class="e" aria-hidden="true">${p.emoji}</span><span class="t">${esc(p.title)}<small>${esc(p.when)} · ${done(p) ? `${done(p)} of ${p.steps.length} done` : plural(p.steps.length, "card")}</small></span><span aria-hidden="true">${done(p) === p.steps.length ? "✓" : "›"}</span></a>`).join("")}`).join("")}</details></div></li>`; }).join("")}</ol>`;
+    wireFolds();
+  }
+
+  // Each path is a road of numbered stops.
   function paths(id) {
     const p = C.paths.find(x => x.id === id), t = ticks();
-    if (!p) {
-      const cur = getStage();
-      // Group the paths under a signpost for their stage; each stage gets its own pastel so its paths read as a set.
-      const tones = ["mint", "butter", "sky", "peach", "lilac"];
-      let side = 0;
-      const stop = (x, tone) => { const done = x.steps.filter(sid => t["path:" + x.id + ":" + sid]).length, all = done === x.steps.length;
-        return `<li class="${all ? "done" : x.stage === cur ? "here" : ""}${side++ % 2 ? " r" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${all ? "✓" : x.emoji}</span>
-          <a class="card stop" href="#/paths/${x.id}"><span class="kicker">${esc(x.when)}${x.steps.every(sid => (byId(sid) || {}).kind === "try") ? " · 🧪 Try at home" : ""}</span><b>${x.emoji} ${esc(x.title)}</b><span class="src">${esc(x.intro)}</span>
-          <span class="meter" role="img" aria-label="${done} of ${x.steps.length} done"><span style="width:${100 * done / x.steps.length}%"></span></span><span class="src">${done} of ${x.steps.length} done</span></a></li>`; };
-      app.innerHTML = `<h1>🗺️ Your roadmap</h1><p class="sub">Short paths for the big moments, grouped by stage, in the order life brings them. Each one is a few cards to read in order; tick them off as you go.</p>
-        <ol class="road zig">${C.stages.filter(g => C.paths.some(x => x.stage === g.id)).map((g, i) => { const tone = tones[i % tones.length];
-          return `<li class="sign${g.id === cur ? " cur" : ""}" style="--tone:var(--${tone})"><span class="node" aria-hidden="true">${g.emoji}</span>
-            <a class="signlabel" href="#/stage/${g.id}"><b>${esc(g.title)}</b> <span>${esc(g.ages)}${g.id === cur ? " · your stage" : ""}</span></a></li>`
-            + C.paths.filter(x => x.stage === g.id).map(x => stop(x, tone)).join(""); }).join("")}
-          <li class="end"><span class="node" aria-hidden="true">🏁</span><div class="stop"><b>And beyond</b><span class="src">Come back to any path when you need it.</span></div></li></ol>`;
-      // Open the map at "you are here" rather than at the top.
-      const here = app.querySelector(".sign.cur"); if (here && here !== app.querySelector(".sign")) here.scrollIntoView({ block: "start" });
-      return;
-    }
+    if (!p) return story(t);
     const n = p.steps.length;
-    app.innerHTML = `<p><a class="pbtn soft back" href="#/paths">← The whole roadmap</a></p><p class="kicker">${esc(p.when)}</p><h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.intro)}</p>
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/paths">← The story</a></p><p class="kicker">${esc(p.when)}</p><h1>${p.emoji} ${esc(p.title)}</h1><p class="sub">${esc(p.intro)}</p>
       <p class="src" id="count"></p><span class="meter"><span id="bar"></span></span>
       <ol class="road">${p.steps.map((sid, i) => { const s = sid === "help" ? { id: "help", emoji: "🆘", title: "Get help: phone lines and the crying plan", blurb: "Save the numbers before you need them." } : byId(sid); const k = "path:" + p.id + ":" + sid;
         return `<li><span class="node" aria-hidden="true" data-n="${i + 1}"></span><div class="card stop">
@@ -294,8 +389,8 @@
 
   function fridge(stageId, id) {
     const g = stageById(stageId) || stageById(getStage());
-    const list = id && byId(id) ? [byId(id)] : C.situations.filter(s => s.stage === g.id && advice(s));
-    app.innerHTML = `<div class="noprint"><p><a class="pbtn soft back" href="#/stage/${g.id}">← ${esc(g.title)}</a></p><h1>🖨️ Fridge cards</h1>
+    const list = id && byId(id) ? [byId(id)] : C.situations.filter(s => s.stage === g.id && !s.kind);
+    app.innerHTML = `<div class="noprint"><p><a class="pbtn soft back" href="${id && byId(id) ? `#/s/${id}` : "#/t/feel"}">← Back</a></p><h1>🖨️ Fridge cards</h1>
       <p class="sub">The key points from each card, sized to print. Untick any you don't want, then print (or save as PDF).</p>
       <button class="primary" id="print">Print</button></div>
       <div class="fridge">${list.map(s => `<section class="fcard"><label class="noprint"><input type="checkbox" checked> Include</label>
@@ -308,43 +403,51 @@
     document.getElementById("print").onclick = () => window.print();
   }
 
-  // Today: one tip and one experiment from the chosen stage, the same all day.
-  function todayPick(g) {
-    const day = Math.floor(Date.now() / 864e5), inStage = C.situations.filter(x => x.stage === g.id);
-    const list = inStage.filter(x => x.kind !== "try"), tries = inStage.filter(x => x.kind === "try");
-    return { s: list[day % list.length], e: tries.length ? tries[day % tries.length] : null };
-  }
-  function today(body, g) {
-    const { s, e } = todayPick(g);
+  // Today: one tip for the chosen age, the same all day. The day's activity sits next to it on Home.
+  function todayPick() { const l = C.situations.filter(x => x.kind !== "try" && !x.look && fits(x)); return l[Math.floor(Date.now() / 864e5) % l.length]; }
+  function today(body) {
+    const s = todayPick();
     body.innerHTML = `<p class="sub">One small thing. No need to do it perfectly.</p>
       <div class="card"><span class="pill">${s.emoji} ${esc(s.title)}</span><p><b>${esc(s.tip)}</b></p>
       ${s.why ? `<p>Why it works: ${esc(s.why)}</p>` : ""}<a class="pbtn" href="#/s/${s.id}">See the full card →</a></div>
-      ${e ? `<div class="card"><span class="pill">🔬 Experiment of the day · ${esc(e.age)}</span><p><b>${e.emoji} ${esc(e.title)}</b>: ${esc(e.blurb)}</p><a class="pbtn" href="#/s/${e.id}">How to try it →</a></div>` : ""}
       <div class="tip"><b>Tonight, ask yourself:</b> What went well? What would I try differently? (You're good inside, even on a hard day.)</div>`;
   }
 
   // Opens Today or Same page as a dialog over the stage page (a bottom sheet on phones).
   function openSheet(which) {
     const g = stageById(getStage()), d = document.getElementById("sheet"), body = document.getElementById("sheet-body");
-    document.getElementById("sheet-title").textContent = which === "today" ? `☀️ Try this today · ${g.title}` : `🤝 On the same page · ${g.title}`;
+    document.getElementById("sheet-title").textContent = which === "today" ? "☀️ Today's tip" : `🤝 On the same page · ${g.title}`;
     (which === "today" ? today : together)(body, g);
     d.showModal(); body.scrollTop = 0;
   }
 
+  // Back returns to where you were on the page; a tapped link starts at the top.
+  const spot = {}; let tapped = false;
+  history.scrollRestoration = "manual";
+  document.addEventListener("click", e => { if (e.target.closest('a[href^="#"], #pick')) { spot[location.hash] = window.scrollY; tapped = true; } }, true);
   function route() {
-    const [, page, arg] = location.hash.split("/");
-    const key = ["s", "stage", "today", "together"].includes(page) ? "home" : page || "home";
-    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.nav === key));
+    const [, page, arg, more] = location.hash.split("/");
+    const topic = page === "check" ? "play" : page === "t" ? arg : page === "s" && byId(arg) ? C.place[arg].topic : "";
+    const key = { paths: "story", search: "find" }[page] || (["learn", "play"].includes(topic) ? topic : !page || ["stage", "today", "together"].includes(page) ? "home" : "");
+    document.querySelectorAll("nav a").forEach(a => { const on = a.dataset.nav === key; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     if (page === "s") situation(arg);
+    else if (page === "t") topicPage(arg, more);
+    else if (page === "check") checkPage(arg, more);
     else if (page === "practice") practice(arg);
-    else if (page === "today" || page === "together") { home(null); openSheet(page); }
+    else if (page === "today" || page === "together") { home(); openSheet(page); }
     else if (page === "help") help();
     else if (page === "search") searchPage(arg);
     else if (page === "next") nextPage();
     else if (page === "paths") paths(arg);
-    else if (page === "fridge") fridge(arg, location.hash.split("/")[3]);
-    else home(page === "stage" ? arg : null);
+    else if (page === "fridge") fridge(arg, more);
+    else {
+      // Old links to a stage pick the matching age. "Kids" covers three ages, so it only moves someone who isn't in one of them.
+      if (page === "stage" && stageById(arg) && getStage() !== arg) { if (arg !== "kids") setAge(STAGE_AGE[arg]); else if (age() !== null) setAge(3); keep(SKEY, arg); }
+      home();
+    }
+    if (!tapped && spot[location.hash]) window.scrollTo(0, spot[location.hash]);
+    tapped = false;
   }
   window.addEventListener("hashchange", route);
   route();
