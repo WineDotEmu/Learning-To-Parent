@@ -423,6 +423,15 @@
           "The Worry Tree (Marianne Musgrove) and A Whale of a Mistake (Ioana Hobai): Years 3–4.",
           "Good Different (Meg Eden Kuyatt): a girl who hides her feelings to seem 'normal'. Years 5–6."
         ]],
+        ["Books about worry and missing you", [
+          "The Kissing Hand (Audrey Penn), 3–7, and The Invisible String (Patrice Karst), 4–8: being apart from you.",
+          "Ruby's Worry (Tom Percival), 3–6: a worry shrinks when you share it.",
+          "Hey Warrior (Karen Young), 5–12: what worry does in your brain and body. Australian.",
+          "What to Do When You Worry Too Much (Dawn Huebner), 6–12: a workbook to do together.",
+          "Mr Huff (Anna Walker), NSW list for Years 3–4: a bad day that follows you around.",
+          "The Color Monster (Anna Llenas): sorting out mixed-up feelings. We didn't find an official age.",
+          "A book can start the talk. If worry stops them doing things, see your GP."
+        ]],
         ["How to read them", [
           "Ask, don't quiz: \"How does she feel? How can you tell? Has that happened to you?\"",
           "Any story will do. You don't need a 'feelings book', just a pause.",
@@ -431,7 +440,7 @@
       ],
       "Add one new feeling word to family talk this week, and use it about yourself first.",
       ["learn-books-by-age", "feel-preschool", "try-sarcasm"],
-      [link.emotions, link.prc], [SRC.rc, SRC.vocab, SRC.talk, "NSW Premier's Reading Challenge lists (2026)", "CQUniversity Bluey study 2025"]),
+      [link.emotions, link.prc], [SRC.rc, SRC.vocab, SRC.talk, "NSW Premier's Reading Challenge lists (2026)", "CQUniversity Bluey study 2025", "Book ages: publishers and BookTrust", "Picks: Maggie Dent's community and Childhood 101"]),
 
     F("feel-evidence", "kids", "All ages", "🔎", "Feelings advice: what the evidence really says",
       "Popular claims, checked. What's strong, what's shaky, and where experts disagree.",

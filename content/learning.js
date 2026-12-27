@@ -21,6 +21,10 @@
     ra: { t: "Reading Australia (books by year level)", url: "https://readingaustralia.com.au/resources" },
     esafety: { t: "eSafety: choosing good content for under-5s", url: "https://www.esafety.gov.au/parents/children-under-5/how-choose-good-online-content" },
     actf: { t: "ACTF: Australian kids' shows by year level", url: "https://education.actf.com.au/resources/year_level/f-2" },
+    accm: { t: "Children and Media Australia: movie reviews by age", url: "https://childrenandmedia.org.au/movie-reviews" },
+    csm: { t: "Common Sense Media: reviews by age", url: "https://www.commonsensemedia.org/" },
+    classify: { t: "Australian Classification: look up a rating", url: "https://www.classification.gov.au/" },
+    iview: { t: "ABC iview: ABC Kids (free)", url: "https://iview.abc.net.au/channel/abc4kids" },
     gcompris: { t: "GCompris (free learning games, 2–10)", url: "https://apps.kde.org/gcompris/" },
     scratchjr: { t: "ScratchJr (coding, 5–7)", url: "https://www.media.mit.edu/projects/scratchjr/overview/" },
     ncetm: { t: "NCETM early maths (incl. Numberblocks)", url: "https://ncetm.org.uk/in-the-classroom/early-years/" },
@@ -39,6 +43,8 @@
     duncan: "Duncan et al. 2007, School readiness and later achievement",
     prc: "NSW Premier's Reading Challenge lists (2026)",
     ra: "Reading Australia",
+    accm: "Children and Media Australia movie reviews",
+    csm: "Common Sense Media age reviews",
     actf: "Australian Children's Television Foundation education resources"
   };
 
@@ -376,7 +382,7 @@
       [SRC.acara, SRC.rf, SRC.dm, SRC.aero]),
 
     L("learn-books-by-age", "kids", "0–12 years", "📚", "Books and book series by age",
-      "What kinds of books suit each age, and the official lists to find book series your child will love.",
+      "What suits each age, and series to try, from Hairy Maclary to Deltora Quest, Harry Potter and Discworld.",
       [
         ["By age", [
           "0–2: board books, faces, animals, rhymes. Same book over and over is good.",
@@ -385,6 +391,54 @@
           "6–8: first chapter books (short chapters, big print, pictures), early non-fiction series.",
           "8–10: series fiction, joke and fact books, longer chapter books. Series build reading volume and stamina.",
           "10–12: longer novels and series, graphic novels, non-fiction, Australian classics."
+        ]],
+        ["Stories to read together", [
+          "TEN LITTLE FINGERS AND TEN LITTLE TOES (0–2). Mem Fox. Lovely to say out loud.",
+          "BEAR AND CHOOK (2–5). Two very different friends. Australian.",
+          "THE DAY THE CRAYONS QUIT (4 and up). The crayons write cross letters.",
+          "MY TWO BLANKETS (4 and up). A girl arrives in Australia after a war and finds a friend.",
+          "WINNIE THE POOH. Good to read aloud from about 6. It's on the Years 5–6 list for reading alone.",
+          "FANTASTIC MR FOX (7+). A clever fox and three mean farmers.",
+          "CHARLOTTE'S WEB (7+). Friendship, and a sad death near the end.",
+          "THE BFG (9+, though its publisher says 7). Some giants eat children, so it can scare."
+        ]],
+        ["Bigger stories: 9 to 12", [
+          "NUMBER THE STARS (9+). A girl helps her Jewish friend escape the Nazis.",
+          "HITLER'S DAUGHTER (about 10). Jackie French. Are you to blame for what your parents do?",
+          "WONDER (10+). A boy who looks different starts school. Has strong bullying, so read it with them."
+        ]],
+        ["Series to try: 4 to 7", [
+          "HAIRY MACLARY, ELEPHANT & PIGGIE and the BLUEY books. Short, funny and good to read aloud.",
+          "BILLIE B BROWN and HEY JACK. First chapter books about everyday worries, for about 6 to 8.",
+          "TASHI. Tall tales about a clever boy, for about 5 to 8. Some have ghosts and giants."
+        ]],
+        ["Series to try: 8 to 9", [
+          "THE TREEHOUSE BOOKS, WEIRDO and THE BAD GUYS. Silly, with lots of pictures. Great for kids who say they don't like reading.",
+          "ZAC POWER and THE SECRET SEVEN. Spies and mysteries.",
+          "NARNIA (8+). Magic and battles. Good to read aloud first."
+        ]],
+        ["Series to try: 10 to 12", [
+          "PERCY JACKSON, WINGS OF FIRE and THE FAMOUS FIVE. All on the official Years 5–6 list.",
+          "NEVERMOOR (9+). A girl with a curse finds a magic city. By an Australian author.",
+          "ROWAN OF RIN. Australian fantasy about a shy boy who turns out to be brave.",
+          "RANGER'S APPRENTICE (11+). Australian adventure, with battles."
+        ]],
+        ["Deltora Quest", [
+          "Best from about 9, or read aloud from about 8. It's on the official Years 5–6 list.",
+          "Australian fantasy with puzzles to solve along the way. The monsters, and the pictures of them, can be creepy.",
+          "Read in order: Deltora Quest (8 books), Deltora Shadowlands, then Dragons of Deltora."
+        ]],
+        ["Harry Potter", [
+          "Books 1 to 3: from about 8.",
+          "Books 4 to 6: from about 10. They get much longer and darker, and people they love die.",
+          "Book 7: from about 12. It's a war story, with many deaths.",
+          "Reading one book a year lets them grow up with Harry."
+        ]],
+        ["Discworld", [
+          "Most of the 41 books were written for adults, with rude jokes. They suit teens and up.",
+          "Start with THE AMAZING MAURICE, from about 9. It was written for children. Talking rats, some of them in real danger.",
+          "Then the Tiffany Aching books, starting with THE WEE FREE MEN (10+). They get darker as she grows up, so keep I SHALL WEAR MIDNIGHT for teens.",
+          "Teens who love those can try MORT or GUARDS! GUARDS! next."
         ]],
         ["Where to find books by level", [
           "NSW Premier's Reading Challenge lists: over 8,000 books and hundreds of series, each tagged K–2, 3–4 or 5–6, with a short blurb. Any family can download them.",
@@ -399,11 +453,11 @@
         ]]
       ],
       "Download your child's Premier's Reading Challenge list and let them pick three series to try from the library.",
-      [link.prc, link.ra, { t: "Speech Pathology Australia Book of the Year", url: "https://www.speechpathologyaustralia.org.au/Public/Public/About-Us/News-media-campaigns/Campaigns/BOTY.aspx" }, { t: "Book Dash (free picture books)", url: "https://bookdash.org/books/" }],
-      [SRC.prc, SRC.ra, "Speech Pathology Australia Book of the Year", "Book Dash (CC BY 4.0)"]),
+      [link.prc, link.ra, { t: "Speech Pathology Australia Book of the Year", url: "https://www.speechpathologyaustralia.org.au/Public/Public/About-Us/News-media-campaigns/Campaigns/BOTY.aspx" }, { t: "Book Dash (free picture books)", url: "https://bookdash.org/books/" }, link.csm],
+      [SRC.prc, SRC.ra, SRC.csm, "Speech Pathology Australia Book of the Year", "Book Dash (CC BY 4.0)"]),
 
-    L("learn-shows-by-age", "kids", "0–12 years", "📺", "Shows and screens by age",
-      "How much screen time, and which shows are worth it, from toddlers to Year 6.",
+    { ...L("learn-shows-by-age", "kids", "0–12 years", "📺", "Shows and screens: how to choose",
+      "How much, how to tell if a show suits your child, and what to skip. Then pick a list by age.",
       [
         ["How much (Australian guidelines)", [
           "Under 2: no sedentary screen time recommended.",
@@ -411,21 +465,228 @@
           "5–12: no more than 2 hours a day of recreational screens (school work is separate).",
           "All ages: no screens in the hour before sleep, and keep screens out of the bedroom."
         ]],
-        ["What to watch", [
-          "2–6: ABC Kids is made for this age and linked to the early-learning framework. Numberblocks and Alphablocks teach number and letter sounds.",
-          "5–8: Australian shows with free school resources from the ACTF include Kangaroo Beach (water safety), Eddie's Lil' Homies, Hoopla Doopla (English and Chinese) and Bushwhacked! (animals).",
-          "8–10: Little Lunch, My Place, Space Nova, The Deep, Hardball, The Inbestigators.",
-          "10–12: Mustangs FC, First Day, Lockie Leonard, Dance Academy, Round the Twist.",
-          "Movies: check the Australian classification (G, PG, M) and a parent review before watching."
+        ["How to choose", [
+          "G doesn't mean \"fine for a toddler\". The Lion King and Bambi are both G, and both can really upset young children.",
+          "PG means a parent should help decide. Shrek, Frozen and Kung Fu Panda are all PG.",
+          "Look up the title on Children and Media Australia. It's free, and it tells you what's scary and at what age.",
+          "REMAKES ARE OFTEN SCARIER. Reviewers put the live-action Mulan at 10 and up, and The Jungle Book (2016) and Dumbo (2019) at 8 and up.",
+          "In the lists, a number like 5+ is where reviewers say to start. Where they disagree, we went with the older age. No number means we didn't find a reviewer's age.",
+          "You know your child. If they're scared, turn it off. You can try again next year."
+        ]],
+        ["Skip these", [
+          "Ren & Stimpy. It's gross and violent, with adult jokes.",
+          "Meet the Feebles and The Happytime Murders. They look like the Muppets, but they're made for adults.",
+          "Winnie-the-Pooh: Blood and Honey. It's a horror film, rated R 18+. Check the title before you press play.",
+          "Endless autoplay clips. Choose something with a story and an end."
         ]],
         ["Making screens count", [
-          "Watch together when you can and talk about it: what happened, what would you do?",
-          "Choose shows with a slower pace and a story over fast, noisy clips and autoplay.",
+          "Watch together when you can, and talk about it: what happened, what would you do?",
+          "Link it to their life: \"That's like you and your friend at the park.\" Young children often don't make that link on their own.",
+          "If a film scares them, stay calm, sit close and check the facts together, like how rare shark attacks are.",
+          "A show covering something isn't the same as a child learning it. Talk about it, then try it for real.",
+          "Slower shows suit under-5s best. In one small study, 4-year-olds did worse on thinking tasks straight after nine minutes of SpongeBob than after a slower show or drawing. It didn't test whether that lasts.",
+          "WHERE TO LOOK. ABC iview is free and has no ads. Disney and Muppets titles are usually on Disney+, and Nickelodeon on Paramount+. Shows move around, so check JustWatch, and try your library for DVDs.",
           "Apps: GCompris (free, 2–10), ScratchJr (5–7) and Scratch (8+) are open source with no ads."
         ]]
       ],
       "Watch one episode together this week and ask one question about it afterwards.",
-      [link.move, link.esafety, link.actf, link.gcompris, link.scratchjr],
-      [SRC.move, SRC.actf, "eSafety Commissioner", "ABC Kids"])
+      [link.move, link.esafety, link.accm, link.csm, link.classify, { t: "The Conversation: watching a scary movie with your child", url: "https://theconversation.com/how-to-watch-a-scary-movie-with-your-child-105973" }, { t: "University of Virginia: the SpongeBob study", url: "https://news.virginia.edu/node/128526" }, link.iview, link.gcompris, link.scratchjr],
+      [SRC.move, "eSafety Commissioner", SRC.accm, SRC.csm, "Lillard & Peterson 2011, Pediatrics"]),
+      related: ["shows-2-4", "shows-5-6", "shows-7-9", "shows-10-12"] },
+
+    { ...L("shows-2-4", "kids", "2–4 years", "🧸", "What to watch: ages 2 to 4",
+      "Short, gentle shows with no nasty surprises. Up to an hour a day, and less is fine.",
+      [
+        ["Shows", [
+          "BLUEY. Family life, pretend play and big feelings, in seven-minute stories. Researchers found a message about bouncing back in about half the episodes.",
+          "PLAY SCHOOL. Songs, stories and making things. Slow and calm, and easy to copy at home.",
+          "BANANAS IN PYJAMAS. Simple songs and silly mix-ups.",
+          "SESAME STREET. Letters, numbers, kindness and Muppets.",
+          "BLUE'S CLUES (3+). Follow the clues and guess. It waits for your child to answer.",
+          "NUMBERBLOCKS and ALPHABLOCKS. Counting, and the sounds letters make.",
+          "MUPPET BABIES, the new one (4+). Pretend play and problem solving. A few mild scares.",
+          "KANGAROO BEACH. Little animals learning to be lifeguards. Good for talking about water safety, but it doesn't replace watching them near water."
+        ]],
+        ["What they teach, and when kids learn it", [
+          "FEELINGS, about 3 to 5. Daniel Tiger (3+) is a good match: naming feelings, waiting and taking turns. In one study children gained social skills from it, but mainly when parents talked about the show with them.",
+          "COUNTING, about 2 to 5. Numberblocks is a good match. Knowing how many there are, up to 5, is the big maths step at 3 to 4.",
+          "LETTER SOUNDS, about 4½ to 6. Alphablocks is a bit early for most 3-year-olds. Rhymes and clapping out names come first.",
+          "ASKING AND GUESSING, about 3 to 6. DINOSAUR TRAIN (3+) compares dinosaurs and makes guesses. Schools teach both in the first year. Don't worry about words like \"hypothesis\".",
+          "ANIMALS AND WHERE THEY LIVE, about 5 to 7. OCTONAUTS (4+) has real facts about sea animals, so it's a head start. A few episodes are scary.",
+          "HOW THINGS MOVE, about 5 to 7. TUMBLE LEAF (4+) is slow and gentle. Try it for real afterwards with a ball and a ramp.",
+          "GOING TO THE DOCTOR. DOC MCSTUFFINS (4+) fixes sick toys. Many preschoolers worry about being hurt or sick, so try it before a check-up or a needle."
+        ]],
+        ["More gentle picks", [
+          "DANIEL TIGER'S NEIGHBORHOOD (3+). Little songs for waiting, sharing and being cross. Daniel does have tantrums, so watch how he calms down.",
+          "PUFFIN ROCK (3+). A calm island show about a puffin family.",
+          "SARAH & DUCK (3+). Quiet, odd and sweet.",
+          "HEY DUGGEE (3+). Funny little adventures at a clubhouse.",
+          "POSTMAN PAT (3+) and THOMAS & FRIENDS (3+). Gentle ones from years ago. A few Thomas stories are a bit spooky."
+        ]],
+        ["Winnie the Pooh and Peter Rabbit", [
+          "THE NEW ADVENTURES OF WINNIE THE POOH, 1988 (3+). The cartoon series many parents grew up with.",
+          "MY FRIENDS TIGGER & POOH (3+). A newer series, with a girl called Darby.",
+          "PETER RABBIT, the 2012 cartoon series (4+). Bright and quick, with a few tense chases.",
+          "THE WORLD OF PETER RABBIT AND FRIENDS, 1992. Slow and beautiful, drawn like the books. We didn't find a reviewer's age. A few stories have foxes and near misses."
+        ]],
+        ["First movie", [
+          "WINNIE THE POOH, 2011 (3+). Short and gentle. Some little ones find parts a bit scary.",
+          "POOH'S HEFFALUMP MOVIE (4+). About an hour long. Being scared of someone new, then making friends.",
+          "PIGLET'S BIG MOVIE (4+). Being small and still mattering.",
+          "THE TIGGER MOVIE (3+). Tigger looks for his real family. That may be hard for some adopted children, and there's an avalanche.",
+          "Most other family films can wait until 5 or later. They're long, loud, and often have a scary villain."
+        ]],
+        ["Ask afterwards", [
+          "\"How did Bluey feel? How could you tell?\"",
+          "\"Shall we play that game?\" Acting it out is the best bit."
+        ]]
+      ],
+      "Pick one Bluey episode and play the game from it straight after.",
+      [link.iview, link.csm, link.esafety, link.move, link.dm, link.acara],
+      [SRC.csm, "ABC iview", "CQUniversity Bluey study 2025", "Rasmussen et al. 2016 (Daniel Tiger study)", SRC.dm, SRC.acara, SRC.move]),
+      related: ["learn-shows-by-age", "shows-5-6", "toddler-active"] },
+
+    { ...L("shows-5-6", "kids", "5–6 years", "🎈", "What to watch: ages 5 to 6",
+      "Adventures, first movies, and plenty you may remember. Numbers like 5+ are reviewers' starting ages.",
+      [
+        ["Shows", [
+          "THE WIND IN THE WILLOWS, 1980s (5+). Gentle puppet stories about friendship, and Toad's bad ideas.",
+          "THE MAGIC SCHOOL BUS (5+). Real science on wild trips. Fast, so stop and talk about it.",
+          "ARTHUR (5+). School, friends and family problems, told kindly.",
+          "DUCKTALES, 1987 (5+). Treasure hunts and adventure. Some cartoon guns.",
+          "TALESPIN (5+). Baloo the bear flies planes. Some name-calling.",
+          "GOOF TROOP (5+). A dad and son who annoy each other and love each other.",
+          "CHIP 'N DALE: RESCUE RANGERS (5+). Tiny detectives solving crimes.",
+          "RUGRATS (6+). The world as babies see it. Angelica is mean, which is good to talk about.",
+          "DOUG (6+). A shy kid working out right and wrong.",
+          "FRAGGLE ROCK (6+). Singing Muppets who learn to get along.",
+          "DARKWING DUCK (6+). A silly superhero with lots of cartoon bashing.",
+          "SHAUN THE SHEEP (5+). Cheeky farm fun with no talking, so anyone can follow it.",
+          "WILD KRATTS (6+). Real animal facts inside an adventure.",
+          "AUSTRALIAN PICKS. Eddie's Lil' Homies, and Hoopla Doopla (English and Chinese)."
+        ]],
+        ["What they teach, and when kids learn it", [
+          "ASKING QUESTIONS, first year of school. ELINOR WONDERS WHY (5+) is a good match: a curious bunny asks why, looks closely and finds out. Its makers say 3 to 5.",
+          "ANIMALS, 5 to 7. Wild Kratts (6+) fits Year 1, when kids learn what animals need and where they live. It also covers how animals' bodies help them survive, which is taught in Year 5.",
+          "ALL SORTS OF SCIENCE, 6 to 12. The Magic School Bus (5+) jumps around. School covers the weather in Year 1, the planets and sound in Year 2, and the water cycle in Year 4.",
+          "If a show is ahead of school, that's fine. Let them enjoy it, and don't expect them to remember it all."
+        ]],
+        ["Movies, with you beside them", [
+          "TOY STORY (5+). Jealousy and friendship. Sid's broken toys can scare.",
+          "THE JUNGLE BOOK, 1967 (5+). Great songs. Shere Khan and Kaa can scare.",
+          "THE MUPPETS, 2011 (5+), and THE MUPPET MOVIE (6+). Silly and warm. The older one has a chase with guns.",
+          "THE MUPPET CHRISTMAS CAROL (5+). Being kind and changing. The last ghost is creepy.",
+          "ENCANTO (6+). Family pressure, and not needing to be perfect.",
+          "PADDINGTON. Not under 5, and together until about 7. Kindness and manners, with a scary villain who wants to stuff him."
+        ]],
+        ["Studio Ghibli: where to start", [
+          "MY NEIGHBOR TOTORO (5+). A quiet, lovely story. Mum is in hospital, and dying comes up.",
+          "PONYO (5+). A little fish wants to be a girl. Watch together until 7, as there's a big storm.",
+          "KIKI'S DELIVERY SERVICE (fine from 6). A young witch leaves home, loses her confidence and finds it again."
+        ]],
+        ["Ask afterwards", [
+          "\"Which part was the scariest? What helped?\"",
+          "\"Was Angelica being fair? What could she have said?\""
+        ]]
+      ],
+      "Show them one episode of something you loved at their age, and tell them why.",
+      [link.accm, link.csm, link.classify, { t: "ACTF: shows for the first years of school", url: "https://education.actf.com.au/resources/year_level/f-2" }, link.acara],
+      [SRC.csm, SRC.accm, SRC.acara, "PBS KIDS (Elinor Wonders Why)"]),
+      related: ["learn-shows-by-age", "shows-2-4", "shows-7-9"] },
+
+    { ...L("shows-7-9", "kids", "7–9 years", "🍿", "What to watch: ages 7 to 9",
+      "Bigger stories, funnier jokes, and the classic movies with sad or scary parts. Numbers like 7+ are reviewers' starting ages.",
+      [
+        ["Shows", [
+          "HEY ARNOLD! (7+). City kids being decent to each other when it's hard.",
+          "THE WILD THORNBERRYS (7+). A girl who talks to animals around the world. Remind them real wild animals aren't pets.",
+          "RECESS (7+). Playground rules, fairness and sticking up for friends.",
+          "SPONGEBOB (we'd wait until 7). Very silly and very fast. In one episode a character says he wants to end his life.",
+          "THE MUPPET SHOW, 1976 (7+). Songs and chaos. Some episodes carry a warning for old stereotypes. The 2026 version is for 8 and up.",
+          "LITTLE LUNCH, THE INBESTIGATORS and HARDBALL. Funny Australian shows about friends and school.",
+          "HILDA (6+, though many parents say 7). A fearless girl and strange creatures. Later seasons get darker.",
+          "MORE AUSTRALIAN SHOWS. Bushwhacked! (animals), My Place (history), Space Nova and The Deep (adventure).",
+          "AVATAR: THE LAST AIRBENDER, the cartoon (8+). Courage, friendship and forgiving, in the middle of a war. The live-action one is for 11 and up.",
+          "GARGOYLES (8+). Dark and gothic, with a lot of fighting. Better for 9s who like spooky."
+        ]],
+        ["Disney and Pixar", [
+          "FINDING NEMO and FROZEN. Watch together until about 8. Nemo's mum dies at the start, and Frozen has a scary snow monster.",
+          "MOANA. Not under 7. Brave and funny, with a frightening lava monster.",
+          "ALADDIN (1992) and MULAN (1998). Fine from 7. Mulan has battles.",
+          "THE LION KING. Simba's dad is killed. Not under 6, and watch it together.",
+          "BAMBI. His mum is shot by hunters. Best from 8, and sensitive children may need longer.",
+          "INSIDE OUT. Brilliant for naming feelings. Easiest to follow from about 9."
+        ]],
+        ["DreamWorks and Muppets", [
+          "HOW TO TRAIN YOUR DRAGON. Not under 6, and together until about 9. Being different, and making peace. Big dragon fights.",
+          "KUNG FU PANDA. Not under 5, and together until about 10. Believing in yourself. Lots of fighting, and a scary snow leopard.",
+          "SHREK. Not under 5, and we'd wait until about 8. Very funny, about not judging by looks. It has rude jokes and some swearing, so watch it with them.",
+          "MUPPET TREASURE ISLAND (6+, though many parents say 8). Pirate fun, with cartoon swords and guns."
+        ]],
+        ["More family movies", [
+          "BABE (6+). A kind little pig on an Australian-made farm. Some sad and frightening farm moments.",
+          "THE IRON GIANT (6+). Choosing who you want to be. The ending is sad.",
+          "WALLACE & GROMIT: THE CURSE OF THE WERE-RABBIT. Not under 6, fine from 8. Clever and very silly.",
+          "MATILDA, 1996 (9+). A clever girl stands up to cruel adults. Her parents and Miss Trunchbull are really nasty.",
+          "ARRIETTY (Studio Ghibli). Tiny people living under a house. Slow and pretty. Reviewers disagree on age, from 5 to 9.",
+          "PETER RABBIT, the 2018 film. Not under 7, and together until about 11. It's much rougher than the cartoons: the rabbits set off a man's food allergy on purpose. Tell children that's never a joke, because it can kill."
+        ]],
+        ["Older films to talk about", [
+          "DUMBO (1941), PETER PAN (1953) and THE ARISTOCATS have racist stereotypes. Disney+ took them off young children's profiles in 2021.",
+          "If you watch them, say so out loud: \"That's not how people really are. It was unfair then, too.\"",
+          "Dumbo is also taken from his mum, which can really upset younger children."
+        ]],
+        ["Ask afterwards", [
+          "\"Why did they do that? What would you have done?\"",
+          "After a sad one: \"What do you think helped him feel better?\""
+        ]]
+      ],
+      "Let them choose from two films tonight. Look them both up first.",
+      [link.accm, link.csm, link.classify, { t: "Common Sense Media: classic films with racial stereotypes", url: "https://www.commonsensemedia.org/blog/watch-out-classic-movies-with-racial-stereotypes" }, { t: "ACTF: shows for Years 3–4", url: "https://education.actf.com.au/resources/year_level/3-4" }],
+      [SRC.accm, SRC.csm, SRC.actf]),
+      related: ["learn-shows-by-age", "shows-5-6", "shows-10-12", "social-racism"] },
+
+    { ...L("shows-10-12", "kids", "10–12 years", "🎬", "What to watch: ages 10 to 12",
+      "Darker stories, trickier questions, and good Australian drama. Numbers like 8+ are reviewers' starting ages.",
+      [
+        ["Shows", [
+          "ROUND THE TWIST (PG). A family in a haunted lighthouse. Weird, rude and very Australian.",
+          "MUSTANGS FC. Girls start a soccer team.",
+          "FIRST DAY. A trans girl starts high school.",
+          "LOCKIE LEONARD (PG, 8+). New town, new school and surfing. His mum goes to hospital with depression, which is handled gently.",
+          "DANCE ACADEMY. Hard work, friendship and pressure. Suits the older end.",
+          "HORRIBLE HISTORIES (9+). Real history with gross jokes. Death and executions come up a lot.",
+          "BEHIND THE NEWS (Years 5 and 6). The ABC's news show for kids. Good for talking about the world.",
+          "ROCKO'S MODERN LIFE (11+). Lots of jokes aimed over kids' heads. Watch a few first."
+        ]],
+        ["Movies", [
+          "COCO. Family, memory and death, told beautifully. Children and Media Australia says not under 7, and fine from 11.",
+          "THE PRINCE OF EGYPT (8+). Slavery and freedom. Has whipping, and babies in danger.",
+          "THE HUNCHBACK OF NOTRE DAME (8+). Cruelty and kindness. Dark, with a creepy villain. Many parents say 9 or older.",
+          "LABYRINTH (8+). Puppets, mazes and David Bowie. A grown man chases after a teenage girl, so talk about that.",
+          "THE DARK CRYSTAL (10+). A strange puppet world. Its creatures are really creepy.",
+          "HARRY POTTER. The first two: not under 8, and together until about 12. The third is scarier, so wait until about 11. From the fourth on they're rated M: not under 11 for the fourth, and 12 or 13 for the rest.",
+          "THE PRINCESS BRIDE. Not under 9, and watch it together. A very funny adventure, with sword fights and a torture scene.",
+          "STORM BOY, the 2019 film. Not under 10, and together until about 12. An Australian story about a boy and his pelican. It's sad."
+        ]],
+        ["More Studio Ghibli", [
+          "SPIRITED AWAY. Not under 8, and together until about 12. Beautiful and strange, with creepy spirits. Her parents turn into pigs.",
+          "HOWL'S MOVING CASTLE. Not under 8, and together until about 12. Magic, war and a tricky story.",
+          "CASTLE IN THE SKY (9+). Sky pirates and a lost city. Some guns and danger.",
+          "WHISPER OF THE HEART (10+). A girl who wants to write, and a first crush.",
+          "THE CAT RETURNS (10+). A short, silly trip to a kingdom of cats.",
+          "THE BOY AND THE HERON. Not under 11, and watch it together at 11 and 12. A grieving boy in a strange world. His mum dies in a fire, and he hurts himself on purpose, with a lot of blood. Look it up first.",
+          "SAVE FOR TEENS: Princess Mononoke (12+). Being a cartoon doesn't make it a little kids' film, and this one is bloody."
+        ]],
+        ["Ask afterwards", [
+          "\"Who had the power in that story? Did they use it well?\"",
+          "\"Would that joke be OK now? Why?\"",
+          "Watching beside them still matters at this age. It's an easy way to talk about hard things."
+        ]]
+      ],
+      "Take turns choosing. They pick one week, you pick the next, and nobody groans.",
+      [link.accm, link.csm, link.classify, { t: "ACTF: shows for Years 5–6", url: "https://education.actf.com.au/resources/year_level/5-6" }],
+      [SRC.accm, SRC.csm, SRC.actf]),
+      related: ["learn-shows-by-age", "shows-7-9", "screens"] }
   );
 })();

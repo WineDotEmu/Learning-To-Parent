@@ -44,7 +44,7 @@
       ["📅", "By age", "learn-newborn@0,0.5 learn-baby@0,1 dev-baby@0,1 learn-toddler-1@1,2 learn-toddler-2@2,3 milestones@0.5,3 learn-preschool@3,5 dev-preschool@3,5 learn-foundation@4.5,6 learn-years-1-2@6,8 dev-school-age@5,8 learn-years-3-4@8,10 learn-years-5-6@10,12"],
       ["🔢", "Maths", "learn-maths-timeline@3,12 +learn-baby +learn-toddler-1 +learn-toddler-2 +learn-preschool +learn-foundation +learn-years-1-2 +learn-years-3-4 +learn-years-5-6 +dev-learning"],
       ["🗣️", "Reading and talking", "learn-reading-steps@0,8 serve-return@0,1 dev-language@1,5 dev-speech-clear@2,12 fam-bilingual@0,12 +learn-foundation +learn-years-1-2 +learn-years-3-4 +dev-learning"],
-      ["📚", "Books and shows", "learn-books-by-age@0,12 learn-shows-by-age@0,12"],
+      ["📚", "Books and shows", "learn-books-by-age@0,12 learn-shows-by-age@0,12 shows-2-4@2,5 shows-5-6@5,7 shows-7-9@7,10 shows-10-12@10,13"],
       ["🏫", "School", "school-preschool@2,5 school-ready@3,6 school-first-weeks@4,6 school-teachers@3,18 homework@5,12 school-changing@4,18 school-refusal@4,18 dev-gifted@2,18 home-schooling@4,18 school-high@10,14 teen-school@12,18 teen-exams@12,18"]] },
     { id: "play", emoji: "🧪", title: "Play and test", blurb: "5-minute checks", tone: "mint", groups: [
       ["🔢", "Number ideas", "try-red-balls@0.6,1 try-give-three@2.5,4 try-coins@4,7 try-sticks@5,8 try-number-line@5,10 try-which-bag@6,12 try-fractions@8,12 try-bat-ball@13,99"],
