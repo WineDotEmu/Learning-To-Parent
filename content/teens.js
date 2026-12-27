@@ -72,11 +72,11 @@
       blurb: "Curfews, sleepovers, \"everyone else is allowed\".",
       going_on: "Wanting independence isn't defiance; it's their job at this age. Freedom should grow as they show they can handle it. Teens accept rules better when they understand the reasons and have had a say.",
       say: ["\"Here's what I'm worried about. What would make this work?\"", "\"Make me a good case and I'll think about it.\"", "\"You handled the last one well, so let's try 11 instead of 10.\""],
-      avoid: ["\"Because I said so\" as your only reason", "Rules that never change as they grow", "Saying yes in the moment, then backing out"],
+      avoid: ["\"Because I said so\" as your only reason", "Rules that never change as they grow", "Saying yes in the moment, then backing out", "Telling them off in front of friends or family. Wait until you're alone, unless someone is in danger"],
       steps: ["Explain your reasons. Parents tend to under-explain to teens.", "Negotiate the non-safety stuff. Teach them to argue a case well.", "Hold firm on safety: knowing where they are, how they get home, no drink driving.", "Widen freedom step by step as trust is shown, and pull back a little (not completely) when it isn't."],
       why: "Authority based on reasons and fairness gets challenged less than authority based on power, and negotiation builds skills they'll need as adults.",
       tip: "Ask your teen which rule they think is unfair, and hear their case properly.",
-      sources: ["Steinberg, The Ten Basic Principles of Good Parenting", "Baumrind (authoritative parenting)", "Podcast: Craig Foster"],
+      sources: ["Steinberg, The Ten Basic Principles of Good Parenting", "Baumrind (authoritative parenting)", "Podcast: Craig Foster", "Parents' everyday tips"],
       scenarios: [
         { q: "Your 16-year-old asks to stay at a party until 1am. Your usual curfew is 11.",
           options: [
@@ -333,6 +333,8 @@
         "Passengers raise the risk sharply. After Victoria limited P1 drivers to one peer passenger, crashes carrying 2 or more peers fell by about 70%.",
         "Do more than the minimum logbook hours, and practise in rain, at night, on highways and in heavy traffic.",
         "Agree family rules on top of the law, such as no friends in the car for the first 6–12 months, phone out of reach, and no driving when tired.",
+        "PHONES. In NSW, L, P1 and P2 drivers can't use a phone at all while driving, not even hands-free or for maps. Other states have strict rules for new drivers too, but the details differ and change, so check yours.",
+        "Look up the route and pick the music before the car moves. If they need the phone, they park first.",
         "Model it: no phone while you're driving.",
         "Licence ages and P-plate rules differ by state. Check your state's licensing authority."
       ],
@@ -340,11 +342,12 @@
       help_when: ["Your teen has a near miss, a crash or a fine: talk it through calmly, and consider more supervised practice or a professional lesson."],
       links: [
         { t: "VicRoads: evaluation of graduated licensing", url: "https://www.vicroads.vic.gov.au/~/media/files/documents/safety-and-road-rules/examination-of-the-impact-of-the-gls-on-young-drivers-oct-2017.pdf" },
+        { t: "NSW Government: mobile phones, screens and GPS", url: "https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/safe-driving/mobiles-screens-and-gps" },
         { t: "Research summary: night passenger limits", url: "https://www.aeaweb.org/research/charts/teen-drivers-australian-intervention" }
       ],
       checked: "Nov 2026",
       tip: "Write down your family driving rules before they get their Ps.",
-      sources: ["VicRoads (2017)", "American Economic Association research summary", "Podcast: Scott Cam"]
+      sources: ["VicRoads (2017)", "NSW Government", "American Economic Association research summary", "Podcast: Scott Cam"]
     },
     {
       id: "teen-health-basics", stage: "teens", kind: "guide", title: "Sleep, activity and school vaccines", emoji: "😴",

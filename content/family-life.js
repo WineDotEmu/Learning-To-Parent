@@ -512,6 +512,7 @@
         "9 TO 12. Strategy games, sport, coding, cooking, long projects, and time outside with friends.",
         "TEENS PLAY TOO. Music, games, sport, art and mucking about with friends.",
         "FOLLOW THEIR LEAD. Let them choose, copy what they do, and don't fix their tower. Ten minutes of your full attention goes a long way.",
+        "STRONG HANDS COME BEFORE NEAT WRITING. From about 3, squash playdough, clip pegs, pick things up with tongs, thread big beads, and draw on an easel or paper on the wall. Keep small beads away from under-3s.",
         "BOREDOM IS FINE. Give it a while before you rescue them.",
         "You don't need special toys. Boxes, blocks, balls, paper and old clothes do most of it. Always watch young children near water, even in the bath."
       ],
@@ -522,6 +523,7 @@
       ],
       links: [
         { t: "American Academy of Pediatrics: the power of play", url: AAP + "family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx" },
+        { t: "Just One Norfolk (NHS): fine motor skills", url: "https://www.justonenorfolk.nhs.uk/occupational-therapy-for-parents-carers/learning-playing-exploring/skills-building/fine-motor-skills/" },
         { t: "Raising Children: imagination in toddlers", url: RC + "toddlers/play-learning/play-toddler-development/imagining-play-toddlers" },
         { t: "Raising Children: imagination in preschoolers", url: RC + "preschoolers/play-learning/play-preschooler-development/imagining-play-preschoolers" }
       ],
@@ -753,6 +755,175 @@
       ],
       tip: "Give each child a small backpack they pack themselves: one toy, one book, one snack.",
       sources: ["NHS (UK)", "Smartraveller", "Civil Aviation Safety Authority", "American Academy of Pediatrics", "Raising Children Network", "Healthdirect"]
+    },
+    // ---------- GAPS FOUND IN PARENTS' QUESTIONS ----------
+    {
+      id: "toilet-poo", stage: "toddler", title: "Won't poo in the toilet", emoji: "💩",
+      blurb: "Wees in the toilet, but asks for a nappy to poo. Small steps, no battles.",
+      guidance: [
+        "This is very common from about 2 to 4, and there's usually nothing wrong. Some children like what they know, or don't like the feeling of poo dropping away.",
+        "CHECK FOR CONSTIPATION FIRST. If poos are hard, sore or not coming often, see your GP before you change anything. A child who has had a sore poo often holds on, which makes the next one worse.",
+        "KEEP THE NAPPY FOR NOW. If you just take it away, many children hold on and get constipated.",
+        "STEP 1. They can have a nappy when they ask, but it goes on in the bathroom, standing up, and they stay there to poo. Tip the poo into the toilet together, flush, and wash hands.",
+        "STEP 2. Once that's easy, they sit on the potty or toilet with the nappy on. Go for a bit longer each time.",
+        "STEP 3. Fade the nappy out. Leave it undone, cut a small hole and make it bigger over time, or lay it in the potty under them. Then swap it for a piece of toilet paper, then nothing.",
+        "SIT COMFORTABLY. Feet flat on a stool, and a smaller seat on top so they don't feel they'll fall in.",
+        "Praise or a sticker for sitting and trying, not only for a poo.",
+        "Only move on when the last step feels easy. It can take weeks or months. Children who are autistic or find change hard may need smaller steps."
+      ],
+      ideas: [
+        "Notice when they usually poo, and be near the bathroom with a book then.",
+        "If the flush scares them, flush after they've left the room.",
+        "Don't beg, bargain or get cross. Say \"your poo will come when it's ready\" and move on.",
+        "Ask daycare or preschool to use the same steps and the same words."
+      ],
+      help_when: [
+        "Hard or painful poos, blood on the paper, or poo leaking into undies. See your GP. Leaking is often constipation, not naughtiness.",
+        "They're holding on for days, or have a sore tummy and aren't eating well. See your GP soon.",
+        "A swollen tummy with vomiting, or bad tummy pain. Go to emergency.",
+        "You've tried small steps for a couple of months, or they're about to start school. Ask your GP or child health nurse for help."
+      ],
+      related: ["toilet-training", "kids-tummy", "need-toilet"],
+      links: [
+        { t: "Bladder & Bowel UK: the child who will only poo in a nappy", url: "https://www.bbuk.org.uk/wp-content/uploads/2020/12/Understanding-Toilet-Refusal-The-Child-That-Will-Only-Poo-in-a-Nappy-1.pdf" },
+        { t: "ERIC: children who will only poo in a nappy", url: "https://eric.org.uk/children-who-will-only-poo-in-a-nappy-and-other-toilet-avoiders/" }
+      ],
+      tip: "Today, just move where the nappy goes on: into the bathroom.",
+      sources: ["Bladder & Bowel UK", "ERIC (UK children's bowel and bladder charity)"]
+    },
+    {
+      id: "cot-to-bed", stage: "toddler", title: "Moving from cot to bed", emoji: "🛌",
+      blurb: "When to move, what to do about climbing out, and making the room safe.",
+      guidance: [
+        "Most children move between 18 months and 3½ years. There's no rush. It's safer to wait until at least 2 if they're happy in the cot.",
+        "CLIMBING OUT? Move them now, even if they're under 2. Falling over the side can hurt them badly.",
+        "START LOW. A toddler bed, or a mattress on the floor with clear space around it, means a shorter fall.",
+        "USING A FULL-SIZE BED? Leave no gap between the bed and the wall, or the mattress and the rail, where a child could get stuck. Children under 9 shouldn't sleep on a top bunk.",
+        "NOW THE WHOLE ROOM IS THE COT. Fix drawers and shelves to the wall, lock windows, tie blind cords up high, and move medicines, batteries, coins and small things out of reach.",
+        "Put a gate at the stairs, and move chairs or boxes they could climb on.",
+        "Keep the bed clear of soft toys and clutter. No pillow until at least 2.",
+        "NEW BABY COMING? Move them at least 6 to 8 weeks before the birth, or put the baby in a bassinet and wait a few months.",
+        "KEEP THE REST THE SAME. Same spot in the room, same blanket, same bedtime routine.",
+        "GETTING UP AGAIN? Walk them back, say goodnight, and leave. You may do it many times for the first few nights."
+      ],
+      ideas: [
+        "Let them choose the sheets, and put a favourite book by the bed.",
+        "Try it for naps first.",
+        "A dim night light helps them see where they are."
+      ],
+      help_when: [
+        "They fell from more than 1 metre, were knocked out, keep vomiting, or are very sleepy or hard to wake. Call 000. See Head knocks and concussion.",
+        "Bedtime is wearing everyone out. Ask your child health nurse, or call Tresillian on 1300 272 736 or Karitane on 1300 227 464."
+      ],
+      related: ["safe-falls", "safe-home", "kids-head-injury", "sleep-camping-out"],
+      links: [
+        { t: "Pregnancy, Birth and Baby: moving from cot to bed", url: "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed" },
+        { t: "Red Nose: moving your child from a cot to a bed", url: "https://rednose.org.au/safe-sleep-and-safer-pregnancy/12-months-and-beyond/moving-your-child-from-a-cot-to-a-bed/" },
+        { t: "Raising Children: cot to bed", url: RC + "toddlers/sleep/where-your-child-sleeps/cot-to-bed" }
+      ],
+      tip: "Get down at your child's height in their room and look for what they could pull, climb or swallow.",
+      sources: ["Pregnancy, Birth and Baby", "Red Nose", "Raising Children Network"]
+    },
+    {
+      id: "camping-walks", title: "Camping and bushwalks with kids", emoji: "⛺",
+      blurb: "Sleeping safely in a tent, campfires, and walks they'll enjoy.",
+      guidance: [
+        "BEFORE YOU GO. Check the weather, park alerts and fire bans. Save the Emergency Plus app, which shows your location for a 000 call. Many campsites have no phone signal or drinking water.",
+        "Tell someone at home where you're going and when you'll be back. They can call the police if you're not.",
+        "NEVER COOK OR USE A FUEL HEATER IN A TENT, caravan or closed annexe. That means gas, wood and coals too, even with a flap open. The gas they give off has no smell and can kill.",
+        "BABIES SLEEP THE SAME WAY AS AT HOME: on their back, face clear, in a portable cot with only the mattress it came with. No air beds, prams, hats or loose bedding. Keep air moving through the tent, and check often that they aren't too hot.",
+        "PICK YOUR SPOT. Look up for dead or hanging branches. Stay out of dry creek beds, and set up away from the water if you can. Decide who is watching the children near water, every time.",
+        "CAMPFIRES. Keep children well back. Put it out with water, not sand or dirt. Coals under sand can burn bare feet many hours later.",
+        "WALKS. Pick an easy one and go at the pace of the slowest person. Take at least 2 litres of water each, more in heat, and snacks, layers, a hat and closed shoes.",
+        "BITES. Long loose clothes and insect repellent help. Follow the age limits on the label. Check everyone for ticks afterwards.",
+        "IF LOST. Teach them to stop, stay where they are, and make noise."
+      ],
+      ideas: [
+        "Do a practice night in the backyard or lounge room.",
+        "For a first trip, book one or two nights close to home, with toilets.",
+        "Bring their bedtime book and usual sleep things. Babies still get no loose blankets. Pack more dry clothes than you think you need.",
+        "Set up beds before dark. Give each child a job and a torch.",
+        "On walks, turn back while they're still happy. Let them stop and look at things: the walk is the point, not the end.",
+        "Plan for rain: cards, drawing things, and a tarp to sit under."
+      ],
+      help_when: [
+        "A headache, dizziness, feeling sick or being very sleepy near a heater or stove: get everyone into fresh air and call 000.",
+        "A child is missing: check water first, and call 000 straight away.",
+        "Snake bite: keep them still, call 000 and use a pressure bandage. See Snakes, spiders, jellyfish and stings.",
+        "A burn: cool running water for 20 minutes, then get medical help. See Burns and scalds."
+      ],
+      related: ["safe-water", "kids-bites-stings", "az-ticks", "kids-burns"],
+      links: [
+        { t: "NSW National Parks: camping safety", url: "https://www.nationalparks.nsw.gov.au/safety/camping-safety" },
+        { t: "NSW National Parks: bushwalking safety", url: "https://www.nationalparks.nsw.gov.au/safety/bushwalking-safety" },
+        { t: "Red Nose: safe sleep while camping", url: "https://rednose.org.au/safe-sleep-and-safer-pregnancy/12-months-and-beyond/safe-sleep-while-camping/" },
+        { t: "Children's Health Queensland: campfire burns", url: "https://www.childrens.health.qld.gov.au/about-us/news/media-releases/families-urged-to-be-campfire-safe-this-easter-break" },
+        { t: "Sydney Children's Hospitals Network: carbon monoxide poisoning", url: "https://www.schn.health.nsw.gov.au/factsheets/carbon-monoxide-poisoning" }
+      ],
+      tip: "Put the tent up at home once before you go, with the kids helping.",
+      sources: ["NSW National Parks", "Red Nose", "Children's Health Queensland", "Sydney Children's Hospitals Network"]
+    },
+    {
+      id: "family-games", title: "Board games and card games by age", emoji: "♟️",
+      blurb: "What suits each age, and what to do when someone hates losing.",
+      guidance: [
+        "Simple board and card games give children practice at taking turns, following rules, planning and playing fair.",
+        "Help them with the feelings of winning as well as losing. That's part of the game.",
+        "UNDER 3S AT HOME? Keep dice, marbles and small pieces away from them. They're a choking risk. Check that battery compartments are screwed shut."
+      ],
+      ideas: [
+        "AGES 3 TO 4. Picture matching, colour dice, stacking games and simple bingo. Five to ten minutes is plenty.",
+        "AGES 5 TO 7. Snap, go fish, memory, dominoes, and snakes and ladders.",
+        "AGES 8 TO 12. Draughts, chess, word games, crazy eights, and games where you plan ahead or bluff.",
+        "TEENS. Quick party games, quizzes and longer strategy games. Let them choose, and teach you.",
+        "SORE LOSER? Start with games where everyone plays as a team against the board. Keep rounds short so there's always another go.",
+        "Say it before you start: \"Someone will lose. What can we do if it's us?\" Then show them how when you lose.",
+        "MIXED AGES. Pair a little one with a grown-up, or give them an easier rule that everyone agrees to.",
+        "Stop while it's still fun. Try before you buy: many libraries and toy libraries lend games."
+      ],
+      help_when: [
+        "Losing leads to big meltdowns, hurting people or breaking things most times, well past the age their friends manage it. Talk to your GP or their teacher.",
+        "A child swallowed a button battery or magnet. Don't wait for signs. Call 000 or go straight to emergency. See Poisons, button batteries and swallowed things."
+      ],
+      related: ["sharing", "frustration", "feel-games", "kids-poison-swallowed"],
+      links: [
+        { t: "KidsHealth: smart toys for every age", url: "https://kidshealth.org/en/parents/smart-toys.html" },
+        { t: "American Academy of Pediatrics: the power of play", url: AAP + "family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx" }
+      ],
+      tip: "Play one ten-minute game after dinner tonight, with phones away.",
+      sources: ["KidsHealth (Nemours)", "American Academy of Pediatrics"]
+    },
+    {
+      id: "private-tell", title: "What's private, and what to always tell", emoji: "🤫",
+      blurb: "Family news, personal details, and never keeping a worry secret.",
+      guidance: [
+        "Children can learn that some things are private. They also need to know that nothing is too private to tell a safe adult if it hurts, scares or worries them.",
+        "SURPRISES END. A birthday present is a surprise: it's quiet for a short time, then everyone knows and is happy.",
+        "WORRYING SECRETS GET TOLD. If a secret makes them feel scared, sad or yucky, or someone says never to tell, they tell a safe adult. That's true even if it's someone they know and like.",
+        "KNOW WHO TO TELL. Help them name about five safe adults, some outside your home. If one doesn't listen, tell the next.",
+        "ONLINE, keep full name, address, phone number, school and passwords private. Photos in a school uniform give away the school."
+      ],
+      ideas: [
+        "PRIVATE is not the same as SECRET. Private means \"we don't tell everyone\". It never means \"you can't tell anyone\".",
+        "Private things might be how much money you have, someone's health, or a friend's news. Say which ones, because children can't guess.",
+        "Give them a line to use: \"That's private. You can ask my mum or dad.\"",
+        "If they blurt something out, stay light. Tell them later, on your own: \"That one's just for our family.\"",
+        "Don't ask a child to hide things from their other parent. It puts them in the middle.",
+        "If they often repeat adult talk, have those talks when they can't hear."
+      ],
+      help_when: [
+        "Someone has asked your child to keep a secret that worries them. Stay calm, thank them for telling you, and see If a child tells you.",
+        "Your child wants to talk to someone else: Kids Helpline, 1800 55 1800, any time, from age 5.",
+        "Anyone is in danger now: call 000."
+      ],
+      related: ["protect-body-safety", "protect-if-told", "protect-online", "home-difficult-ex"],
+      links: [
+        { t: "National Office for Child Safety: talking with preschoolers", url: "https://www.childsafety.gov.au/having-conversations/having-conversations-children-and-young-people/preschool-age-children" },
+        { t: "National Office for Child Safety: talking with primary school children", url: "https://www.childsafety.gov.au/having-conversations/having-conversations-children-and-young-people/primary-school-age-children" },
+        { t: "Bravehearts: personal safety for children", url: "https://bravehearts.org.au/about-child-sexual-abuse/personal-safety-for-children-young-people/" }
+      ],
+      tip: "Ask at dinner: \"Who are five grown-ups you could tell if something worried you?\"",
+      sources: ["National Office for Child Safety", "eSafety Commissioner", "Bravehearts"]
     }
   ];
   C.situations.push(...cards.map(c => ({ stage: "kids", kind: "guide", checked: "Dec 2026", ...c })));

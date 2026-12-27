@@ -959,10 +959,10 @@
       going_on: "Newborns wake every 1–3 hours, day and night, and that's normal: their tummies are small and they don't have a body clock yet. The aim for now isn't a baby who sleeps through. It's two parents who each get enough sleep to cope, and a baby who sleeps safely.",
       say: ["\"You take 8 till 1, I'll take 1 till 6.\"", "\"I'm so tired I'm nodding off. Can you take her?\"", "\"Night feeds are quiet and boring. Day is for playing.\""],
       avoid: ["Feeding on the couch or in an armchair when you might fall asleep", "Bright lights, screens and chatting during night feeds", "Both parents being up for every waking"],
-      steps: ["Split the night into shifts so each of you gets one block of 4–5 hours' sleep. If breastfeeding, the partner can do the settling, nappy and a bottle of expressed milk if you use one.", "Keep nights dull: dim light, quiet voice, change the nappy only if needed, then straight back to bed.", "Make days brighter: daylight, outings and play help the body clock develop over the first few months.", "If you might fall asleep while feeding, feed in bed rather than on a sofa: remove pillows and bedding near the baby and put them back in their own cot afterwards. Falling asleep with a baby on a sofa or armchair is very dangerous.", "Sleep when you can during the day, and say yes to help: someone else holding the baby while you nap.", "If exhaustion is making you feel hopeless or unsafe, tell your partner, GP or child health nurse. Residential and day-stay early parenting services (like Tresillian or Karitane) can help."],
+      steps: ["Split the night into shifts so each of you gets one block of 4–5 hours' sleep. If breastfeeding, the partner can do the settling, nappy and a bottle of expressed milk if you use one.", "Keep nights dull: dim light, quiet voice, change the nappy only if needed, then straight back to bed.", "Newborns grunt, squeak and wriggle in light sleep. If they aren't crying and no feed is due, wait a moment before you pick them up, as they may settle again. Grunting with every breath, working hard to breathe, or blue lips is different: call 000.", "Make days brighter: daylight, outings and play help the body clock develop over the first few months.", "If you might fall asleep while feeding, feed in bed rather than on a sofa: remove pillows and bedding near the baby and put them back in their own cot afterwards. Falling asleep with a baby on a sofa or armchair is very dangerous.", "Sleep when you can during the day, and say yes to help: someone else holding the baby while you nap.", "If exhaustion is making you feel hopeless or unsafe, tell your partner, GP or child health nurse. Residential and day-stay early parenting services (like Tresillian or Karitane) can help."],
       why: "Shared shifts protect each parent's sleep, which protects mood and patience. Dim, boring nights and bright days help babies develop their body clock.",
       tip: "Tonight, agree who takes which shift, and set an alarm so the handover happens.",
-      sources: ["Red Nose", "Pregnancy, Birth and Baby", "Tresillian", "Podcast: Maggie Dent"],
+      sources: ["Red Nose", "Pregnancy, Birth and Baby", "Tresillian", "NHS", "HealthyChildren.org (AAP)", "Podcast: Maggie Dent"],
       scenarios: [
         { q: "It's 3am. You're feeding the baby on the couch and can feel yourself drifting off.",
           options: [
@@ -1118,17 +1118,21 @@
         "Introduce other common allergens in the first year: dairy, wheat, soy, sesame, tree nuts (as smooth paste), fish.",
         "Introduce one new common allergen at a time.",
         "Once introduced, keep each allergen in the diet at least once a week.",
-        "Keep breastfeeding if you can while starting solids."
+        "Keep breastfeeding if you can while starting solids.",
+        "GAGGING is common while they learn. It's usually noisy: they retch or cough, their eyes water and food comes forward, but they can still breathe. Stay calm, stay close and let them work it out.",
+        "CHOKING is often quiet. They can't cry, cough or breathe properly, or they gasp, and their lips turn blue. On darker skin, look at the gums and inside the lips. This is an emergency."
       ],
       partner: ["Take turns doing first tastes, and keep a simple list of which allergens are in and how often."],
-      help_when: ["Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP.", "Trouble breathing, swelling of the tongue, or floppiness: call 000 immediately.", "Your baby has severe eczema or a known food allergy: ask your GP before introducing allergens."],
+      help_when: ["Choking, and they can't cough, cry or breathe properly: call 000 and start back blows. Read Choking and first aid before you start solids.", "Hives, swelling of face/lips/eyes or vomiting after a food: stop that food and see your GP.", "Trouble breathing, swelling of the tongue, or floppiness: call 000 immediately.", "Your baby has severe eczema or a known food allergy: ask your GP before introducing allergens."],
       links: [
         { t: "ASCIA guideline update (Jan 2026)", url: "https://www.allergy.org.au/about-ascia/info-updates/updated-ascia-guideline-infant-feeding-for-food-allergy-prevention-published-january-2026" },
-        { t: "ASCIA: how to introduce solid foods", url: "https://www.allergy.org.au/patients/allergy-prevention/ascia-how-to-introduce-solid-foods-to-babies" }
+        { t: "ASCIA: how to introduce solid foods", url: "https://www.allergy.org.au/patients/allergy-prevention/ascia-how-to-introduce-solid-foods-to-babies" },
+        { t: "Royal Children's Hospital: gagging, choking and spitting", url: "https://www.rch.org.au/uploadedFiles/Main/Content/speech/200101%20FandE%20Gagging%20Choking%20A4%20FSheet_FA_WEB.pdf" }
       ],
+      related: ["baby-choking"],
       checked: "Nov 2026",
       tip: "Make a simple allergen tracker and stick it on the fridge.",
-      sources: ["ASCIA (2026)", "WHO"]
+      sources: ["ASCIA (2026)", "WHO", "Royal Children's Hospital Melbourne", "NHS"]
     },
     {
       id: "separation", stage: "baby", title: "Separation and stranger anxiety", emoji: "🫂",
@@ -1468,12 +1472,13 @@
       id: "toilet-training", stage: "toddler", title: "Toilet training", emoji: "🚽",
       blurb: "When they're ready (usually 18 months to 3 years), and how to keep it calm.",
       going_on: "There's no set age. Most children show readiness between 18 months and 3 years. Starting before they're ready usually takes longer, not shorter.",
-      say: ["\"You told me you needed to go. Well done for listening to your body.\"", "\"Accidents happen. Let's clean up together.\"", "\"Want to sit on the potty before the bath?\""],
+      say: ["\"You told me you needed to go. Well done for listening to your body.\"", "\"Accidents happen. Let's clean up together.\"", "\"Want to sit on the potty before the bath?\"", "\"Toilet first, then blocks.\""],
       avoid: ["Starting during big changes (new sibling, moving house, starting childcare)", "Punishing or shaming accidents", "Comparing with other kids"],
-      steps: ["Look for signs: stays dry 1–2 hours, notices a wet or dirty nappy, shows interest, can sit and stand up, follows simple instructions.", "Make it routine: sit on the potty at set times (after waking, after meals, before bath).", "Praise trying, not just success. Keep it light.", "If it's a battle, stop for a few weeks and try again."],
+      steps: ["Look for signs: stays dry 1–2 hours, notices a wet or dirty nappy, shows interest, can sit and stand up, follows simple instructions.", "Make it routine: sit on the potty at set times (after waking, after meals, before bath).", "Praise trying, not just success. Keep it light.", "Skip \"do you need to go?\", because the answer is usually no. Use the routine: \"toilet first, then blocks\". But don't send them every few minutes, which can turn it into a fight.", "Going out: use the toilet before you leave and again when you arrive. Pack two full sets of spare clothes and a wet bag. If a loud public toilet scares them, cover the sensor or wait before you flush.", "Tell daycare your plan and your words for wee and poo, so it's the same in both places.", "If it's a battle, stop for a few weeks and try again."],
       why: "Children learn this when their body and brain are ready. Calm, low-pressure routines avoid power struggles.",
       tip: "Watch for three readiness signs this week before deciding to start.",
-      sources: ["NHS", "HealthyChildren.org (AAP)"],
+      sources: ["NHS", "HealthyChildren.org (AAP)", "Parents' everyday tips"],
+      related: ["toilet-poo", "need-toilet"],
       scenarios: [
         { q: "Three days into toilet training, your 2½-year-old has had several accidents and is now refusing the potty.",
           options: [

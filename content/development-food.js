@@ -105,6 +105,7 @@
         "You can see a speech pathologist without a GP referral.",
         "Two languages don't cause a language delay. Keep speaking yours.",
         "WHAT HELPS. Get face to face, follow what they're looking at, name it, then wait. If they say \"car\", say \"yes, red car\". Read and sing every day.",
+        "SIGNS, PICTURES OR A TALKING APP can help a child share what they want while words are coming. Studies haven't found that they stop children talking. A speech pathologist can help you choose.",
         "Don't make them say it properly before they get what they want. It turns talking into a test.",
         "LASTING DIFFICULTY. About 1 in 14 children have developmental language disorder (DLD): real, lasting trouble with understanding or using words. It often runs in families, is usually diagnosed from 4 or 5, and isn't caused by parenting."
       ],
@@ -121,10 +122,11 @@
         { t: "Raising Children: language delay", url: RC + "babies/development/language-development/language-delay" },
         { t: "Raising Children: language at 1 to 2 years", url: RC + "toddlers/development/language-development/language-1-2-years" },
         { t: "Raising Children: developmental language disorder", url: AZ + "developmental-language-disorder-dld" },
+        { t: "Raising Children: Key Word Sign", url: RC + "autism/therapies-guide/key-word-sign" },
         { t: "Speech Pathology Australia", url: "https://www.speechpathologyaustralia.org.au/" }
       ],
       tip: "Add one word to whatever they say. \"Dog!\" \"Big dog!\"",
-      sources: ["Raising Children Network", "Speech Pathology Australia"]
+      sources: ["Raising Children Network", "Speech Pathology Australia", "American Speech-Language-Hearing Association"]
     },
     {
       id: "dev-speech-clear", title: "Unclear speech and stuttering", emoji: "💬",
@@ -166,8 +168,13 @@
         "OFTEN MISSED. Some children, many of them girls, copy others to fit in. This is called masking. Their signs are quieter and they may be diagnosed late.",
         "ASSESSMENT. There's no blood test or scan. One or more trained professionals talk with you, watch your child, and ask about home and school. Start with your GP or child health nurse.",
         "WANDERING. Many autistic children wander or run off, and often head for water. Drowning causes most of the deaths. Fit door alarms, high latches and pool fencing, have them wear ID, teach swimming, and keep a plan with a recent photo. If they go missing, check water first and call 000 straight away.",
+        "THEY CAN LISTEN WITHOUT LOOKING AT YOU. Eye contact can be uncomfortable, and looking away may help them take in what you say. Don't make them look. Use short, clear sentences and give them time to answer.",
         "DON'T WAIT for a diagnosis to get help. Support can start with what your child finds hard today.",
         "GOOD SUPPORT works with your child's strengths and doesn't try to make them look less autistic. Be wary of anything that promises a cure."
+      ],
+      ideas: [
+        "If a child you know is autistic, invite them. Ask their parents what would help, such as coming early, a quiet room, or leaving when they've had enough.",
+        "Let them join in their own way. Watching, or playing beside the others, counts."
       ],
       help_when: [
         LOST,
@@ -184,7 +191,8 @@
         { t: "Raising Children: signs in teens", url: RC + "autism/learning-about-autism/assessment-diagnosis/signs-of-autism-in-teens" },
         { t: "Raising Children: autism diagnosis", url: RC + "autism/learning-about-autism/assessment-diagnosis/autism-diagnosis" },
         { t: "Royal Children's Hospital: autism", url: RCH + "Autism_spectrum_disorder/" },
-        { t: "NHS: signs of autism in children", url: NHS + "autism/signs-in-children/" }
+        { t: "NHS: signs of autism in children", url: NHS + "autism/signs-in-children/" },
+        { t: "Newcastle Hospitals (NHS): social interaction and autistic children", url: "https://www.newcastle-hospitals.nhs.uk/resources/understanding-and-supporting-the-social-interaction-of-autistic-children-and-young-people/" }
       ],
       tip: "Keep a note on your phone for two weeks: what happened, what came before it, and what helped. It makes any appointment more useful.",
       sources: ["American Academy of Pediatrics", "Raising Children Network", "Royal Children's Hospital Melbourne", "NHS", "World Health Organization"]

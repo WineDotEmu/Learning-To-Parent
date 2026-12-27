@@ -28,7 +28,7 @@
       ["🌊", "Water, heat and disasters", "safe-water@0,18 kids-water-heat@0,18 safe-disasters@0,18 baby-evacuate@0,3"],
       ["🚗", "Roads, cars and bikes", "safe-car-seats@0,12 safe-driveways@0,12 safe-roads@1,12 safe-bikes@1,18 teen-escooters@8,18 teen-driving@15,20"],
       ["🔑", "On their own", "safe-out-alone@1,14 safe-home-alone@5,18 protect-care-clubs@0,18"],
-      ["🛡️", "Protecting kids from abuse", "protect-body-safety@1,12 protect-safe-adults@0,18 protect-grooming@0,18 protect-normal-play@1,18 protect-if-told@0,18 protect-worried-child@0,18 protect-after@0,18 protect-might-hurt@-1,99 teen-abuse-talk@12,18 teen-assault@12,18"],
+      ["🛡️", "Protecting kids from abuse", "protect-body-safety@1,12 private-tell@3,12 protect-safe-adults@0,18 protect-grooming@0,18 protect-normal-play@1,18 protect-if-told@0,18 protect-worried-child@0,18 protect-after@0,18 protect-might-hurt@-1,99 teen-abuse-talk@12,18 teen-assault@12,18"],
       ["📱", "Screens and online", "screens@3,12 teen-phones@8,18 protect-photos@-1,18 protect-online@1,18 life-ai@3,12 teen-ai@8,18 teen-online-safety@8,18 teen-fakes@8,18 teen-online-groups@8,18 social-game-bullying@5,18 social-cyberbully@8,18 teen-gaming@8,18"],
       ["🥤", "Alcohol, drugs and parties", "social-alcohol-talk@5,12 teen-substances@8,18 teen-cannabis@12,18 teen-parties@12,18 teen-schoolies@15,20"]] },
     { id: "feel", emoji: "💛", title: "Feelings and behaviour", blurb: "Tantrums, worry", tone: "lilac", groups: [
@@ -54,11 +54,11 @@
       ["💡", "Thinking and science", "try-reflexes@0,0.4 try-reach@0.25,0.5 try-cloth-pull@0.6,1 try-head-light@1.1,1.3 try-cups@1,3 try-pretend@1.5,2 try-tiny-chair@1.5,2.5 try-blicket@2,4 try-drawing@2,6 try-model-room@2.5,3 try-sponge-rock@3,5 try-how-know@3,5 try-alive@3,6 try-two-glasses@4,7 try-playdough@4,7 try-dogs-animals@4,8 try-taller-than@5,9 try-balance@5,14 try-ramps@7,10 try-third-eye@8,14 try-sinking-clay@9,12 try-pendulum@11,16 try-wason@13,99 try-anchor@13,99"]] },
     { id: "daily", emoji: "🍽️", title: "Food, sleep and routines", blurb: "Meals, bedtime", tone: "butter", groups: [
       ["🍎", "Food", "solids-allergy@0,1 baby-pouches@0,2 baby-milk-allergy@0,3 baby-vitamin-d@0,3 food-toddler@1,3 eating@2,12 mind-arfid@1,18 food-lunchbox@3,18 food-serves@2,18 food-drinks@1,18 food-vegetarian@1,18 food-body-talk@2,18 food-teens@10,18 home-food-labels@0,99 +formula-feeding"],
-      ["🌙", "Sleep", "baby-sleep@0,1 sleep@3,12 sleep-late@2,12 sleep-pass@3,12 sleep-camping-out@1,12 sleep-habits@1,12 sleep-daylight-saving@0.5,18 +safe-sleep +nights"],
+      ["🌙", "Sleep", "baby-sleep@0,1 cot-to-bed@1,4 sleep@3,12 sleep-late@2,12 sleep-pass@3,12 sleep-camping-out@1,12 sleep-habits@1,12 sleep-daylight-saving@0.5,18 +safe-sleep +nights"],
       ["😴", "Sleep problems", "sleep-worries@2,12 sleep-nightmares@1,12 sleep-walking@2,18 sleep-snoring@1,18 sleep-restless-legs@1,18 sleep-lying-awake@5,18 sleep-adhd@3,18 sleep-melatonin@1,18"],
-      ["🧦", "Toilet, dummies and jobs", "baby-dummies@0,8 toilet-training@1.5,5 bedwetting@3,12 chores@3,12 life-skills@2,18 life-money@3,18 teen-independence@12,18 teen-launching@15,20"],
-      ["⚽", "Play, sport and music", "toddler-active@1,3 play-by-age@1,12 play-risky@1,12 play-sport@2,18 play-music@0,12"],
-      ["🧳", "Home, pets and trips", "travel-kids@0,18 baby-flying@0,3 home-allergy-travel@0,18 move-house@0,18 pets-new-baby@-1,1 home-pets@1,18 home-warm-dry@-1,99 home-christmas@0,18"]] },
+      ["🧦", "Toilet, dummies and jobs", "baby-dummies@0,8 toilet-training@1.5,5 toilet-poo@2,8 bedwetting@3,12 chores@3,12 life-skills@2,18 life-money@3,18 teen-independence@12,18 teen-launching@15,20"],
+      ["⚽", "Play, sport and music", "toddler-active@1,3 play-by-age@1,12 family-games@3,18 play-risky@1,12 play-sport@2,18 play-music@0,12"],
+      ["🧳", "Home, pets and trips", "travel-kids@0,18 camping-walks@0,18 baby-flying@0,3 home-allergy-travel@0,18 move-house@0,18 pets-new-baby@-1,1 home-pets@1,18 home-warm-dry@-1,99 home-christmas@0,18"]] },
     { id: "extra", emoji: "🌈", title: "Extra needs", blurb: "Autism, ADHD", tone: "sky", groups: [
       ["🧭", "Getting answers and help", "need-delay@0,18 dev-assessment@0,18 dev-after-diagnosis@0,18 dev-school-support@3,18 need-family-life@0,18"],
       ["🧩", "Autism, ADHD and learning", "dev-autism@0.5,18 dev-adhd@3,18 dev-learning@4,18 dev-coordination@3,18 feel-neuro@1,18 +sleep-adhd"],

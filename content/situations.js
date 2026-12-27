@@ -73,10 +73,10 @@ window.CONTENT = {
       going_on: "Sibling conflict is often about wanting more of YOU. Kids who feel secure with a parent see siblings as playmates, not rivals.",
       say: ["\"Two kids, one truck, that's tricky. I wonder if we have any problem-solvers here.\"", "\"In this family everyone gets what they need, not the same thing.\"", "\"You can tell me how annoyed you are about your sister, just us.\""],
       avoid: ["Playing judge and jury (\"Who started it?\")", "Always insisting on 'fair'", "Taking sides", "Allowing name-calling"],
-      steps: ["Step in only for danger (hitting, cruelty). Say \"I won't let you…\" and separate them with 'you're not in trouble'.", "If it's just arguing: slow it down. Take a breath yourself, describe what each wants without taking sides, then wait.", "Let them problem-solve. Offer to help them brainstorm if stuck.", "Prevent it: give each child 10–15 minutes of one-on-one phone-free time. This fixes more sibling conflict than anything else."],
+      steps: ["Step in only for danger (hitting, cruelty). Say \"I won't let you…\" and separate them with 'you're not in trouble'.", "If it's just arguing: slow it down. Take a breath yourself, describe what each wants without taking sides, then wait.", "Let them problem-solve. Offer to help them brainstorm if stuck.", "Prevent it: give each child 10–15 minutes of one-on-one phone-free time. This fixes more sibling conflict than anything else.", "Notice the quiet one. The child who never makes a fuss can get missed. If you get interrupted, go back to them: \"You were telling me about your drawing.\""],
       why: "The children own their relationship. If you referee, you become the problem. If you slow things down, they learn to solve it.",
       tip: "Book 10 minutes of one-on-one play with each child today, phone in another room.",
-      sources: ["Kennedy, Good Inside", "Gordon, P.E.T. (sibling conflicts)", "Ginott, Between Parent and Child"],
+      sources: ["Kennedy, Good Inside", "Gordon, P.E.T. (sibling conflicts)", "Ginott, Between Parent and Child", "Parents' everyday tips"],
       scenarios: [
         { q: "Your two kids (7 and 5) are screaming over one toy, no hitting yet.",
           options: [
@@ -288,10 +288,10 @@ window.CONTENT = {
       going_on: "Refusal usually means something specific is hard: a skill, a worry, a person. Kids do well if they can, so ask what's in the way.",
       say: ["\"I've noticed homework has been a struggle. What's up?\"", "\"The writing part is hard for you.\"", "\"What could we try that works for both of us?\""],
       avoid: ["\"You just don't want to!\"", "Threats and punishments as the first move", "Having the conversation while it's a battle"],
-      steps: ["Choose a calm moment, not the heat of the fight.", "Empathy: reflect their concern in their words. Ask 'what's up?'", "State your concern (not your solution): \"I'm worried it'll stay hard if we don't practise.\"", "Invite ideas: \"How could we solve this?\" Pick a realistic plan together and review it."],
+      steps: ["Choose a calm moment, not the heat of the fight.", "Empathy: reflect their concern in their words. Ask 'what's up?'", "State your concern (not your solution): \"I'm worried it'll stay hard if we don't practise.\"", "Invite ideas: \"How could we solve this?\" Pick a realistic plan together and review it.", "You don't need to know the answers. Find a quiet spot, ask \"what do you think it's asking?\", and send a short note to the teacher if they're stuck."],
       why: "Collaborative problem-solving (Plan B) teaches skills and rarely loses you authority.",
       tip: "List the 3 recurring flashpoints in your house, and plan a calm chat for one of them.",
-      sources: ["Greene, The Explosive Child (Plan B)", "Gordon, P.E.T. (Method III)"],
+      sources: ["Greene, The Explosive Child (Plan B)", "Gordon, P.E.T. (Method III)", "Parents' everyday tips"],
       scenarios: [
         { q: "Every evening your 8-year-old melts down over reading homework.",
           options: [

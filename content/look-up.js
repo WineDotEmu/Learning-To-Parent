@@ -1719,11 +1719,14 @@ window.CONTENT.situations.push(
       "Let your child help run the chart or reminders."
     ],
     help_when: [
-      "See a GP if a child who was dry starts wetting, or if there's pain, fever, great thirst, or worry about something that has happened to them. Great thirst with lots of wee needs a same-day check."
+      "See a GP if a child who was dry starts wetting, or if there's pain, fever, great thirst, or worry about something that has happened to them. Great thirst with lots of wee needs a same-day check.",
+      "No wee for 6 to 8 hours during the day: see a doctor or go to emergency. They may be low on fluids.",
+      "They need to wee but can't, or have a sore, swollen tummy: go to emergency."
     ],
     tip: "Prompt regular toilet trips through the day, with no rush and feet supported.",
     links: [
-      {"t": "Sydney Children's Hospitals Network: daytime wetting", "url": "https://www.schn.health.nsw.gov.au/factsheets/daytime-wetting"}
+      {"t": "Sydney Children's Hospitals Network: daytime wetting", "url": "https://www.schn.health.nsw.gov.au/factsheets/daytime-wetting"},
+      {"t": "Sydney Children's Hospitals Network: dehydration", "url": "https://www.schn.health.nsw.gov.au/factsheets/dehydration-babies-and-children"}
     ],
     sources: [
       "Sydney Children's Hospitals Network"
