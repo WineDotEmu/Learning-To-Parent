@@ -6,7 +6,7 @@
   const SAME = { puke: ["vomit"], throw: ["vomit", "throw"], spew: ["vomit"], temp: ["temperature", "fever"], temperature: ["fever", "temperature"], poo: ["poo", "constipat", "diarrh"], runs: ["diarrh"], wee: ["wee", "wet"], pee: ["wee", "wet"], nap: ["nap", "sleep"], meltdown: ["meltdown", "tantrum"], nit: ["lice"], epipen: ["adrenaline"], allergic: ["allerg"], allergy: ["allerg"], allergies: ["allerg"], ipad: ["screen"], tv: ["screen"], phone: ["phone", "screen"], gay: ["lgbt", "comes out"], lesbian: ["lgbt", "comes out"], trans: ["gender", "trans"], transgender: ["gender", "trans"], stepdad: ["step famil", "step parent"], stepmum: ["step famil", "step parent"], stammer: ["stutter"], biting: ["bite", "biting"], bites: ["bite", "biting"], hits: ["hit"], hitting: ["hit"], dentist: ["teeth", "dentist"], tooth: ["teeth", "tooth"], kinder: ["preschool", "kinder"], kindy: ["preschool", "kinder"], daycare: ["childcare", "care"], prep: ["school"], maths: ["math", "number"], suicidal: ["suicid"], plane: ["plane", "fly"], flight: ["plane", "fly"], holiday: ["travel", "holiday"], picky: ["fussy"], jab: ["vaccin"], immunisation: ["immunis", "vaccin"], exhausted: ["exhausted", "burnout"], chatgpt: ["chatbot"], dyspraxia: ["coordination"], vape: ["vape", "vaping"], vaping: ["vape", "vaping"], drown: ["drown", "water"], pimples: ["acne", "pimple"], zits: ["acne"], pink: ["conjunctivit"], uti: ["urine infection"], homeschool: ["homeschool"], seizure: ["seizure", "fit"], fits: ["seizure", "fit"], weaning: ["wean", "stopping breastfeed"], worm: ["worm"], ex: ["ex", "co parent"], pump: ["express", "pump"], pumping: ["express", "pump"], share: ["sharing"], movie: ["movie", "film"], movies: ["movie", "film"], hike: ["bushwalk"], hiking: ["bushwalk"], earache: ["ear", "ears"], depression: ["depress"], depressed: ["depress"] };
   // Light stemming so "biting" finds "bite" and "swimming" finds "swim".
   const stem = w => { const m = w.match(/^(.{3,}?)(ing|ies|ed|es|s)$/); return m && w.length > 3 ? m[1].replace(/([^aeiou])\1$/, "$1") : w; };
-  const words = o => typeof o === "string" ? o : Array.isArray(o) ? o.map(words).join(" ") : o && typeof o === "object" ? Object.entries(o).filter(([k]) => !["url", "id", "kind", "stage", "checked", "sources", "related", "emoji", "best"].includes(k)).map(([, v]) => words(v)).join(" ") : "";
+  const words = o => typeof o === "string" ? o : Array.isArray(o) ? o.map(words).join(" ") : o && typeof o === "object" ? Object.entries(o).filter(([k]) => !["url", "id", "kind", "stage", "checked", "sources", "related", "emoji", "best", "shelf", "sets"].includes(k)).map(([, v]) => words(v)).join(" ") : "";
 
   function search(q, items) {
     let terms = norm(q).split(" ").filter(Boolean);
@@ -32,8 +32,9 @@
     [/\b(not talking|talking yet|late talk(er|ing)?|speech)\b/, "learn", "Reading and talking"],
     [/\b(naughty|misbehav\w*|behaviou?r|playing up|acting up|discipline)\b/, "feel", "Tantrums, hitting and not listening"],
     [/\b(maths?|numbers?|count(ing)?|times tables?|adding|addition|subtraction|multiplication|division|fractions?)\b/, "learn", "Maths"],
+    [/\bbooks?\b|\b(what|something) to read\b/, "learn", "What to read"],
     [/\b(read(ing)?|phonics|spell(ing)?|writ(e|ing)|alphabet|abcs?|letters)\b/, "learn", "Reading and talking"],
-    [/\b(books?|shows?|watch(ing)?|movies?|cartoons?|bluey)\b/, "learn", "Books and shows"],
+    [/\b(shows?|watch(ing)?|movies?|films?|cartoons?|bluey)\b/, "learn", "What to watch"],
     [/\b(quiz(zes)?|exercises?|activit(y|ies)|experiments?|games?|puzzles?|challenges?|things to do|bored)\b|\btest(ing)? (my|your|a|the|his|her|if)\b|^tests?$/, "play"],
     [/\b(learn(ing)?|teach(ing)?|curriculum|milestones?|on track|should (he|she|they|my .*) (know|be able)|smart|behind)\b/, "learn", "By age"],
     [/\b(first aid|emergency)\b/, "health", "First aid"],
@@ -44,6 +45,14 @@
     const hit = SECTIONS.find(x => x[0].test(norm(q))); if (!hit) return null;
     const t = topics.find(x => x.id === hit[1]);
     return { t, at: hit[2] ? t.groups.findIndex(g => g.title === hit[2]) : undefined };
+  }
+
+  // Shows, films, books and collections by name: the start of the title, or two or more words found anywhere in it.
+  function titles(q, lib) {
+    const bare = s => norm(s).replace(/^the /, ""), v = bare(q); if (v.length < 3) return { sets: [], picks: [] };
+    const hit = t => (bare(t) + " ").startsWith(v + " ") || (v.includes(" ") && (" " + bare(t)).includes(" " + v)) || (v.length > 4 && bare(t).startsWith(v));
+    const sets = lib.sets.filter(x => hit(x.title) || (v.length > 3 && (" " + bare(x.title)).includes(" " + v)));
+    return { sets, picks: lib.picks.filter(p => hit(p.title) && !sets.some(x => x.title === p.set)) };
   }
 
   // Whole months between two dates; negative before the due date. dob is "YYYY-MM-DD".
@@ -57,5 +66,5 @@
   // Now: entries whose window holds this age. Next: the closest ones that haven't started yet.
   const upcoming = (list, m, count) => ({ now: list.filter(x => x.from <= m && m < x.to), next: list.filter(x => x.from > m).sort((a, b) => a.from - b.from).slice(0, count) });
 
-  window.FIND = { search, section, months, ageText, stageFor, upcoming };
+  window.FIND = { search, section, titles, months, ageText, stageFor, upcoming };
 })();

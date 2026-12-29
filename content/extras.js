@@ -162,6 +162,8 @@
       steps: ["learn-years-1-2", "learn-maths-timeline", "learn-years-3-4", "learn-years-5-6", "learn-shows-by-age"] },
     { id: "what-to-watch", stage: "kids", when: "2–12 years", emoji: "🍿", title: "What to watch", intro: "How to choose, then shows and movies for each age, with the sad and scary parts marked.",
       steps: ["learn-shows-by-age", "shows-2-4", "shows-5-6", "shows-7-9", "shows-10-12"] },
+    { id: "what-to-read", stage: "kids", when: "Birth to 12", emoji: "📚", title: "What to read", intro: "How to choose, then picture books, stories and series for each age.",
+      steps: ["learn-books-by-age", "books-0-4", "books-5-6", "books-7-9", "books-10-12"] },
     { id: "school-years", stage: "kids", when: "5–12 years", emoji: "🎒", title: "The school years", intro: "Friends, homework, screens and bullying, and the praise that helps.",
       steps: ["friends", "homework", "screens", "bullying", "chores", "praise"] },
     { id: "school-bumps", stage: "kids", when: "5–16 years", emoji: "🚧", title: "When school gets hard", intro: "School refusal, homework fights, talking to teachers, and changing schools.",

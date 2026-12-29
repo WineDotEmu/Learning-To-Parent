@@ -207,14 +207,36 @@
       <p class="src">Based on: ${esc(s.sources.join(" · "))}</p>${cardNext(s)}`;
   }
 
-  function learnCard(s) {
+  // What to watch and read. A title looks the same everywhere: age, what it is, what it teaches, what to know first, and its collection.
+  const LIB = C.library, setById = id => LIB.sets.find(x => x.id === id);
+  const pickItem = (p, inSet) => { const set = !inSet && LIB.sets.find(x => x.title === p.set); return `<li id="pick-${LIB.picks.indexOf(p)}"><div class="pick"><b>${esc(p.title)}</b><span class="pill learn">${C.pickAge(p)}</span></div>${esc(p.text)}
+      ${p.teaches ? `<small>🎓 <b>Teaches:</b> ${esc(p.teaches)}</small>` : ""}${p.note || p.until ? `<small>👀 <b>Know first:</b> ${p.until ? `Watch together until ${p.until}. ` : ""}${esc(p.note || "")}</small>` : ""}
+      ${set ? `<a class="set" href="#/set/${set.id}">${set.emoji} ${esc(set.title)}</a>` : ""}</li>`; };
+  const setBox = kind => `<div class="box"><h2>Or pick a favourite</h2><div class="linkbtns">${LIB.sets.filter(x => x.picks.some(p => p.kind === kind)).map(x => `<a class="pbtn soft" href="#/set/${x.id}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></div>`;
+  const shelfTop = s => { const all = C.situations.filter(x => x.shelf), to = (kind, end) => all.find(x => x.shelf.kind === kind && x.shelf.to === end), { kind, to: end } = s.shelf;
+    const tab = (x, t, on) => `<a href="#/s/${x.id}"${on ? ' aria-current="page"' : ""}>${t}</a>`;
+    return `<nav class="chips" aria-label="Watch or read">${tab(to("watch", end), "🍿 Watch", kind === "watch")}${tab(to("read", end), "📚 Read", kind === "read")}</nav>
+      <nav class="chips" aria-label="Age">${all.filter(x => x.shelf.kind === kind).map(x => tab(x, `${x.shelf.from}–${x.shelf.to}`, x === s)).join("")}</nav>`; };
+  function setPage(id) {
+    const x = setById(id); if (!x) return home();
+    const part = (kind, title) => { const l = x.picks.filter(p => p.kind === kind).sort((a, b) => a.age - b.age); return l.length ? `<div class="box"><h2>${title}</h2><ul class="picks">${l.map(p => pickItem(p, true)).join("")}</ul></div>` : ""; };
+    app.innerHTML = `<p><a class="pbtn soft back" href="#/t/learn">← Learning and school</a></p><h1>${x.emoji} ${esc(x.title)}</h1><p class="sub">${esc(x.intro)}</p>
+      ${part("watch", "🍿 Watch, youngest first")}${part("read", "📚 Read, youngest first")}${setBox(x.picks[0].kind)}`;
+  }
+
+  function learnCard(s, pick) {
     app.innerHTML = `${cardTop(s, `<span class="pill learn">${esc(s.age)}</span>`)}
       ${C.checks.filter(c => c.learn === s.id).map(c => `<div class="box"><h2>✅ Can they do it yet? ${esc(c.t)}</h2><div class="linkbtns">${checkBtns(c)}</div></div>`).join("")}
-      ${s.sections.map(([h, items], i) => `<details class="box"${!i || /what to do|help at home/i.test(h) ? " open" : ""}><summary>${esc(h)}</summary><ul>${li(items)}</ul></details>`).join("")}
+      ${s.shelf ? shelfTop(s) + s.shelf.groups.map(([h, l], i) => `<details class="box" data-k="${s.id}:${i}"${!i || opened.has(`${s.id}:${i}`) ? " open" : ""}><summary>${esc(h)} <span class="src">${l.length}</span></summary><ul class="picks">${l.map(p => pickItem(p)).join("")}</ul></details>`).join("") : ""}
+      ${(s.shelf ? s.sections.slice(-1) : s.sections).map(([h, items], i) => `<details class="box"${!i || /what to do|help at home/i.test(h) ? " open" : ""}><summary>${esc(h)}</summary><ul>${li(items)}</ul></details>`).join("")}
+      ${s.shelf || s.sets ? setBox(s.sets || s.shelf.kind) : ""}
       <div class="tip"><b>Try this week:</b> ${esc(s.tip)}</div>
       <div class="tip">${s.topic === "feelings" ? "Ages are rough guides, not tests. Children who feel things strongly often need more time and help, and that's not a failure of theirs or yours." : "Ages are ranges, not deadlines. Follow your child's interest, and if it stops being fun, ease off and come back later."}</div>
       <div class="card"><h2>Find out more</h2>${links(s.links)}
         <p class="src">Based on: ${esc(s.sources.join(" · "))}. Last checked ${esc(s.checked)}.</p></div>${cardNext(s)}`;
+    if (s.shelf) wireFolds();
+    const at = pick && document.getElementById("pick-" + pick); // a title tapped in search: unfold its section and go to it
+    if (at) { at.closest("details").open = true; at.scrollIntoView({ block: "start" }); }
   }
 
   function searchPage(q) {
@@ -224,10 +246,11 @@
       <p class="src" id="found" role="status"></p><div id="hits"></div>`;
     const box = document.getElementById("q"), max = 20;
     const show = () => {
-      const v = box.value.trim(), all = v ? F.search(v, C.situations) : [], sec = v && F.section(v, C.topics);
-      document.getElementById("found").textContent = !v ? "Or browse a topic:" : all.length ? (all.length > max ? `Best ${max} of ${all.length} cards` : plural(all.length, "card")) : sec ? "" : "Nothing found. Try one simpler word, like \"sleep\" or \"school\".";
+      const v = box.value.trim(), all = v ? F.search(v, C.situations) : [], sec = v && F.section(v, C.topics), named = F.titles(v, LIB), found = named.sets.length + named.picks.length;
+      document.getElementById("found").textContent = !v ? "Or browse a topic:" : all.length ? (all.length > max ? `Best ${max} of ${all.length} cards` : plural(all.length, "card")) : sec || found ? "" : "Nothing found. Try one simpler word, like \"sleep\" or \"school\".";
       document.getElementById("hits").innerHTML = !v ? `<div class="doors">${C.topics.map(door).join("")}</div>`
         : (sec ? `<a class="door" style="--tone:var(--${sec.t.tone})" href="#/t/${sec.t.id}${sec.at === undefined ? "" : "/" + sec.at}"><b>${sec.t.emoji} ${esc(sec.t.title)}${sec.at === undefined ? "" : ": " + esc(sec.t.groups[sec.at].title.toLowerCase())}</b><small>Open the whole section</small></a>${sec.t.id === "learn" && /Maths|Reading|By age/.test((sec.t.groups[sec.at] || {}).title) ? `<a class="door" style="--tone:var(--mint)" href="#/t/play"><b>✅ Can they do it yet?</b><small>5-minute checks for numbers and words, ages 3–12</small></a>` : ""}` : "")
+        + (v && found ? `<div class="box">${named.sets.map(x => `<a class="row2" href="#/set/${x.id}"><span class="e" aria-hidden="true">${x.emoji}</span><span class="t">${esc(x.title)}<small>${plural(x.picks.length, "title")} to watch or read</small></span><span aria-hidden="true">›</span></a>`).join("")}${named.picks.slice(0, 5).map(p => { const at = C.situations.find(s => s.shelf && s.shelf.groups.some(g => g[1].includes(p))); return `<a class="row2" href="#/s/${at.id}/${LIB.picks.indexOf(p)}"><span class="e" aria-hidden="true">${p.kind === "watch" ? "🍿" : "📚"}</span><span class="t">${esc(p.title)} · ${C.pickAge(p)}<small>${esc(p.text)}</small></span><span aria-hidden="true">›</span></a>`; }).join("")}</div>` : "")
         + (all.length ? `<div class="box">${all.slice(0, max).map(s => row(s, `${topicOf(s).title} · ${ageLabel(s)}`)).join("")}</div>` : "");
     };
     // Keep the words in the address, so Back returns to the same results.
@@ -277,12 +300,12 @@
       <div class="card"><h2>More</h2>${links(h.links)}<p class="src">Last checked ${esc(h.checked)}.</p></div>`;
   }
 
-  function situation(id) {
+  function situation(id, pick) {
     const s = byId(id);
     if (!s) return home();
     if (s.kind === "guide") return guide(s);
     if (s.kind === "try") return tryCard(s);
-    if (s.kind === "learn") return learnCard(s);
+    if (s.kind === "learn") return learnCard(s, pick);
     app.innerHTML = `${cardTop(s)}
       <div class="card"><h2><span class="pill">Say</span></h2><ul class="say">${li(s.say)}</ul>
         <h2><span class="pill bad">Avoid</span></h2><ul class="avoid">${li(s.avoid)}</ul></div>
@@ -427,11 +450,12 @@
   document.addEventListener("click", e => { if (e.target.closest('a[href^="#"], #pick')) { spot[location.hash] = window.scrollY; tapped = true; } }, true);
   function route() {
     const [, page, arg, more] = location.hash.split("/");
-    const topic = page === "check" ? "play" : page === "t" ? arg : page === "s" && byId(arg) ? C.place[arg].topic : "";
+    const topic = page === "check" ? "play" : page === "set" ? "learn" : page === "t" ? arg : page === "s" && byId(arg) ? C.place[arg].topic : "";
     const key = { paths: "story", search: "find" }[page] || (["learn", "play"].includes(topic) ? topic : !page || ["stage", "today", "together"].includes(page) ? "home" : "");
     document.querySelectorAll("nav a").forEach(a => { const on = a.dataset.nav === key; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
-    if (page === "s") situation(arg);
+    if (page === "s") situation(arg, more);
+    else if (page === "set") setPage(arg);
     else if (page === "t") topicPage(arg, more);
     else if (page === "check") checkPage(arg, more);
     else if (page === "practice") practice(arg);

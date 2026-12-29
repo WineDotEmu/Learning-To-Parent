@@ -53,8 +53,9 @@ nav.bar i { font-style: normal; margin-right: 4px; }
 }
 /* Ages, topic doors, and lists of cards */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 4px 12px; margin: 0 -4px; scrollbar-width: none; }
-.chips button { white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 0.92em; flex: none; }
-.chips button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.chips button, .chips a { white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 0.92em; flex: none; }
+.chips a { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+.chips button[aria-pressed="true"], .chips a[aria-current] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
 @media (min-width: 640px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .door { display: block; text-decoration: none; color: var(--ink); background: var(--tone); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; }
@@ -69,6 +70,13 @@ nav.bar i { font-style: normal; margin-right: 4px; }
 .row2 .e { font-size: 1.3rem; width: 32px; text-align: center; flex: none; }
 .row2 .t { flex: 1; min-width: 0; line-height: 1.3; }
 .row2 small { display: block; color: var(--muted); } .row2 small.clamp { display: -webkit-box; }
+/* What to watch and read */
+.picks { list-style: none; padding: 0; margin: 0; }
+.picks > li { scroll-margin-top: 90px; border-top: 1px solid var(--line); padding: 12px 0; margin: 0; }
+.pick { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; line-height: 1.3; }
+.pick .pill { flex: none; margin: 0; }
+.picks small { display: block; color: var(--muted); margin-top: 4px; }
+.picks .set { display: flex; width: fit-content; align-items: center; min-height: 44px; font-size: 0.88em; }
 /* Five-minute checks */
 .lvl { border-top: 1px solid var(--line); padding: 10px 0 4px; }
 .ask h2 { font-size: 1.25rem; } .ask h2:focus { outline: none; }
