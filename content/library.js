@@ -2,14 +2,15 @@
 // To add a title: add one line. Its age decides which page it lands on.
 //   [type, age, "Title", "What it is", { until, teaches, note, set, about }]
 //   age      where we'd start: never younger than the reviewers we found, and the older age where they disagree
-//   about    1 when no reviewer's age was found, so the age is our own judgement (shown as "about 5+")
+//   about    1 when no reviewer's age or official reading list was found, so the age is our own judgement (shown as "about 5+")
 //   until    watch it together until this age      teaches  what it teaches, and when kids usually learn that
 //   note     what to know first                    set      a name from SETS (a studio, author or series)
+  // A series also gets its full book list in BOOKS, under the same title.
 (function () {
   const C = window.CONTENT;
   const TYPES = {
     watch: { show: "Shows for fun", learn: "Shows that teach", movie: "Movies" },
-    read: { picture: "Picture books", story: "Stories", series: "Series" }
+    read: { picture: "Picture books", series: "Series", story: "Stories", true: "True stories" }
   };
   const SETS = {
     "Disney and Pixar": ["🏰", "The cartoons and films many parents grew up with. Many have a sad or scary part, so check the note first."],
@@ -22,8 +23,9 @@
     "Australian": ["🦘", "Shows and books made here."],
     "Roald Dahl": ["🍫", "Funny, rude and a bit cruel, which is why kids love them. Most have nasty adults who get what they deserve. They can be read in any order. In 2023 the publisher changed some words, such as \"fat\" and \"ugly\". It said the original versions would stay on sale too, as the Classic Collection."],
     "Harry Potter": ["⚡", "The books and films grow up with Harry, so the later ones are much darker. Reading one book a year works well."],
-    "Deltora Quest": ["💎", "Read in order: Deltora Quest (8 books), Deltora Shadowlands, then Dragons of Deltora."],
-    "Discworld": ["🐢", "Start with these ones, written for younger readers. The main Discworld books suit teens and up: try Mort or Guards! Guards! first."]
+    "Deltora Quest": ["💎", "Emily Rodda's Australian fantasy. Read the four sets in order."],
+    "Middle-earth": ["💍", "Start with The Hobbit. The Lord of the Rings is much longer and slower."],
+    "Discworld": ["🐢", "Terry Pratchett's 41 funny books about a flat world. You don't have to start at the first one. Pick a group below and read that group in order. Good first ones: The Wee Free Men from 10, then Mort or Guards! Guards! for teens. The time monks turn up in Thief of Time, Night Watch and Small Gods."]
   };
   const WATCH = [
     // 2 to 4
@@ -59,7 +61,7 @@
     ["show", 5, "Arthur", "School, friends and family problems, told kindly."],
     ["show", 5, "Shaun the Sheep", "Cheeky farm fun with no talking, so anyone can follow it."],
     ["show", 5, "Eddie's Lil' Homies", "Friends sorting out everyday problems.", { about: 1, set: "Australian" }],
-    ["show", 5, "Hoopla Doopla", "Circus fun in English and Chinese.", { about: 1, set: "Australian" }],
+    ["show", 5, "Hoopla Doopla!", "Circus friends and slapstick, with no talking at all.", { about: 1, set: "Australian" }],
     ["show", 5, "DuckTales (1987)", "Treasure hunts and adventure.", { note: "Some cartoon guns.", set: "Disney and Pixar" }],
     ["show", 5, "TaleSpin", "Baloo the bear flies planes.", { note: "Some name-calling.", set: "Disney and Pixar" }],
     ["show", 5, "Goof Troop", "A dad and son who annoy each other and love each other.", { set: "Disney and Pixar" }],
@@ -116,6 +118,8 @@
     ["movie", 8, "Muppet Treasure Island", "Pirate fun.", { note: "Cartoon swords and guns.", set: "The Muppets" }],
     ["movie", 8, "Wallace & Gromit: The Curse of the Were-Rabbit", "Clever and very silly."],
     ["movie", 8, "Harry Potter, films 1 and 2", "A boy finds out he's a wizard.", { until: 12, note: "Giant spiders, a huge snake and other scares.", set: "Harry Potter" }],
+    ["movie", 8, "The Amazing Maurice", "A cat, some clever rats and a con. The Discworld book for younger readers, as a cartoon.", { note: "Some scary scenes with the villain and rat traps.", set: "Discworld" }],
+    ["movie", 9, "Spider-Man: Into the Spider-Verse", "A Brooklyn teenager learns to be Spider-Man. Looks like a comic come to life.", { note: "A hero dies early on, and so does his uncle." }],
     ["movie", 9, "Inside Out", "Brilliant for naming feelings.", { set: "Disney and Pixar" }],
     ["movie", 9, "Matilda (1996)", "A clever girl stands up to cruel adults.", { note: "Her parents and Miss Trunchbull are really nasty.", set: "Roald Dahl" }],
     ["movie", 9, "Arrietty", "Tiny people living under a house. Slow and pretty.", { set: "Studio Ghibli" }],
@@ -140,9 +144,40 @@
     ["movie", 10, "Castle in the Sky", "Sky pirates and a lost city.", { note: "Some guns and danger.", set: "Studio Ghibli" }],
     ["movie", 10, "Whisper of the Heart", "A girl who wants to write, and a first crush.", { set: "Studio Ghibli" }],
     ["movie", 10, "The Cat Returns", "A short, silly trip to a kingdom of cats.", { set: "Studio Ghibli" }],
-    ["movie", 11, "Harry Potter, films 3 and 4", "The story turns darker.", { note: "The fourth is rated M, and so are the ones after it. Save those for about 13.", set: "Harry Potter" }],
+    ["movie", 11, "Harry Potter, films 3 and 4", "The story turns darker.", { note: "The fourth is rated M, and so are the ones after it. Those are for about 13.", set: "Harry Potter" }],
     ["movie", 11, "The Boy and the Heron", "A grieving boy in a strange world.", { until: 13, note: "His mum dies in a fire, and he hurts himself on purpose, with a lot of blood. Look it up first.", set: "Studio Ghibli" }],
-    ["movie", 12, "Princess Mononoke", "People at war with the forest.", { note: "It's bloody.", set: "Studio Ghibli" }]
+    ["movie", 12, "Princess Mononoke", "People at war with the forest.", { note: "It's bloody.", set: "Studio Ghibli" }],
+    ["show", 10, "Doctor Who", "A time traveller saves the day, usually by being clever.", { note: "Some episodes are really scary." }],
+    ["show", 12, "Wednesday", "The Addams Family's daughter solves murders at boarding school.", { note: "Dead bodies and blood. It gets darker." }],
+    ["show", 12, "The Good Place", "A selfish woman ends up in heaven by mistake. A comedy about being a good person.", { note: "Some sex jokes." }],
+    ["learn", 10, "MythBusters", "Two builders test whether things from films and stories are true.", { teaches: "How to set up a fair test.", note: "Explosions, so remind them not to copy it." }],
+    ["movie", 10, "Hidden Figures", "Three Black women do the maths that sends an astronaut into orbit.", { note: "Shows racism, and some swearing." }],
+    ["movie", 10, "The Truman Show", "A man finds out his whole life is a TV show. Great for talking about privacy.", { note: "Some swearing, and a frightening storm." }],
+    ["movie", 10, "Rabbit-Proof Fence", "Three Aboriginal girls are taken from their mothers and walk home. True story.", { note: "The scene where they're taken is very upsetting. Watch it together.", set: "Australian" }],
+    ["movie", 10, "Back to the Future", "A teenager goes back to 1955 and nearly stops himself being born.", { note: "Swearing, a shooting and a scene where a boy attacks a girl in a car." }],
+    ["movie", 11, "The Dish", "Three Australians help show the Moon landing to the world.", { note: "Some swearing.", set: "Australian" }],
+    ["movie", 11, "Jurassic Park", "Dinosaurs, and a very bad idea.", { note: "Very tense, and people are eaten." }],
+    ["movie", 11, "Hogfather", "Death fills in for Father Christmas. Two long parts, made for TV.", { note: "Rated PG. An odd, creepy villain.", set: "Discworld" }],
+    ["movie", 11, "The Colour of Magic", "Rincewind and his tourist, from the first two books. Made for TV.", { about: 1, set: "Discworld" }],
+    ["movie", 11, "Going Postal", "The crook who has to run the post office. Made for TV.", { about: 1, note: "Rated PG. Some people are murdered.", set: "Discworld" }],
+    ["movie", 12, "Hunt for the Wilderpeople", "A foster kid and a grumpy old man hide out in the New Zealand bush. Very funny.", { note: "A sad death, hunting, and jokes about child abuse." }],
+    // 13 to 18
+    ["show", 13, "Heartstopper (show)", "Two boys fall in love at school. Kind and gentle.", { note: "Homophobic bullying. Later seasons cover an eating disorder, self-harm and sex." }],
+    ["show", 13, "Good Omens (show)", "An angel and a demon would like the world not to end.", { about: 1, note: "Some violence and swearing." }],
+    ["show", 13, "Brooklyn Nine-Nine", "A very silly police station where people are decent to each other.", { note: "Lots of sex jokes." }],
+    ["show", 14, "Stranger Things", "Friends in the 1980s against a monster. Season 1 is the mildest.", { note: "Horror and gore, and it gets stronger each season." }],
+    ["show", 14, "Sherlock", "Sherlock Holmes in today's London.", { note: "Murders, drug use and a suicide storyline." }],
+    ["show", 16, "Heartbreak High (2022)", "Teenagers at a Sydney high school. Honest and funny.", { note: "Sex, drugs, swearing and sexual assault. Made for older teens.", set: "Australian" }],
+    ["learn", 13, "BTN High", "The ABC's news show for high school. Short and free.", { about: 1, teaches: "What's happening in the world, and why.", set: "Australian" }],
+    ["movie", 13, "Harry Potter, films 5 to 8", "War is coming, and Harry has to finish it.", { note: "Rated M. Deaths, torture and scary scenes.", set: "Harry Potter" }],
+    ["movie", 13, "The Lord of the Rings films", "Three huge adventures. Each is about three hours or more.", { note: "Long battles and frightening monsters.", set: "Middle-earth" }],
+    ["movie", 13, "Dead Poets Society", "A teacher shows boys at a strict school how to think for themselves.", { note: "A boy dies by suicide, so watch it together." }],
+    ["movie", 13, "10 Things I Hate About You", "Shakespeare's The Taming of the Shrew in a 1990s high school.", { note: "Drinking, sex jokes and swearing." }],
+    ["movie", 13, "Bend It Like Beckham", "A girl hides her soccer from her family.", { about: 1, note: "Some swearing and sex jokes." }],
+    ["movie", 13, "Mean Girls (2004)", "How groups work at school, and how gossip hurts.", { note: "Sex jokes, drinking and nasty comments." }],
+    ["movie", 14, "The Hunger Games films", "Teenagers are forced to fight on TV.", { note: "Teenagers kill teenagers." }],
+    ["movie", 14, "The Castle", "A Melbourne family fights to keep their home. Endlessly quotable.", { note: "A lot of swearing, and slurs used as jokes.", set: "Australian" }],
+    ["movie", 15, "Looking for Alibrandi (film)", "Josie's last year of school in Sydney.", { about: 1, note: "A friend dies by suicide.", set: "Australian" }]
   ];
   const READ = [
     // 0 to 4
@@ -156,7 +191,13 @@
     ["series", 3, "Hairy Maclary", "A scruffy dog and his friends. Great rhymes.", { about: 1 }],
     ["series", 3, "The Bluey books", "Stories from the show. Short and funny.", { about: 1, set: "Australian" }],
     ["series", 4, "Elephant & Piggie", "Two worried, silly friends. Good for acting out the voices.", { about: 1 }],
+    ["picture", 3, "The Gruffalo", "Julia Donaldson. A clever mouse outsmarts everyone, in rhyme."],
+    ["picture", 3, "Where the Wild Things Are", "Max is sent to bed and sails off to be king of the monsters."],
+    ["picture", 4, "Room on the Broom", "Julia Donaldson. A kind witch keeps making room for one more.", { about: 1 }],
+    ["picture", 4, "Wombat Stew", "A dingo wants to cook a wombat, and the other animals trick him.", { about: 1, set: "Australian" }],
+    ["picture", 4, "Magic Beach", "Alison Lester. A day at the beach, and what you can imagine there.", { about: 1, set: "Australian" }],
     // 5 to 6
+    ["series", 5, "Pig the Pug", "Aaron Blabey. A greedy, rude little dog who always gets what's coming.", { about: 1, set: "Australian" }],
     ["story", 5, "The Enormous Crocodile", "A greedy crocodile and the animals who stop him. A good first Dahl to read aloud.", { about: 1, note: "He wants to eat children.", set: "Roald Dahl" }],
     ["story", 5, "The Giraffe and the Pelly and Me", "A giraffe, a pelican and a monkey clean windows. One of his gentlest.", { about: 1, set: "Roald Dahl" }],
     ["story", 6, "Winnie-the-Pooh", "The original stories. Read them aloud.", { about: 1, set: "Winnie the Pooh" }],
@@ -176,37 +217,253 @@
     ["story", 9, "The Twits", "A horrible couple play tricks on each other, and the monkeys get even.", { note: "Mean to people and animals.", set: "Roald Dahl" }],
     ["story", 9, "The BFG", "A girl and a kind giant with funny words.", { note: "Other giants eat children, so it can scare.", set: "Roald Dahl" }],
     ["story", 9, "The Witches", "A boy and his grandmother take on real witches.", { note: "His scariest book. The witches want to get rid of all children.", set: "Roald Dahl" }],
-    ["story", 9, "Number the Stars", "A girl helps her Jewish friend escape the Nazis."],
-    ["story", 9, "The Amazing Maurice and His Educated Rodents", "A clever cat and his talking rats.", { about: 1, note: "Some of the rats are in real danger.", set: "Discworld" }],
     ["series", 8, "The Treehouse books", "Silly, with lots of pictures. Great for kids who say they don't like reading.", { about: 1, set: "Australian" }],
-    ["series", 8, "WeirDo", "A boy with a very odd name and lots of jokes.", { about: 1, set: "Australian" }],
-    ["series", 8, "The Bad Guys", "Scary animals try to be good. Part book, part comic.", { about: 1, set: "Australian" }],
-    ["series", 8, "Zac Power", "A boy spy and his gadgets.", { about: 1, set: "Australian" }],
-    ["series", 8, "The Secret Seven", "Children solving mysteries.", { about: 1 }],
+    ["series", 8, "WeirDo", "A boy with a very odd name and lots of jokes.", { set: "Australian" }],
+    ["series", 8, "The Bad Guys", "Scary animals try to be good. Part book, part comic.", { set: "Australian" }],
+    ["series", 8, "Zac Power", "A boy spy and his gadgets.", { set: "Australian" }],
+    ["series", 8, "The Secret Seven", "Children solving mysteries."],
     ["series", 8, "The Chronicles of Narnia", "Magic and battles. Good to read aloud first."],
-    ["series", 8, "Harry Potter, books 1 to 3", "A boy finds out he's a wizard and goes to wizard school.", { about: 1, set: "Harry Potter" }],
+    ["series", 8, "Harry Potter, books 1 to 3", "A boy finds out he's a wizard and goes to wizard school.", { note: "Book 3 is scarier, so about 9 for that one.", set: "Harry Potter" }],
     ["series", 9, "Deltora Quest", "Fantasy with puzzles to solve along the way. You can read it aloud from about 8.", { about: 1, note: "The monsters, and the pictures of them, can be creepy.", set: "Deltora Quest" }],
     ["series", 9, "Nevermoor", "A girl with a curse finds a magic city.", { set: "Australian" }],
+    ["series", 7, "Captain Underpants", "Two boys turn their principal into a superhero in his undies. Great for kids who don't like reading.", { note: "Toilet jokes, and rude to teachers." }],
+    ["series", 7, "Dog Man", "Comics about a police officer who's half dog. By the same author as Captain Underpants.", { note: "Cartoon fighting and toilet jokes." }],
+    ["series", 7, "The Spiderwick Chronicles", "Three children find a field guide to the fairies living around their house.", { note: "Some creepy goblins and an ogre." }],
+    ["series", 8, "The Faraway Tree", "Enid Blyton. A tree with a new land at the top every time you climb it. Good to read aloud earlier.", { about: 1 }],
+    ["series", 8, "The Worst Witch", "Mildred gets everything wrong at witch school. Short, with lots of pictures.", { about: 1 }],
+    ["series", 8, "The Wild Robot", "A robot washes up on an island and learns to live with the animals.", { note: "Some animals die." }],
+    ["series", 9, "Diary of a Wimpy Kid", "Greg's diary, half words and half cartoons. Very easy to get into.", { note: "Greg is often selfish and mean to his friend. Fun to talk about." }],
+    ["series", 9, "A Series of Unfortunate Events", "Three clever orphans and the awful Count Olaf. Darkly funny.", { note: "Their parents die at the start, and more people die along the way." }],
+    ["series", 8, "Real Pigeons", "A squad of pigeons fights crime. Very silly, with lots of pictures.", { set: "Australian" }],
+    ["series", 8, "Ninja Kid", "Anh Do. A nerdy boy wakes up on his birthday as a ninja.", { set: "Australian" }],
+    ["series", 9, "Just Tricking! and the Just books", "Andy Griffiths. Rude, silly short stories by the author of the Treehouse books.", { note: "Lots of pranks and gross jokes.", set: "Australian" }],
+    ["series", 9, "Wolf Girl", "Anh Do. A girl lost in the wild is looked after by animals.", { note: "She's separated from her family at the start.", set: "Australian" }],
+    ["series", 9, "The Baby-Sitters Club comics", "A group of friends run a babysitting business. Comics of the 1980s books.", { note: "Covers divorce, diabetes and first crushes." }],
+    ["series", 9, "Tintin", "A young reporter and his dog solve mysteries around the world. Comics from the 1930s on.", { note: "Some have racist drawings and ideas from their time, guns, and a captain who drinks too much. Say out loud what's unfair." }],
+    ["series", 9, "Asterix", "One small village holds out against the Romans. Full of puns.", { note: "Lots of slapstick punching, and some old stereotypes." }],
+    ["series", 9, "Goosebumps", "Short scary stories with a twist at the end.", { note: "Meant to be scary, so not right before bed for a worrier." }],
     // 10 to 12
+    ["series", 10, "Warriors", "Clans of wild cats fight and make friends. Start with the first set. After the six sets here come The Broken Code, A Starless Clan and Changing Skies.", { note: "Cats die in battles, sometimes graphically." }],
+    ["series", 10, "Artemis Fowl", "A 12-year-old criminal genius takes on the fairies.", { note: "Some fighting." }],
+    ["series", 10, "Keeper of the Lost Cities", "A girl who can read minds finds out she's an elf."],
+    ["story", 10, "Holes", "Boys at a camp are made to dig a hole every day. Everything links up at the end.", { note: "Some violence and cruelty." }],
+    ["series", 12, "Parvana", "Deborah Ellis. A girl in Afghanistan dresses as a boy to feed her family.", { note: "War, and life under the Taliban." }],
     ["story", 10, "Danny the Champion of the World", "A boy and the dad he adores. One of his warmest.", { note: "They steal pheasants from a rich man, and a teacher canes Danny.", set: "Roald Dahl" }],
-    ["story", 10, "Charlie and the Great Glass Elevator", "What happened after the chocolate factory.", { about: 1, set: "Roald Dahl" }],
-    ["story", 10, "Revolting Rhymes", "Fairy tales with a twist, in funny poems.", { about: 1, note: "Quite gory.", set: "Roald Dahl" }],
-    ["story", 10, "Boy", "True stories from when Dahl was a child.", { about: 1, note: "Boys are caned at school.", set: "Roald Dahl" }],
+    ["story", 10, "Charlie and the Great Glass Elevator", "What happened after the chocolate factory.", { set: "Roald Dahl" }],
+    ["story", 10, "Revolting Rhymes", "Fairy tales with a twist, in funny poems.", { note: "Quite gory.", set: "Roald Dahl" }],
     ["story", 10, "Wonder", "A boy who looks different starts school.", { note: "Strong bullying, so read it with them." }],
-    ["story", 10, "Hitler's Daughter", "Jackie French. Are you to blame for what your parents do?", { set: "Australian" }],
-    ["series", 10, "Percy Jackson", "A boy finds out his dad is a Greek god.", { about: 1 }],
-    ["series", 10, "Wings of Fire", "Young dragons try to stop a war.", { about: 1 }],
-    ["series", 10, "The Famous Five", "Four children and a dog solve mysteries.", { about: 1 }],
-    ["series", 10, "Rowan of Rin", "A shy boy turns out to be brave. By the author of Deltora Quest.", { about: 1, set: "Australian" }],
-    ["series", 10, "Harry Potter, books 4 to 6", "Longer and darker.", { about: 1, note: "People they love die.", set: "Harry Potter" }],
-    ["series", 10, "Tiffany Aching", "A young witch and some very rude little blue men. Start with The Wee Free Men.", { note: "They get darker as she grows up, so keep I Shall Wear Midnight for teens.", set: "Discworld" }],
-    ["series", 11, "Ranger's Apprentice", "Adventure and archery.", { note: "Has battles.", set: "Australian" }],
-    ["series", 12, "Harry Potter, book 7", "The end of the story.", { about: 1, note: "It's a war story, with many deaths.", set: "Harry Potter" }]
+    ["series", 10, "Percy Jackson", "A boy finds out his dad is a Greek god."],
+    ["series", 10, "Wings of Fire", "Young dragons try to stop a war."],
+    ["series", 10, "The Famous Five", "Four children and a dog solve mysteries."],
+    ["series", 10, "Rowan of Rin", "A shy boy turns out to be brave. By the author of Deltora Quest.", { set: "Australian" }],
+    ["series", 10, "Harry Potter, books 4 to 6", "Longer and darker.", { note: "People they love die. Book 6 is for about 11.", set: "Harry Potter" }],
+    ["story", 10, "Number the Stars", "A girl helps her Jewish friend escape the Nazis."],
+    ["story", 10, "The Amazing Maurice and His Educated Rodents", "A clever cat and his talking rats. Discworld's one book for younger readers on its own.", { about: 1, note: "Some of the rats are in real danger.", set: "Discworld" }],
+    ["story", 11, "The Hobbit", "A quiet hobbit goes on a dragon hunt. Good to read aloud from about 9.", { note: "Some fighting and scary creatures.", set: "Middle-earth" }],
+    ["story", 12, "The Giver", "A boy finds out what his perfect town is hiding.", { note: "Babies and old people are put to death, which is only slowly explained." }],
+    ["story", 12, "Stargirl", "A girl who won't fit in, and a boy who wishes she would."],
+    ["story", 12, "Hitler's Daughter", "Jackie French. Are you to blame for what your parents do?", { set: "Australian" }],
+    ["true", 12, "Boy", "Roald Dahl's true stories from when he was a child.", { note: "Boys are caned at school.", set: "Roald Dahl" }],
+    ["series", 10, "Tiffany Aching, books 1 to 3", "A young witch and some very rude little blue men.", { note: "A bit of fantasy fighting.", set: "Discworld" }],
+    ["series", 11, "Ranger's Apprentice", "An orphan learns to be a secret protector of the kingdom. Adventure and archery.", { note: "Has battles.", set: "Australian" }],
+    ["series", 12, "Brotherband", "A crew of outsiders sails off to prove themselves. Set in the same world as Ranger's Apprentice.", { note: "Has battles.", set: "Australian" }],
+    ["series", 12, "Harry Potter, book 7", "The end of the story.", { note: "It's a war story, with many deaths.", set: "Harry Potter" }],
+    ["series", 12, "Alex Rider", "A teenage spy. Fast, and good for teens who don't like reading.", { note: "Spy violence and deaths." }],
+    ["series", 12, "Skulduggery Pleasant", "A girl and a wisecracking skeleton detective.", { note: "Gory and scary. They get longer and darker as they go." }],
+    ["series", 12, "Lockwood & Co.", "Teenagers who hunt ghosts in London.", { note: "Properly creepy." }],
+    ["series", 12, "Once and the Felix books", "Morris Gleitzman. A Jewish boy survives the Holocaust, told in his own hopeful voice.", { note: "Very sad. Children and people he loves are killed, so read it with them or talk as they go.", set: "Australian" }],
+    ["series", 10, "The Nome Trilogy (Truckers)", "Terry Pratchett. Tiny people live under the floor of a department store, and it's about to be knocked down. A good step towards Discworld.", { about: 1 }],
+    ["series", 11, "The Johnny Maxwell books", "Terry Pratchett. An ordinary boy finds the aliens in his computer game want to surrender.", { about: 1, note: "His parents are splitting up, and there's war in the background." }],
+    ["series", 10, "Murder Most Unladylike", "Two schoolgirls run a detective club at a 1930s boarding school.", { note: "Murders, but not gory. Shows some racism of the time." }],
+    ["series", 10, "The Mysterious Benedict Society", "Gifted children are sent undercover to a strange school. Full of puzzles."],
+    ["series", 10, "Amulet", "A fantasy comic about a girl, her brother and a powerful stone.", { note: "Their dad dies at the start, and there are scary monsters." }],
+    ["series", 10, "Dragonkeeper", "Carole Wilkinson. A slave girl in ancient China escapes with a dragon.", { set: "Australian" }],
+    ["series", 10, "Anne of Green Gables", "A talkative orphan turns up at a farm that asked for a boy.", { note: "Old-fashioned. The later ones are about grown-up Anne and World War I." }],
+    ["series", 11, "Friday Barnes", "R. A. Spratt. A very clever, very awkward girl solves crimes at a posh school.", { about: 1, set: "Australian" }],
+    ["series", 12, "The Bartimaeus books", "A young magician and a very sarcastic genie, in a London run by magicians.", { note: "Violent in places. Funny footnotes, so good for Discworld fans." }],
+    ["series", 12, "The Keys to the Kingdom", "Garth Nix. A boy has to win seven keys from seven strange rulers.", { set: "Australian" }],
+    ["series", 12, "Conspiracy 365", "Gabrielle Lord. A boy on the run has a year to stay alive. Short, fast books, one for each month.", { note: "Tense, with kidnapping and danger on every page.", set: "Australian" }],
+    ["series", 12, "Chronicles of Ancient Darkness", "A boy and a wolf cub survive in the Stone Age.", { note: "His dad dies in the first chapter." }],
+    ["series", 12, "Enola Holmes", "Sherlock's little sister runs off to be a detective."],
+    ["series", 12, "The Kane Chronicles", "By the author of Percy Jackson, with Egyptian gods this time."],
+    ["series", 12, "The Lunar Chronicles", "Fairy tales in space. Cinderella is a cyborg mechanic.", { note: "Some violence and romance." }],
+    ["series", 12, "The Power of Five", "Five teenagers against an ancient evil. By the author of Alex Rider, but scarier.", { note: "Horror and deaths. The later ones suit Year 9 and up." }],
+    // 13 to 15
+    ["series", 13, "Discworld: Death", "Death is a tall, polite skeleton who likes cats. Start with Mort, where he takes on an apprentice.", { about: 1, note: "Rude jokes, drinking and lots of dying, mostly played for laughs.", set: "Discworld" }],
+    ["series", 13, "Discworld: The Witches", "Granny Weatherwax, Nanny Ogg and fairy tales gone wrong. Start with Wyrd Sisters if Equal Rites feels slow.", { about: 1, note: "Nanny Ogg's jokes are very rude.", set: "Discworld" }],
+    ["series", 13, "Discworld: Rincewind and the Wizards", "The worst wizard in the world, always running away. The first two are the first Discworld books, and sillier than the rest.", { about: 1, note: "Rude jokes, and some jokes about other countries that feel dated.", set: "Discworld" }],
+    ["series", 13, "Discworld: Moist von Lipwig", "A charming crook is made to run the post office, then the bank, then the railway.", { about: 1, note: "Some murders and a few rude jokes.", set: "Discworld" }],
+    ["series", 13, "Tiffany Aching, books 4 and 5", "Tiffany is nearly grown up, and the stories are too.", { note: "Darker. Book 4 opens with a girl badly beaten by her father, and in book 5 someone they love dies.", set: "Discworld" }],
+    ["series", 14, "Discworld: The City Watch", "Tired policemen solve crimes in a mad city. Many people's favourite Discworld books. Start with Guards! Guards!", { about: 1, note: "Murder, drinking and rude jokes. Night Watch is the darkest, with torture.", set: "Discworld" }],
+    ["series", 14, "Discworld: Books that stand alone", "Read these in any order. Small Gods is about religion, The Truth is about newspapers, and Monstrous Regiment is about war.", { about: 1, note: "Small Gods has torture. Monstrous Regiment has war, and hints of abuse.", set: "Discworld" }],
+    ["series", 13, "The Lord of the Rings", "The big one. A small person has to destroy a terrible ring.", { note: "Long and slow in places, with big battles.", set: "Middle-earth" }],
+    ["series", 13, "His Dark Materials", "Philip Pullman. A girl, her animal spirit and an armoured bear.", { note: "Violent, and critical of the church. Children are harmed and people they love die. The Book of Dust books are for older teens." }],
+    ["series", 13, "Earthsea", "Ursula K. Le Guin. A young wizard has to face his own shadow.", { note: "Tehanu, the fourth, is about a badly abused child, and is for older teens." }],
+    ["series", 13, "The Inheritance Cycle (Eragon)", "A farm boy hatches a dragon.", { note: "Lots of battle violence." }],
+    ["series", 13, "The Old Kingdom (Sabriel)", "Garth Nix. A girl uses bells to send the dead back.", { note: "Creepy, and some mature moments.", set: "Australian" }],
+    ["series", 13, "Obernewtyn", "Isobelle Carmody. Teens with powers hide from cruel rulers, long after a nuclear war.", { note: "The last ones are very long, and suit Year 9 and up.", set: "Australian" }],
+    ["series", 13, "Divergent", "A city splits everyone into five groups, and Tris doesn't fit.", { note: "Violence, deaths and a suicide." }],
+    ["series", 13, "The Maze Runner", "Boys wake up in a maze with no memory.", { note: "Violent, with a lot of deaths." }],
+    ["series", 13, "CHERUB", "Teenagers work as real spies, because nobody suspects them. Good for teens who don't like reading.", { note: "Violence, swearing, drugs and teenage drinking." }],
+    ["series", 13, "The Aurora Cycle", "Amie Kaufman and Jay Kristoff. A misfit space crew and a girl who's been asleep for 200 years.", { note: "Space battles, deaths and some rude jokes.", set: "Australian" }],
+    ["series", 13, "The Inheritance Games", "A girl inherits a billionaire's fortune, and a house full of puzzles.", { about: 1 }],
+    ["series", 14, "Miss Peregrine's Peculiar Children", "Children with strange powers, told with real old photos.", { note: "Creepy monsters, and his grandfather is killed at the start." }],
+    ["series", 14, "Inkheart", "A father can read characters out of books and into real life.", { note: "Cruel villains. They get darker." }],
+    ["series", 14, "The Mortal Instruments", "Teenage demon hunters in New York.", { note: "Violence and romance, with more sexual content later on." }],
+    ["series", 14, "Twilight", "A girl falls in love with a vampire.", { note: "He watches her sleep and she gives up a lot for him. Ask if that's love or control. The fourth has sex and a bloody birth." }],
+    ["series", 14, "The Hunger Games", "Teenagers are forced to fight on TV until one is left.", { note: "Many teenagers are killed." }],
+    ["series", 14, "Tomorrow, When the War Began", "John Marsden. Friends come back from camping to find Australia invaded.", { note: "War, killing, some sex and swearing.", set: "Australian" }],
+    ["series", 14, "Mortal Engines", "Cities on wheels hunt each other down.", { note: "Lots of people die, including main characters." }],
+    ["series", 14, "Uglies", "At 16 everyone gets an operation to be beautiful. Tally isn't sure she wants it.", { note: "Good for talking about looks. There's some self-harm in the third." }],
+    ["series", 14, "Scythe", "Nobody dies any more, so some people are chosen to kill.", { note: "Lots of killing, and suicide comes up." }],
+    ["series", 14, "The Illuminae Files", "Two teens in a space disaster, told in emails, files and chat logs.", { note: "Graphic violence.", set: "Australian" }],
+    ["series", 14, "Heartstopper", "A comic about two boys who fall in love. Warm and easy to read.", { note: "Covers coming out, bullying, an eating disorder and self-harm. The last two have some sexual content." }],
+    ["series", 14, "A Good Girl's Guide to Murder", "A schoolgirl reopens a murder case for her school project.", { note: "Drugs, sexual assault and murder. The third is much darker." }],
+    ["series", 14, "One of Us Is Lying", "Five teens go into detention and one dies.", { note: "Suicide, drugs and some sex." }],
+    ["series", 14, "Six of Crows", "A gang of teenage thieves plans an impossible robbery.", { note: "Graphic violence, and characters who have been abused or trafficked." }],
+    ["series", 14, "The Hitchhiker's Guide to the Galaxy", "Earth is destroyed, and it gets sillier from there. Great for Discworld fans.", { note: "Drinking and some rude jokes." }],
+    ["story", 13, "The Outsiders", "Two gangs of teenagers, and a boy caught in the middle.", { note: "Fighting and a stabbing. Three teenagers die, and one of them wants the police to shoot him." }],
+    ["story", 13, "The Adventures of Sherlock Holmes", "Twelve short mysteries. Easy to dip into."],
+    ["story", 14, "A Monster Calls", "A boy's mum has cancer, and a monster comes to tell him stories.", { note: "His mum dies. Keep tissues handy." }],
+    ["story", 14, "Nation", "Terry Pratchett, but not Discworld. Two teens rebuild after a giant wave.", { note: "It starts with a whole village dying." }],
+    ["story", 14, "Looking for Alibrandi", "Melina Marchetta. Josie's last year of school, her Italian family and the father she's never met.", { note: "A friend dies by suicide.", set: "Australian" }],
+    ["story", 14, "Does My Head Look Big in This?", "Randa Abdel-Fattah. A Melbourne teenager decides to wear a headscarf.", { note: "Some strong language and racism.", set: "Australian" }],
+    ["story", 14, "The Bone Sparrow", "Zana Fraillon. A Rohingya boy born in an Australian detention centre.", { note: "Sad, with some violence.", set: "Australian" }],
+    ["story", 14, "The Book Thief", "Markus Zusak. A girl in Nazi Germany steals books. Told by Death.", { note: "Many people die at the end.", set: "Australian" }],
+    ["story", 14, "The Hate U Give", "A girl sees police shoot her unarmed friend.", { note: "Violence, drugs and swearing." }],
+    ["story", 14, "The Fault in Our Stars", "Two teenagers with cancer fall in love.", { note: "Very sad, with one sex scene." }],
+    ["story", 14, "To Kill a Mockingbird", "A lawyer defends an innocent Black man in the 1930s.", { note: "Racist language and a rape trial." }],
+    ["story", 14, "Animal Farm", "Animals take over their farm, and the pigs take over the animals. Short, and good to argue about."],
+    ["story", 15, "Catching Teller Crow", "Two Aboriginal girls, a ghost and a mystery. Short and powerful.", { note: "Violence and abuse, told indirectly.", set: "Australian" }],
+    ["story", 15, "Lord of the Flies", "Schoolboys stranded on an island turn on each other.", { note: "Children kill children." }],
+    ["true", 13, "I Am Malala", "A girl is shot for going to school, and keeps fighting for girls to learn.", { note: "Has violence and terrorism." }],
+    ["true", 13, "The Diary of a Young Girl", "Anne Frank's diary, written while hiding from the Nazis.", { note: "Tell them first what happened to her." }],
+    ["true", 14, "Maus", "A comic about the author's father surviving the Holocaust.", { note: "Shows killings, and his mother's suicide." }],
+    ["true", 14, "Going Solo", "What Roald Dahl did next: Africa, then flying planes in World War II.", { note: "War deaths, and old-fashioned views of Africa.", set: "Roald Dahl" }],
+    ["story", 15, "Good Omens", "Terry Pratchett and Neil Gaiman. An angel and a demon try to stop the end of the world.", { about: 1, note: "Swearing, sex jokes and jokes about religion." }],
+    // 16 to 18
+    ["series", 16, "Dune", "Families fight over a desert planet. Big and complicated. The first one works on its own.", { note: "Violence and drug use. The later ones have more sexual content." }],
+    ["story", 16, "1984", "A man tries to think for himself while the government watches.", { note: "Torture and some sex." }],
+    ["story", 16, "Frankenstein", "Mary Shelley. A scientist makes a creature and runs away from it.", { note: "Slow old-fashioned language." }],
+    ["story", 16, "Dracula", "Told in letters and diaries. Still creepy.", { note: "Violent, and sexier than you might remember." }],
+    ["story", 16, "Pride and Prejudice", "Jane Austen. Sharp, funny and romantic.", { note: "The old language takes a chapter or two to get used to." }],
+    ["story", 16, "Jane Eyre", "A mistreated girl grows up, finds work in a strange house, and finds love.", { note: "Children are neglected and abused at the start." }],
+    ["story", 16, "Wuthering Heights", "A stormy, unhappy love story on the moors.", { note: "People are cruel to each other all the way through." }],
+    ["story", 16, "Jasper Jones", "Craig Silvey. A boy in a 1960s mining town is shown a terrible secret.", { note: "A girl's death, racism, abuse and swearing.", set: "Australian" }],
+    ["story", 16, "The Messenger", "Markus Zusak. A young taxi driver gets playing cards telling him who to help.", { note: "Swearing, violence and a rape.", set: "Australian" }],
+    ["story", 16, "The Martian", "An astronaut left on Mars has to grow his own food. Funny, with real science.", { about: 1, note: "A lot of swearing." }],
+    ["story", 17, "The Handmaid's Tale", "Margaret Atwood. Women lose every right they had.", { note: "Rape and executions." }],
+    ["true", 16, "Growing Up Aboriginal in Australia", "Fifty short true stories, collected by Anita Heiss. Easy to dip into.", { note: "Racism, and some hard childhoods.", set: "Australian" }],
+    ["true", 16, "Persepolis", "A comic about growing up in Iran during the revolution and a war.", { about: 1, note: "Torture, war, drugs and swearing." }],
+    ["true", 16, "Born a Crime", "Trevor Noah grows up in South Africa when his parents' marriage was against the law. Very funny.", { about: 1, note: "Swearing and violence at home. There's a gentler version for younger readers, from about 12." }]
   ];
+  // Every book in each series, in reading order. Lists checked against publishers, the NSW reading list and Wikipedia, December 2026.
+  const BOOKS = {
+    "Real Pigeons": { "In order": ["Real Pigeons Fight Crime", "Real Pigeons Eat Danger", "Real Pigeons Nest Hard", "Real Pigeons Splash Back", "Real Pigeons Peck Punches", "Real Pigeons Get Bready", "Real Pigeons Flex Feathers", "Real Pigeons Spy High", "Real Pigeons Duck Trouble", "Real Pigeons Stay Coo"] },
+    "Ninja Kid": { "The first ten, in order": ["From Nerd to Ninja", "Flying Ninja!", "Ninja Switch", "Amazing Ninja", "Ninja Clones", "Ninja Giants", "Ninja Toys!", "Ninja Dogs", "Ninja Fish", "Ninja Heroes!"] },
+    "Just Tricking! and the Just books": { "Any order": ["Just Tricking!", "Just Annoying!", "Just Stupid!", "Just Crazy!", "Just Disgusting!", "Just Shocking!", "Just Macbeth!", "Just Doomed!"] },
+    "Wolf Girl": { "The first nine, in order": ["Into the Wild", "The Great Escape", "The Secret Cave", "The Traitor", "Across the Sea", "Animal Train", "Crash Course", "Welcome to Paradise", "Sink or Swim"] },
+    "The Baby-Sitters Club comics": { "The first eleven, in order": ["Kristy's Great Idea", "The Truth About Stacey", "Mary Anne Saves the Day", "Claudia and Mean Janine", "Dawn and the Impossible Three", "Kristy's Big Day", "Boy-Crazy Stacey", "Logan Likes Mary Anne!", "Claudia and the New Girl", "Kristy and the Snobs", "Good-bye Stacey, Good-bye"] },
+    "Tintin": { "In order": ["Tintin in America", "Cigars of the Pharaoh", "The Blue Lotus", "The Broken Ear", "The Black Island", "King Ottokar's Sceptre", "The Crab with the Golden Claws", "The Shooting Star", "The Secret of the Unicorn", "Red Rackham's Treasure", "The Seven Crystal Balls", "Prisoners of the Sun", "Land of Black Gold", "Destination Moon", "Explorers on the Moon", "The Calculus Affair", "The Red Sea Sharks", "Tintin in Tibet", "The Castafiore Emerald", "Flight 714", "Tintin and the Picaros"] },
+    "Asterix": { "The first 24, by the original authors": ["Asterix the Gaul", "Asterix and the Golden Sickle", "Asterix and the Goths", "Asterix the Gladiator", "Asterix and the Banquet", "Asterix and Cleopatra", "Asterix and the Big Fight", "Asterix in Britain", "Asterix and the Normans", "Asterix the Legionary", "Asterix and the Chieftain's Shield", "Asterix at the Olympic Games", "Asterix and the Cauldron", "Asterix in Spain", "Asterix and the Roman Agent", "Asterix in Switzerland", "The Mansions of the Gods", "Asterix and the Laurel Wreath", "Asterix and the Soothsayer", "Asterix in Corsica", "Asterix and Caesar's Gift", "Asterix and the Great Crossing", "Obelix and Co.", "Asterix in Belgium"], "Later ones": ["Asterix and the Great Divide", "Asterix and the Black Gold", "Asterix and Son", "Asterix and the Magic Carpet", "Asterix and the Secret Weapon", "Asterix and Obelix All at Sea", "Asterix and the Actress", "Asterix and the Class Act", "Asterix and the Falling Sky", "Asterix and Obelix's Birthday", "Asterix and the Picts", "Asterix and the Missing Scroll", "Asterix and the Chariot Race", "Asterix and the Chieftain's Daughter", "Asterix and the Griffin", "Asterix and the White Iris", "Asterix in Lusitania"] },
+    "Goosebumps": { "The first ten, any order (there are dozens more)": ["Welcome to Dead House", "Stay Out of the Basement", "Monster Blood", "Say Cheese and Die!", "The Curse of the Mummy's Tomb", "Let's Get Invisible!", "Night of the Living Dummy", "The Girl Who Cried Monster", "Welcome to Camp Nightmare", "The Ghost Next Door"] },
+    "The Nome Trilogy (Truckers)": { "In order": ["Truckers", "Diggers", "Wings"] },
+    "The Johnny Maxwell books": { "In order": ["Only You Can Save Mankind", "Johnny and the Dead", "Johnny and the Bomb"] },
+    "Murder Most Unladylike": { "In order": ["Murder Most Unladylike", "Arsenic for Tea", "First Class Murder", "Jolly Foul Play", "Mistletoe and Murder", "A Spoonful of Murder", "Death in the Spotlight", "Top Marks for Murder", "Death Sets Sail"], "Short stories": ["Cream Buns and Crime", "Once Upon a Crime"] },
+    "The Mysterious Benedict Society": { "In order": ["The Mysterious Benedict Society", "The Perilous Journey", "The Prisoner's Dilemma", "The Riddle of Ages"] },
+    "Amulet": { "In order": ["The Stonekeeper", "The Stonekeeper's Curse", "The Cloud Searchers", "The Last Council", "Prince of the Elves", "Escape from Lucien", "Firelight", "Supernova", "Waverider"] },
+    "Dragonkeeper": { "First three": ["Dragonkeeper", "Garden of the Purple Dragon", "Dragon Moon"], "Next three": ["Blood Brothers", "Shadow Sister", "Bronze Bird Tower"], "What happened before": ["Dragon Dawn"] },
+    "Anne of Green Gables": { "In order of the story": ["Anne of Green Gables", "Anne of Avonlea", "Anne of the Island", "Anne of Windy Poplars", "Anne's House of Dreams", "Anne of Ingleside", "Rainbow Valley", "Rilla of Ingleside"] },
+    "Friday Barnes": { "The first four, in order (there are more than ten)": ["Girl Detective", "Under Suspicion", "Big Trouble", "No Rules"] },
+    "The Bartimaeus books": { "In order": ["The Amulet of Samarkand", "The Golem's Eye", "Ptolemy's Gate"], "What happened before": ["The Ring of Solomon"] },
+    "The Keys to the Kingdom": { "In order": ["Mister Monday", "Grim Tuesday", "Drowned Wednesday", "Sir Thursday", "Lady Friday", "Superior Saturday", "Lord Sunday"] },
+    "Conspiracy 365": { "In order": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "What happened next": ["Revenge", "Malice", "Missing", "Hunted", "Endgame"] },
+    "Chronicles of Ancient Darkness": { "In order": ["Wolf Brother", "Spirit Walker", "Soul Eater", "Outcast", "Oath Breaker", "Ghost Hunter"], "Later": ["Viper's Daughter", "Skin Taker", "Wolfbane"] },
+    "Enola Holmes": { "In order": ["The Case of the Missing Marquess", "The Case of the Left-Handed Lady", "The Case of the Bizarre Bouquets", "The Case of the Peculiar Pink Fan", "The Case of the Cryptic Crinoline", "The Case of the Gypsy Goodbye"], "Later": ["Enola Holmes and the Black Barouche", "Enola Holmes and the Elegant Escapade", "Enola Holmes and the Mark of the Mongoose", "Enola Holmes and the Clanging Coffin"] },
+    "The Kane Chronicles": { "In order": ["The Red Pyramid", "The Throne of Fire", "The Serpent's Shadow"] },
+    "The Lunar Chronicles": { "In order": ["Cinder", "Scarlet", "Cress", "Fairest", "Winter", "Stars Above"] },
+    "The Power of Five": { "In order": ["Raven's Gate", "Evil Star", "Nightrise", "Necropolis", "Oblivion"] },
+    "CHERUB": { "First twelve, in order": ["The Recruit", "Class A", "Maximum Security", "The Killing", "Divine Madness", "Man vs Beast", "The Fall", "Mad Dogs", "The Sleepwalker", "The General", "Brigands M.C.", "Shadow Wave"], "Next five": ["People's Republic", "Guardian Angel", "Black Friday", "Lone Wolf", "New Guard"] },
+    "The Aurora Cycle": { "In order": ["Aurora Rising", "Aurora Burning", "Aurora's End"] },
+    "The Inheritance Games": { "In order": ["The Inheritance Games", "The Hawthorne Legacy", "The Final Gambit"], "Short stories": ["Games Untold"] },
+    "Miss Peregrine's Peculiar Children": { "In order": ["Miss Peregrine's Home for Peculiar Children", "Hollow City", "Library of Souls", "A Map of Days", "The Conference of the Birds", "The Desolations of Devil's Acre"] },
+    "Inkheart": { "In order": ["Inkheart", "Inkspell", "Inkdeath", "The Colour of Revenge"] },
+    "The Mortal Instruments": { "In order": ["City of Bones", "City of Ashes", "City of Glass", "City of Fallen Angels", "City of Lost Souls", "City of Heavenly Fire"], "Set earlier: The Infernal Devices": ["Clockwork Angel", "Clockwork Prince", "Clockwork Princess"] },
+    "Twilight": { "In order": ["Twilight", "New Moon", "Eclipse", "Breaking Dawn"], "Told by Edward": ["Midnight Sun"] },
+    "The Bluey books": { "Some to look for, any order (there are many more)": ["The Beach", "The Creek", "Fruit Bat", "Grannies", "Bob Bilby", "The Pool", "Mum School", "My Dad Is Awesome", "My Mum Is the Best", "Verandah Santa"] },
+    "Pig the Pug": { "Any order": ["Pig the Pug", "Pig the Fibber", "Pig the Winner", "Pig the Elf", "Pig the Star", "Pig the Grub", "Pig the Tourist", "Pig the Slob", "Pig the Monster", "Pig the Rebel"] },
+    "Captain Underpants": { "In order (each title starts with Captain Underpants)": ["The Adventures of Captain Underpants", "The Attack of the Talking Toilets", "The Invasion of the Incredibly Naughty Cafeteria Ladies from Outer Space", "The Perilous Plot of Professor Poopypants", "The Wrath of the Wicked Wedgie Woman", "The Big, Bad Battle of the Bionic Booger Boy, Part 1", "The Big, Bad Battle of the Bionic Booger Boy, Part 2", "The Preposterous Plight of the Purple Potty People", "The Terrifying Return of Tippy Tinkletrousers", "The Revolting Revenge of the Radioactive Robo-Boxers", "The Tyrannical Retaliation of the Turbo Toilet 2000", "The Sensational Saga of Sir Stinks-A-Lot"] },
+    "Dog Man": { "In order": ["Dog Man", "Unleashed", "A Tale of Two Kitties", "Dog Man and Cat Kid", "Lord of the Fleas", "Brawl of the Wild", "For Whom the Ball Rolls", "Fetch-22", "Grime and Punishment", "Mothering Heights", "Twenty Thousand Fleas Under the Sea", "The Scarlet Shedder", "Big Jim Begins", "Big Jim Believes", "A Sprinkle in Time"] },
+    "The Spiderwick Chronicles": { "In order": ["The Field Guide", "The Seeing Stone", "Lucinda's Secret", "The Ironwood Tree", "The Wrath of Mulgarath"], "Next: Beyond the Spiderwick Chronicles": ["The Nixie's Song", "A Giant Problem", "The Wyrm King"] },
+    "The Faraway Tree": { "In order": ["The Enchanted Wood", "The Magic Faraway Tree", "The Folk of the Faraway Tree"], "Mostly pictures": ["Up the Faraway Tree"] },
+    "The Worst Witch": { "In order": ["The Worst Witch", "The Worst Witch Strikes Again", "A Bad Spell for the Worst Witch", "The Worst Witch All at Sea", "The Worst Witch Saves the Day", "The Worst Witch to the Rescue", "The Worst Witch and the Wishing Star", "First Prize for the Worst Witch"] },
+    "The Wild Robot": { "In order": ["The Wild Robot", "The Wild Robot Escapes", "The Wild Robot Protects"], "Picture book for little ones": ["The Wild Robot on the Island"] },
+    "Diary of a Wimpy Kid": { "In order": ["Diary of a Wimpy Kid", "Rodrick Rules", "The Last Straw", "Dog Days", "The Ugly Truth", "Cabin Fever", "The Third Wheel", "Hard Luck", "The Long Haul", "Old School", "Double Down", "The Getaway", "The Meltdown", "Wrecking Ball", "The Deep End", "Big Shot", "Diper Överlöde", "No Brainer", "Hot Mess", "Partypooper", "Fight or Flight"] },
+    "A Series of Unfortunate Events": { "In order": ["The Bad Beginning", "The Reptile Room", "The Wide Window", "The Miserable Mill", "The Austere Academy", "The Ersatz Elevator", "The Vile Village", "The Hostile Hospital", "The Carnivorous Carnival", "The Slippery Slope", "The Grim Grotto", "The Penultimate Peril", "The End"] },
+    "Warriors": { "1. The Prophecies Begin": ["Into the Wild", "Fire and Ice", "Forest of Secrets", "Rising Storm", "A Dangerous Path", "The Darkest Hour"], "2. The New Prophecy": ["Midnight", "Moonrise", "Dawn", "Starlight", "Twilight", "Sunset"], "3. Power of Three": ["The Sight", "Dark River", "Outcast", "Eclipse", "Long Shadows", "Sunrise"], "4. Omen of the Stars": ["The Fourth Apprentice", "Fading Echoes", "Night Whispers", "Sign of the Moon", "The Forgotten Warrior", "The Last Hope"], "5. Dawn of the Clans": ["The Sun Trail", "Thunder Rising", "The First Battle", "The Blazing Star", "A Forest Divided", "Path of Stars"], "6. A Vision of Shadows": ["The Apprentice's Quest", "Thunder and Shadow", "Shattered Sky", "Darkest Night", "River of Fire", "The Raging Storm"] },
+    "Artemis Fowl": { "In order": ["Artemis Fowl", "The Arctic Incident", "The Eternity Code", "The Opal Deception", "The Lost Colony", "The Time Paradox", "The Atlantis Complex", "The Last Guardian"], "Next: The Fowl Twins": ["The Fowl Twins", "Deny All Charges", "Get What They Deserve"] },
+    "Keeper of the Lost Cities": { "In order": ["Keeper of the Lost Cities", "Exile", "Everblaze", "Neverseen", "Lodestar", "Nightfall", "Flashback", "Legacy", "Unlocked", "Stellarlune", "Unravelled"] },
+    "Parvana": { "In order": ["Parvana", "Parvana's Journey", "Shauzia (also called Mud City)", "Parvana's Promise (also called My Name Is Parvana)", "One More Mountain"] },
+    "Hairy Maclary": { "Any order": ["Hairy Maclary from Donaldson's Dairy", "Hairy Maclary's Bone", "Hairy Maclary Scattercat", "Hairy Maclary's Caterwaul Caper", "Hairy Maclary's Rumpus at the Vet", "Hairy Maclary's Showbusiness", "Hairy Maclary, Sit", "Hairy Maclary and Zachary Quack", "Hairy Maclary, Shoo", "Hairy Maclary's Hat Tricks"], "His friends": ["Slinky Malinki", "Slinky Malinki, Open the Door", "Slinky Malinki Catflaps", "Slinky Malinki's Christmas Crackers", "Schnitzel von Krumm's Basketwork", "Schnitzel von Krumm Forget-Me-Not", "Schnitzel von Krumm, Dogs Never Climb Trees", "Scarface Claw"] },
+    "Elephant & Piggie": { "Any order": ["Today I Will Fly!", "My Friend Is Sad", "I Am Invited to a Party!", "There Is a Bird on Your Head!", "I Love My New Toy!", "I Will Surprise My Friend!", "Are You Ready to Play Outside?", "Watch Me Throw the Ball!", "Elephants Cannot Dance!", "Pigs Make Me Sneeze!", "I Am Going!", "Can I Play Too?", "We Are in a Book!", "I Broke My Trunk!", "Should I Share My Ice Cream?", "Happy Pig Day!", "Listen to My Trumpet!", "Let's Go for a Drive!", "A Big Guy Took My Ball!", "I'm a Frog!", "My New Friend Is So Fun!", "Waiting Is Not Easy!", "I Will Take a Nap!", "I Really Like Slop!", "The Thank You Book"] },
+    "Tashi": { "Any order, but start with Tashi": ["Tashi", "Tashi and the Giants", "Tashi and the Ghosts", "Tashi and the Genie", "Tashi and the Baba Yaga", "Tashi and the Demons", "Tashi and the Big Stinker", "Tashi and the Dancing Shoes", "Tashi and the Haunted House", "Tashi and the Royal Tomb", "Tashi Lost in the City", "Tashi and the Forbidden Room", "Tashi and the Stolen Bus", "Tashi and the Mixed-Up Monster", "Tashi and the Phoenix", "Tashi and the Golem"], "Later picture books": ["Once Tashi Met a Dragon", "There Once Was a Boy Called Tashi", "Tashi and the Stolen Forest", "Tashi and the Wicked Magician"] },
+    "Billie B Brown": { "Any order": ["The Bad Butterfly", "The Soccer Star", "The Midnight Feast", "The Second-Best Friend", "The Extra Special Helper", "The Beautiful Haircut", "The Perfect Present", "The Secret Message", "The Big Sister", "The Birthday Mix-Up", "The Little Lie", "The Best Project", "The Spotty Holiday", "The Cutest Pet Ever", "The Copycat Kid", "The Pocket Money Blues", "The Deep End", "The Night Fright", "The Missing Tooth", "The Bully Buster"], "Mysteries, a bit harder": ["Spooky House", "Code Breakers", "Playground Detectives", "Strawberry Thief", "Stolen Stash", "Treasure Hunt"] },
+    "Hey Jack!": { "Any order": ["The Crazy Cousins", "The Scary Solo", "The Winning Goal", "The Robot Blues", "The Worry Monsters", "The New Friend", "The Worst Sleepover", "The Circus Lesson", "The Bumpy Ride", "The Top Team", "The Playground Problem", "The Best Party Ever", "The Bravest Kid", "The Big Adventure", "The Toy Sale", "The Extra Special Group", "The Star of the Week", "The Other Teacher", "The Party Invite", "The Lost Reindeer"], "More": ["The Backyard Mystery", "The Big Mess", "The Class Party", "The Fire Truck", "The Special Guest"] },
+    "The Treehouse books": { "In order": ["The 13-Storey Treehouse", "The 26-Storey Treehouse", "The 39-Storey Treehouse", "The 52-Storey Treehouse", "The 65-Storey Treehouse", "The 78-Storey Treehouse", "The 91-Storey Treehouse", "The 104-Storey Treehouse", "The 117-Storey Treehouse", "The 130-Storey Treehouse", "The 143-Storey Treehouse", "The 156-Storey Treehouse", "The 169-Storey Treehouse"] },
+    "WeirDo": { "The first 19, in order": ["WeirDo", "Even Weirder", "Extra Weird", "Super Weird", "Totally Weird", "Crazy Weird", "Mega Weird", "Really Weird", "Spooky Weird", "Messy Weird", "Splashy Weird", "Hopping Weird", "Weirdomania", "Vote Weirdo", "Planet Weird", "Tasty Weird", "Spinning Weird", "Weird History", "Cheesy Weird"] },
+    "The Bad Guys": { "In order": ["The Bad Guys", "Mission Unpluckable", "The Furball Strikes Back", "Attack of the Zittens", "Intergalactic Gas", "Alien vs Bad Guys", "Do-You-Think-He-Saurus?!", "Superbad", "The Big Bad Wolf", "The Baddest Day Ever", "Dawn of the Underlord", "The One?!", "Cut to the Chase", "They're Bee-hind You!", "Open Wide and Say Arrrgh!", "The Others?!", "Let the Games Begin!", "Look Who's Talking!", "The Serpent and the Beast", "One Last Thing"] },
+    "Zac Power": { "Any order": ["Poison Island", "Deep Waters", "Mind Games", "Frozen Fear", "Tomb of Doom", "Night Raid", "Lunar Strike", "Sudden Drop", "Blockbuster", "Shockwave", "High Risk", "Undercover", "Sky High", "Volcanic Panic", "Boot Camp", "Swamp Race", "Thrill Ride", "Horror House", "Close Shave", "Shipwreck", "Overdrive", "River Rampage", "Foul Play", "Fossil Fury", "Shock Music", "Ultimate Mission"], "Easier ones for ages 5 to 7": ["Zac Power Test Drive: Zac's Moon Trip", "Zac Power Test Drive: Zac's Wild Rescue", "Zac Power Test Drive: Zac's Icy Pole", "Zac Power Test Drive: Zac's Sticky Fix", "Zac Power Test Drive: Zac's Freaky Frogs", "Zac Power Test Drive: Zac's Ski Mission", "Zac Power Test Drive: Zac's Bank Bust", "Zac Power Test Drive: Zac's Shark Attack", "Zac Power Test Drive: Zac's Power On", "Zac Power Test Drive: Zac's Water World", "Zac Power Test Drive: Zac's Rocket Launch", "Zac Power Test Drive: Zac's Skate Break", "Zac Power Test Drive: Zac's Double Dare", "Zac Power Test Drive: Zac's Quicksand", "Zac Power Test Drive: Zac's High Dive", "Zac Power Test Drive: Zac's Space Race", "Zac Power Spy Camp: Zac Blasts Off", "Zac Power Spy Camp: Zac Strikes Out", "Zac Power Spy Camp: Zac Cracks Down", "Zac Power Spy Camp: Zac Climbs High", "Zac Power Spy Camp: Zac Runs Wild", "Zac Power Spy Camp: Zac Wipes Out", "Zac Power Spy Camp: Zac Jets On", "Zac Power Spy Camp: Zac Heats Up"], "Zac Power Extreme Mission": ["Dark Tower", "Ice Patrol", "Sand Storm", "Water Blaster"] },
+    "The Secret Seven": { "In order": ["The Secret Seven", "Secret Seven Adventure", "Well Done, Secret Seven", "Secret Seven on the Trail", "Go Ahead, Secret Seven", "Good Work, Secret Seven", "Secret Seven Win Through", "Three Cheers, Secret Seven", "Secret Seven Mystery", "Puzzle for the Secret Seven", "Secret Seven Fireworks", "Good Old Secret Seven", "Shock for the Secret Seven", "Look Out, Secret Seven", "Fun for the Secret Seven"] },
+    "The Chronicles of Narnia": { "In the order they were written, which is a good way to start": ["The Lion, the Witch and the Wardrobe", "Prince Caspian", "The Voyage of the Dawn Treader", "The Silver Chair", "The Horse and His Boy", "The Magician's Nephew", "The Last Battle"] },
+    "Harry Potter, books 1 to 3": { "In order": ["The Philosopher's Stone", "The Chamber of Secrets", "The Prisoner of Azkaban"] },
+    "Harry Potter, books 4 to 6": { "In order": ["The Goblet of Fire", "The Order of the Phoenix", "The Half-Blood Prince"] },
+    "Harry Potter, book 7": { "The last one": ["The Deathly Hallows"] },
+    "Deltora Quest": { "1. Deltora Quest": ["The Forests of Silence", "The Lake of Tears", "City of the Rats", "The Shifting Sands", "Dread Mountain", "The Maze of the Beast", "The Valley of the Lost", "Return to Del"], "2. Deltora Shadowlands": ["Cavern of the Fear", "The Isle of Illusion", "The Shadowlands"], "3. Dragons of Deltora": ["Dragon's Nest", "Shadowgate", "Isle of the Dead", "The Sister of the South"], "4. Star of Deltora": ["Shadows of the Master", "Two Moons", "The Towers of Illica", "The Hungry Isle"], "Extras": ["The Deltora Book of Monsters", "Tales of Deltora", "Secrets of Deltora"] },
+    "Nevermoor": { "In order": ["The Trials of Morrigan Crow", "Wundersmith", "Hollowpox", "Silverborn"] },
+    "Percy Jackson": { "1. Percy Jackson, in order": ["The Lightning Thief", "The Sea of Monsters", "The Titan's Curse", "The Battle of the Labyrinth", "The Last Olympian"], "2. Heroes of Olympus": ["The Lost Hero", "The Son of Neptune", "The Mark of Athena", "The House of Hades", "The Blood of Olympus"], "3. The Trials of Apollo": ["The Hidden Oracle", "The Dark Prophecy", "The Burning Maze", "The Tyrant's Tomb", "The Tower of Nero"], "Newer books about Percy": ["The Chalice of the Gods", "Wrath of the Triple Goddess"] },
+    "Wings of Fire": { "Books 1 to 5": ["The Dragonet Prophecy", "The Lost Heir", "The Hidden Kingdom", "The Dark Secret", "The Brightest Night"], "Books 6 to 10": ["Moon Rising", "Winter Turning", "Escaping Peril", "Talons of Power", "Darkness of Dragons"], "Books 11 to 15": ["The Lost Continent", "The Hive Queen", "The Poison Jungle", "The Dangerous Gift", "The Flames of Hope"], "Book 16": ["The Hybrid Prince"] },
+    "The Famous Five": { "In order": ["Five on a Treasure Island", "Five Go Adventuring Again", "Five Run Away Together", "Five Go to Smuggler's Top", "Five Go Off in a Caravan", "Five on Kirrin Island Again", "Five Go Off to Camp", "Five Get into Trouble", "Five Fall into Adventure", "Five on a Hike Together", "Five Have a Wonderful Time", "Five Go Down to the Sea", "Five Go to Mystery Moor", "Five Have Plenty of Fun", "Five on a Secret Trail", "Five Go to Billycock Hill", "Five Get into a Fix", "Five on Finniston Farm", "Five Go to Demon's Rocks", "Five Have a Mystery to Solve", "Five Are Together Again"] },
+    "Rowan of Rin": { "In order": ["Rowan of Rin", "Rowan and the Travellers", "Rowan and the Keeper of the Crystal", "Rowan and the Zebak", "Rowan of the Bukshah"] },
+    "Ranger's Apprentice": { "In order": ["The Ruins of Gorlan", "The Burning Bridge", "The Icebound Land", "Oakleaf Bearers", "The Sorcerer in the North", "The Siege of Macindaw", "Erak's Ransom", "The Kings of Clonmel", "Halt's Peril", "The Emperor of Nihon-Ja", "The Lost Stories"], "Next: The Royal Ranger": ["A New Beginning", "The Red Fox Clan", "Duel at Araluen", "The Missing Prince", "Escape from Falaise", "Arazan's Wolves", "The Ambush at Sorato"], "Before it all: The Early Years": ["The Tournament at Gorlan", "The Battle of Hackham Heath"] },
+    "Brotherband": { "In order": ["The Outcasts", "The Invaders", "The Hunters", "Slaves of Socorro", "Scorpion Mountain", "The Ghostfaces", "The Caldera", "Return of the Temujai", "The Stern Chase"] },
+    "Alex Rider": { "In order": ["Stormbreaker", "Point Blanc", "Skeleton Key", "Eagle Strike", "Scorpia", "Ark Angel", "Snakehead", "Crocodile Tears", "Scorpia Rising", "Russian Roulette", "Never Say Die", "Secret Weapon", "Nightshade", "Nightshade Revenge"] },
+    "Skulduggery Pleasant": { "First nine": ["Skulduggery Pleasant", "Playing with Fire", "The Faceless Ones", "Dark Days", "Mortal Coil", "Death Bringer", "Kingdom of the Wicked", "Last Stand of Dead Men", "The Dying of the Light"], "Next six": ["Resurrection", "Midnight", "Bedlam", "Seasons of War", "Dead or Alive", "Until the End"], "Newest three": ["A Mind Full of Murder", "A Heart Full of Hatred", "A Soul Full of Shadows"] },
+    "Lockwood & Co.": { "In order": ["The Screaming Staircase", "The Whispering Skull", "The Hollow Boy", "The Creeping Shadow", "The Empty Grave"] },
+    "Once and the Felix books": { "In order": ["Once", "Then", "Now", "After", "Soon", "Maybe", "Always"] },
+    "Tiffany Aching, books 1 to 3": { "In order": ["The Wee Free Men", "A Hat Full of Sky", "Wintersmith"] },
+    "Tiffany Aching, books 4 and 5": { "In order": ["I Shall Wear Midnight", "The Shepherd's Crown"] },
+    "Discworld: Death": { "In order": ["Mort", "Reaper Man", "Soul Music", "Hogfather", "Thief of Time"] },
+    "Discworld: The Witches": { "In order": ["Equal Rites", "Wyrd Sisters", "Witches Abroad", "Lords and Ladies", "Maskerade", "Carpe Jugulum"] },
+    "Discworld: Rincewind and the Wizards": { "In order": ["The Colour of Magic", "The Light Fantastic", "Sourcery", "Eric", "Interesting Times", "The Last Continent", "The Last Hero", "Unseen Academicals"] },
+    "Discworld: Moist von Lipwig": { "In order": ["Going Postal", "Making Money", "Raising Steam"] },
+    "Discworld: The City Watch": { "In order": ["Guards! Guards!", "Men at Arms", "Feet of Clay", "Jingo", "The Fifth Elephant", "Night Watch", "Thud!", "Snuff"] },
+    "Discworld: Books that stand alone": { "Any order": ["Pyramids", "Moving Pictures", "Small Gods", "The Truth", "Monstrous Regiment"] },
+    "The Lord of the Rings": { "In order": ["The Fellowship of the Ring", "The Two Towers", "The Return of the King"] },
+    "His Dark Materials": { "In order": ["Northern Lights", "The Subtle Knife", "The Amber Spyglass"], "Later: The Book of Dust": ["La Belle Sauvage", "The Secret Commonwealth", "The Rose Field"] },
+    "Earthsea": { "In order": ["A Wizard of Earthsea", "The Tombs of Atuan", "The Farthest Shore", "Tehanu", "Tales from Earthsea", "The Other Wind"] },
+    "The Inheritance Cycle (Eragon)": { "In order": ["Eragon", "Eldest", "Brisingr", "Inheritance"], "Later": ["Murtagh"] },
+    "The Old Kingdom (Sabriel)": { "In order": ["Sabriel", "Lirael", "Abhorsen", "Clariel", "Goldenhand", "Terciel and Elinor"] },
+    "Obernewtyn": { "In order": ["Obernewtyn", "The Farseekers", "Ashling", "The Keeping Place", "The Stone Key", "The Sending", "The Red Queen"] },
+    "Divergent": { "In order": ["Divergent", "Insurgent", "Allegiant"] },
+    "The Maze Runner": { "In order": ["The Maze Runner", "The Scorch Trials", "The Death Cure"], "What happened before": ["The Kill Order", "The Fever Code"] },
+    "The Hunger Games": { "In order": ["The Hunger Games", "Catching Fire", "Mockingjay"], "What happened before": ["The Ballad of Songbirds and Snakes", "Sunrise on the Reaping"] },
+    "Tomorrow, When the War Began": { "In order": ["Tomorrow, When the War Began", "The Dead of the Night", "The Third Day, the Frost", "Darkness, Be My Friend", "Burning for Revenge", "The Night Is for Hunting", "The Other Side of Dawn"], "What Ellie did next: The Ellie Chronicles": ["While I Live", "Incurable", "Circle of Flight"] },
+    "Mortal Engines": { "In order": ["Mortal Engines", "Predator's Gold", "Infernal Devices", "A Darkling Plain"] },
+    "Uglies": { "In order": ["Uglies", "Pretties", "Specials", "Extras"] },
+    "Scythe": { "In order": ["Scythe", "Thunderhead", "The Toll"], "Short stories": ["Gleanings"] },
+    "The Illuminae Files": { "In order": ["Illuminae", "Gemina", "Obsidio"] },
+    "Heartstopper": { "In order": ["Volume 1", "Volume 2", "Volume 3", "Volume 4", "Volume 5", "Volume 6"] },
+    "A Good Girl's Guide to Murder": { "In order": ["A Good Girl's Guide to Murder", "Good Girl, Bad Blood", "As Good as Dead"] },
+    "One of Us Is Lying": { "In order": ["One of Us Is Lying", "One of Us Is Next", "One of Us Is Back"] },
+    "Six of Crows": { "In order": ["Six of Crows", "Crooked Kingdom"] },
+    "The Hitchhiker's Guide to the Galaxy": { "In order": ["The Hitchhiker's Guide to the Galaxy", "The Restaurant at the End of the Universe", "Life, the Universe and Everything", "So Long, and Thanks for All the Fish", "Mostly Harmless"] },
+    "Dune": { "In order": ["Dune", "Dune Messiah", "Children of Dune", "God Emperor of Dune", "Heretics of Dune", "Chapterhouse: Dune"] }
+  };
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const load = (list, kind) => list.map(([type, age, title, text, more]) => ({ kind, type, age, title, text, ...more }));
-  const picks = [...load(WATCH, "watch"), ...load(READ, "read")];
-  C.library = { types: TYPES, picks, sets: Object.entries(SETS).map(([title, [emoji, intro]]) => ({ id: slug(title), title, emoji, intro, picks: picks.filter(p => p.set === title) })) };
+  const picks = [...load(WATCH, "watch"), ...load(READ, "read").map(p => p.type === "series" && BOOKS[p.title] ? { ...p, books: BOOKS[p.title] } : p)];
+  C.bookTitles = p => Object.values(p.books || {}).flat();
+  C.library = { types: TYPES, picks, listed: Object.keys(BOOKS), sets: Object.entries(SETS).map(([title, [emoji, intro]]) => ({ id: slug(title), title, emoji, intro, picks: picks.filter(p => p.set === title) })) };
   C.pickAge = p => p.age ? `${p.about ? "about " : ""}${p.age}+` : "from birth";
 
   const link = {
@@ -218,6 +475,7 @@
     iview: { t: "ABC iview: ABC Kids (free)", url: "https://iview.abc.net.au/channel/abc4kids" },
     actf: y => ({ t: "ACTF: Australian kids' shows by school year", url: "https://education.actf.com.au/resources/year_level/" + y }),
     prc: { t: "NSW Premier's Reading Challenge book lists", url: "https://online.education.nsw.gov.au/prc/booklist/home.html" },
+    disc: { t: "Discworld reading lists (official)", url: "https://www.terrypratchettbooks.com/?p=1180" },
     ra: { t: "Reading Australia (books by year level)", url: "https://readingaustralia.com.au/resources" }
   };
   const ACCM = "Children and Media Australia", CSM = "Common Sense Media", PRC = "NSW Premier's Reading Challenge booklists 2026";
@@ -227,13 +485,13 @@
   // An age page: the titles whose age is inside its band, in the same three sections every time. `sections` is the plain-text copy search and the paths use.
   const page = (kind, id, from, to, emoji, blurb, talk, tip, links, sources) => {
     const mine = picks.filter(p => p.kind === kind && p.age >= from && p.age <= to);
-    const groups = Object.entries(TYPES[kind]).map(([type, name]) => [name, mine.filter(p => p.type === type)]).filter(g => g[1].length);
+    const groups = Object.entries(TYPES[kind]).map(([type, name]) => [name, mine.filter(p => p.type === type).sort((a, b) => a.age - b.age)]).filter(g => g[1].length);
     return card(id, `${from}–${to} years`, emoji, `What to ${kind}: ages ${from} to ${to}`, blurb, [...groups.map(([name, l]) => [name, l.map(say)]), ["Talk about it", talk]], tip, links, sources,
-      { shelf: { kind, from, to, groups }, related: [kind === "watch" ? "learn-shows-by-age" : "learn-books-by-age"] });
+      { stage: from > 12 ? "teens" : "kids", titles: mine.flatMap(C.bookTitles).join(". "), shelf: { kind, from, to, groups }, related: [kind === "watch" ? "learn-shows-by-age" : "learn-books-by-age"] });
   };
 
   C.situations.push(
-    card("learn-shows-by-age", "0–12 years", "📺", "Shows and movies: how to choose", "How much screen time, and how to tell if something suits your child.", [
+    card("learn-shows-by-age", "0–18 years", "📺", "Shows and movies: how to choose", "How much screen time, and how to tell if something suits your child.", [
       ["How to use the lists", [
         "Pick your child's age. Every page has shows for fun, shows that teach, and movies.",
         "A number like 5+ is where we'd start. It's never younger than the reviewers we found, and where they disagree we went with the older age.",
@@ -267,7 +525,7 @@
     ], "Watch one episode together this week and ask one question about it afterwards.",
       [link.move, link.esafety, link.accm, link.csm, link.classify, { t: "The Conversation: watching a scary movie with your child", url: "https://theconversation.com/how-to-watch-a-scary-movie-with-your-child-105973" }, { t: "University of Virginia: the SpongeBob study", url: "https://news.virginia.edu/node/128526" }, link.iview, { t: "GCompris (free learning games, 2–10)", url: "https://apps.kde.org/gcompris/" }, { t: "ScratchJr (coding, 5–7)", url: "https://www.media.mit.edu/projects/scratchjr/overview/" }],
       ["Australian 24-Hour Movement Guidelines", "eSafety Commissioner", ACCM, CSM, "Lillard & Peterson 2011, Pediatrics"],
-      { related: ["shows-2-4", "shows-5-6", "shows-7-9", "shows-10-12"], sets: "watch" }),
+      { related: ["shows-2-4", "shows-5-6", "shows-7-9", "shows-10-12", "shows-13-18"], sets: "watch" }),
 
     page("watch", "shows-2-4", 2, 4, "🧸", "Short, gentle shows. Up to an hour a day, and less is fine.",
       ["\"How did Bluey feel? How could you tell?\"", "\"Shall we play that game?\" Acting it out is the best bit."],
@@ -286,20 +544,28 @@
       ["\"Who had the power in that story? Did they use it well?\"", "\"Would that joke be OK now? Why?\"", "Watching beside them still matters at this age. It's an easy way to talk about hard things."],
       "Take turns choosing. They pick one week, you pick the next, and nobody groans.",
       [link.accm, link.csm, link.classify, link.actf("5-6")], [ACCM, CSM, "Australian Children's Television Foundation"]),
+    page("watch", "shows-13-18", 13, 18, "🎞️", "Good ones to watch together while they'll still let you.",
+      ["\"Would you have done the same?\"", "\"Is that how people your age really talk?\"", "Say what you think too. It works better as a chat than a quiz.", "If something was about suicide, self-harm or assault, ask how it sat with them. Kids Helpline is 1800 55 1800."],
+      "Let them pick a film for you this week, and put your phone away while it's on.",
+      [link.csm, link.accm, link.classify], [CSM, "Australian Classification", "ABC (BTN High)"]),
 
-    card("learn-books-by-age", "0–12 years", "📚", "Books: how to choose", "What kind of book suits each age, and where to find more.", [
+    card("learn-books-by-age", "0–18 years", "📚", "Books: how to choose", "What kind of book suits each age, and where to find more.", [
       ["What suits each age", [
         "0–2: board books, faces, animals, rhymes. Same book over and over is good.",
         "2–4: picture books with repetition and rhyme; simple non-fiction about their interests.",
         "4–6: picture books read aloud, plus decodable books for practice once school starts.",
         "6–8: first chapter books (short chapters, big print, pictures), early non-fiction series.",
         "8–10: series fiction, joke and fact books, longer chapter books. Series build reading volume and stamina.",
-        "10–12: longer novels and series, graphic novels, non-fiction, Australian classics."
+        "10–12: longer novels and series, graphic novels, non-fiction, Australian classics.",
+        "13–15: big series, true stories, and books about teenagers with real problems.",
+        "16–18: classics, and books written for adults. Comics and audiobooks still count."
       ]],
       ["How to use the lists", [
-        "Pick your child's age. Every page has picture books, stories or series, whichever suit that age.",
+        "Pick your child's age. Every page has picture books, series, stories or true stories, whichever suit that age.",
         "The age is about the story, not how hard the words are. Read it aloud if they can't manage it alone yet.",
-        "A number like 8+ is where we'd start. \"About 8+\" means we didn't find a reviewer's age, so it's our own judgement."
+        "A number like 8+ is where we'd start, from reviewers and the NSW school reading list. \"About 8+\" means neither gave us that age, so it's our own judgement.",
+        "Every series has a book list you can tap open. Most are complete. The very long ones say \"the first ten\" or \"some to look for\".",
+        "Teens will read ahead of these ages, and that's normal. The notes tell you what might come up, so you can talk about it."
       ]],
       ["Tips", [
         "Interest matters more than level. Books slightly below their level are fine for reading on their own.",
@@ -307,7 +573,7 @@
         "Your local library can order in a whole series."
       ]],
       ["Where to find more", [
-        "NSW Premier's Reading Challenge lists: over 8,000 books and hundreds of series, each tagged K–2, 3–4 or 5–6, with a short blurb. Any family can download them.",
+        "NSW Premier's Reading Challenge lists: more than 10,000 books and series for Kindergarten to Year 9 and up, each with a short blurb. Any family can download them.",
         "Reading Australia: Australian books chosen for each year from Foundation to Year 6.",
         "Speech Pathology Australia Book of the Year: shortlists by age (Birth–3, 3–5, 5–8, 8–10).",
         "Free open-licensed picture books online: Book Dash, StoryWeaver and African Storybook."
@@ -315,7 +581,7 @@
     ], "Download your child's Premier's Reading Challenge list and let them pick three series to try from the library.",
       [link.prc, link.ra, { t: "Speech Pathology Australia Book of the Year", url: "https://www.speechpathologyaustralia.org.au/Public/Public/About-Us/News-media-campaigns/Campaigns/BOTY.aspx" }, { t: "Book Dash (free picture books)", url: "https://bookdash.org/books/" }, link.csm],
       [PRC, "Reading Australia", CSM, "Speech Pathology Australia Book of the Year", "Book Dash (CC BY 4.0)"],
-      { related: ["books-0-4", "books-5-6", "books-7-9", "books-10-12"], sets: "read" }),
+      { related: ["books-0-4", "books-5-6", "books-7-9", "books-10-12", "books-13-15", "books-16-18"], sets: "read" }),
 
     page("read", "books-0-4", 0, 4, "🐛", "Rhymes, repetition and pictures to talk about. The same one again is fine.",
       ["\"Where's the sheep? What do you think happens next?\"", "Leave off the last word of a rhyme and let them fill it in."],
@@ -328,6 +594,12 @@
       "Read the first chapter aloud together, then leave the book on their bed.", [link.prc, link.ra, link.csm], [CSM, PRC, "Reading Australia"]),
     page("read", "books-10-12", 10, 12, "🗺️", "Longer adventures, and books about hard things.",
       ["\"Was there a character you didn't trust? Why?\"", "Read the same book as them, and swap thoughts at dinner."],
-      "Let them pick the next series, even if you'd have picked another.", [link.prc, link.ra, link.csm], [CSM, PRC, "Reading Australia"])
+      "Let them pick the next series, even if you'd have picked another.", [link.prc, link.ra, link.csm], [CSM, PRC, "Reading Australia"]),
+    page("read", "books-13-15", 13, 15, "🐢", "All of Discworld, the big teen series, and stories that stay with you.",
+      ["\"Who would you be in this world? Would you survive?\"", "Read the first one of their series yourself. It gives you something to talk about in the car.", "If a book covers self-harm, suicide or abuse, ask how it sat with them. Asking doesn't put the idea in their head."],
+      "Leave one of these somewhere they'll be bored, like the car or the bathroom, and say nothing.", [link.prc, link.ra, link.csm, link.disc], [CSM, PRC, "Reading Australia", "Discworld reading lists (terrypratchettbooks.com)"]),
+    page("read", "books-16-18", 16, 18, "🕯️", "Classics and grown-up books that are worth the effort.",
+      ["\"Did you agree with the ending?\"", "\"What would the writer say about today?\"", "Swap: they read one you loved, and you read one of theirs."],
+      "Ask them to pick your next book.", [link.prc, link.ra, link.csm], [CSM, PRC, "Reading Australia", "Allen & Unwin teachers' notes"])
   );
 })();

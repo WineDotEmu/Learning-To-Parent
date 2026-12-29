@@ -211,9 +211,10 @@
   const LIB = C.library, setById = id => LIB.sets.find(x => x.id === id);
   const pickItem = (p, inSet) => { const set = !inSet && LIB.sets.find(x => x.title === p.set); return `<li id="pick-${LIB.picks.indexOf(p)}"><div class="pick"><b>${esc(p.title)}</b><span class="pill learn">${C.pickAge(p)}</span></div>${esc(p.text)}
       ${p.teaches ? `<small>🎓 <b>Teaches:</b> ${esc(p.teaches)}</small>` : ""}${p.note || p.until ? `<small>👀 <b>Know first:</b> ${p.until ? `Watch together until ${p.until}. ` : ""}${esc(p.note || "")}</small>` : ""}
+      ${p.books ? `<details class="books"${inSet && C.library.sets.find(x => x.title === p.set).picks.length < 15 ? " open" : ""}><summary>See the books (${C.bookTitles(p).length})</summary>${Object.entries(p.books).map(([h, l]) => `<b>${esc(h)}</b><ol>${li(l)}</ol>`).join("")}</details>` : ""}
       ${set ? `<a class="set" href="#/set/${set.id}">${set.emoji} ${esc(set.title)}</a>` : ""}</li>`; };
   const setBox = kind => `<div class="box"><h2>Or pick a favourite</h2><div class="linkbtns">${LIB.sets.filter(x => x.picks.some(p => p.kind === kind)).map(x => `<a class="pbtn soft" href="#/set/${x.id}">${x.emoji} ${esc(x.title)}</a>`).join("")}</div></div>`;
-  const shelfTop = s => { const all = C.situations.filter(x => x.shelf), to = (kind, end) => all.find(x => x.shelf.kind === kind && x.shelf.to === end), { kind, to: end } = s.shelf;
+  const shelfTop = s => { const all = C.situations.filter(x => x.shelf), to = (kind, end) => all.find(x => x.shelf.kind === kind && x.shelf.to === end) || all.findLast(x => x.shelf.kind === kind), { kind, to: end } = s.shelf;
     const tab = (x, t, on) => `<a href="#/s/${x.id}"${on ? ' aria-current="page"' : ""}>${t}</a>`;
     return `<nav class="chips" aria-label="Watch or read">${tab(to("watch", end), "🍿 Watch", kind === "watch")}${tab(to("read", end), "📚 Read", kind === "read")}</nav>
       <nav class="chips" aria-label="Age">${all.filter(x => x.shelf.kind === kind).map(x => tab(x, `${x.shelf.from}–${x.shelf.to}`, x === s)).join("")}</nav>`; };

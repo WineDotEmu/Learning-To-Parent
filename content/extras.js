@@ -164,6 +164,8 @@
       steps: ["learn-shows-by-age", "shows-2-4", "shows-5-6", "shows-7-9", "shows-10-12"] },
     { id: "what-to-read", stage: "kids", when: "Birth to 12", emoji: "📚", title: "What to read", intro: "How to choose, then picture books, stories and series for each age.",
       steps: ["learn-books-by-age", "books-0-4", "books-5-6", "books-7-9", "books-10-12"] },
+    { id: "teen-reading", stage: "teens", when: "13–18 years", emoji: "📚", title: "What to read and watch as a teenager", intro: "Discworld, the big teen series, true stories, and films to watch together.",
+      steps: ["books-13-15", "books-16-18", "shows-13-18"] },
     { id: "school-years", stage: "kids", when: "5–12 years", emoji: "🎒", title: "The school years", intro: "Friends, homework, screens and bullying, and the praise that helps.",
       steps: ["friends", "homework", "screens", "bullying", "chores", "praise"] },
     { id: "school-bumps", stage: "kids", when: "5–16 years", emoji: "🚧", title: "When school gets hard", intro: "School refusal, homework fights, talking to teachers, and changing schools.",

@@ -52,7 +52,7 @@
     const bare = s => norm(s).replace(/^the /, ""), v = bare(q); if (v.length < 3) return { sets: [], picks: [] };
     const hit = t => (bare(t) + " ").startsWith(v + " ") || (v.includes(" ") && (" " + bare(t)).includes(" " + v)) || (v.length > 4 && bare(t).startsWith(v));
     const sets = lib.sets.filter(x => hit(x.title) || (v.length > 3 && (" " + bare(x.title)).includes(" " + v)));
-    return { sets, picks: lib.picks.filter(p => hit(p.title) && !sets.some(x => x.title === p.set)) };
+    return { sets, picks: lib.picks.filter(p => (hit(p.title) || Object.values(p.books || {}).flat().some(t => bare(t) === v || (v.includes(" ") && hit(t)))) && !sets.some(x => x.title === p.set)) };
   }
 
   // Whole months between two dates; negative before the due date. dob is "YYYY-MM-DD".
